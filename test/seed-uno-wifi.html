@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><title>能力检查种子页</title></head>
+<body>
+<p>正在写入一个「Uno 板卡 + WiFi 积木」的工程并跳转…</p>
+<script>
+// 构造一个自相矛盾的工程：板卡是 Uno，但画布上有 WiFi 积木。
+// 用于验证主界面是否会给出「当前板卡不支持网络」的提示。
+var project = {
+  format: 'blockforge-project',
+  version: 1,
+  board: 'uno',
+  workspace: {
+    blocks: {
+      languageVersion: 0,
+      blocks: [{
+        type: 'bf_loop', x: 40, y: 40,
+        inputs: {
+          DO: { block: { type: 'bf_wifi_connect' } }
+        }
+      }]
+    }
+  },
+  savedAt: new Date().toISOString()
+};
+localStorage.setItem('blockforge.autosave.v1', JSON.stringify(project));
+location.replace('../src/renderer/index.html');
+</script>
+</body></html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>示例切换 · 端到端</title></head>
+<body>
+<pre id="out">加载中…</pre>
+<iframe id="app" src="../src/renderer/index.html" style="width:1100px;height:420px;border:1px solid #ccc"></iframe>
+
+<script>
+(function () {
+  var frame = document.getElementById('app');
+
+  frame.addEventListener('load', function () {
+    setTimeout(function () {
+      var W = frame.contentWindow;
+      var doc = frame.contentDocument;
+      var out = [];
+      var pass = 0;
+
+      if (!W.BF_EXAMPLES) {
+        document.getElementById('out').textContent = 'FAILED: 未拿到 BF_EXAMPLES';
+        return;
+      }
+
+      // 载入示例时会弹 confirm，测试里直接放行
+      W.confirm = function () { return true; };
+
+      var EXPECT = {
+        'blink': 'digitalWrite',
+        'plot': 'Serial.print("raw:")',
+        'wifi-ph': 'bf_wifiConnect',
+        'mqtt-ph': 'bf_mqttPublish'
+      };
+
+      W.BF_EXAMPLES.forEach(function (ex) {
+        var sel = doc.getElementById('exampleSelect');
+        sel.value = ex.id;
+        sel.dispatchEvent(new W.Event('change'));
+
+        var code = doc.querySelector('#codeView code').textContent || '';
+        var board = doc.getElementById('boardSelect').value;
+        var stats = doc.getElementById('codeStats').textContent;
+        var ok = code.indexOf(EXPECT[ex.id]) >= 0;
+
+        out.push((ok ? '[通过] ' : '[失败] ') + ex.id + '  ' + ex.name);
+        out.push('        板卡=' + board + '  ' + stats);
+        if (!ok) out.push('        期望包含：' + EXPECT[ex.id]);
+        if (ok) pass++;
+      });
+
+      out.push('');
+      out.push('结果：' + pass + ' / ' + W.BF_EXAMPLES.length + ' 个示例切换成功');
+      document.getElementById('out').textContent = out.join('\n');
+    }, 2500);
+  });
+})();
+</script>
+</body>
+</html>

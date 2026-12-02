@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+  <title>BlockForge 积木工坊</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ================= 顶栏 ================= -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span class="brand-name">BlockForge</span>
+      <span class="brand-sub">积木工坊</span>
+    </div>
+
+    <div class="topbar-group">
+      <label class="field">
+        <span>板卡</span>
+        <select id="boardSelect"></select>
+      </label>
+      <label class="field">
+        <span>端口</span>
+        <select id="portSelect"><option value="">未连接</option></select>
+      </label>
+      <button id="btnRefreshPorts" class="btn-icon" title="刷新端口">⟳</button>
+      <label class="field">
+        <span>示例</span>
+        <select id="exampleSelect"><option value="">选择示例…</option></select>
+      </label>
+    </div>
+
+    <div class="topbar-group right">
+      <button id="btnNew" class="btn-ghost">新建</button>
+      <button id="btnOpen" class="btn-ghost">打开</button>
+      <button id="btnSave" class="btn-ghost">保存</button>
+      <span class="divider"></span>
+      <button id="btnVerify" class="btn-secondary">编译</button>
+      <button id="btnUpload" class="btn-primary">上传</button>
+    </div>
+  </header>
+
+  <!-- ================= 主体 ================= -->
+  <main class="workspace-shell">
+    <div class="blockly-host"><div id="blocklyDiv"></div></div>
+
+    <aside class="side-panel">
+      <div class="tabs">
+        <button class="tab active" data-tab="code">生成的代码</button>
+        <button class="tab" data-tab="serial">串口监视器</button>
+        <button class="tab" data-tab="log">构建日志</button>
+      </div>
+
+      <section class="tab-pane active" data-pane="code">
+        <div class="code-toolbar">
+          <span id="codeStats" class="muted">—</span>
+          <button id="btnCopyCode" class="btn-mini">复制</button>
+        </div>
+        <pre id="codeView" class="code-view"><code></code></pre>
+      </section>
+
+      <section class="tab-pane" data-pane="serial">
+        <div class="serial-toolbar">
+          <select id="serialBaud" class="mini-select">
+            <option>9600</option><option>38400</option>
+            <option selected>115200</option><option>921600</option>
+          </select>
+          <button id="btnSerialToggle" class="btn-mini">打开串口</button>
+          <label class="chk"><input type="checkbox" id="serialAutoScroll" checked> 自动滚动</label>
+          <button id="btnSerialClear" class="btn-mini">清空</button>
+        </div>
+        <div id="serialView" class="serial-view"></div>
+        <div class="serial-send">
+          <input id="serialInput" type="text" placeholder="输入内容后回车发送…" disabled>
+        </div>
+      </section>
+
+      <section class="tab-pane" data-pane="log">
+        <div class="code-toolbar">
+          <span class="muted">arduino-cli 输出</span>
+          <button id="btnClearLog" class="btn-mini">清空</button>
+        </div>
+        <pre id="logView" class="log-view"></pre>
+      </section>
+    </aside>
+  </main>
+
+  <!-- ================= 底栏 ================= -->
+  <footer class="statusbar">
+    <span id="statusText">就绪</span>
+    <span class="spacer"></span>
+    <span id="toolchainInfo" class="muted">正在检测工具链…</span>
+  </footer>
+
+  <script src="vendor/blockly.min.js"></script>
+  <script src="vendor/zh-hans.js"></script>
+  <script src="../../boards/boards.js"></script>
+  <script src="blocks/arduino.js"></script>
+  <script src="blocks/wifi.js"></script>
+  <script src="blocks/mqtt.js"></script>
+  <script src="generators/arduino.js"></script>
+  <script src="generators/arduino-wifi.js"></script>
+  <script src="generators/arduino-mqtt.js"></script>
+  <script src="toolbox.js"></script>
+  <script src="examples.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

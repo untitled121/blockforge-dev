@@ -1,0 +1,96 @@
+{
+  "id": "esp32-devkit",
+  "name": "ESP32 DevKit V1",
+  "vendor": "Espressif",
+  "language": "cpp",
+  "fqbn": "esp32:esp32:esp32",
+  "core": "esp32:esp32",
+  "coreIndexUrl": "https://espressif.github.io/arduino-esp32/package_esp32_index.json",
+  "uploadBaud": 921600,
+  "monitorBaud": 115200,
+  "clockMhz": 240,
+  "flashMb": 4,
+  "pins": {
+    "digital": [
+      "2",
+      "4",
+      "5",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "21",
+      "22",
+      "23",
+      "25",
+      "26",
+      "27",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "39"
+    ],
+    "analog": [
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "39"
+    ],
+    "inputOnly": [
+      "34",
+      "35",
+      "36",
+      "39"
+    ],
+    "touch": [
+      "2",
+      "4",
+      "12",
+      "13",
+      "14",
+      "15",
+      "27",
+      "32",
+      "33"
+    ],
+    "dac": [
+      "25",
+      "26"
+    ]
+  },
+  "constants": {
+    "HIGH": "HIGH",
+    "LOW": "LOW",
+    "INPUT": "INPUT",
+    "OUTPUT": "OUTPUT",
+    "INPUT_PULLUP": "INPUT_PULLUP"
+  },
+  "features": [
+    "wifi",
+    "ble",
+    "adc12",
+    "ledc"
+  ],
+  "categories": [
+    "setup",
+    "io",
+    "serial",
+    "network",
+    "mqtt",
+    "control",
+    "logic",
+    "math",
+    "text",
+    "variables"
+  ],
+  "notes": "GPIO34-39 仅可输入；ADC2 与 WiFi 共存时不可用，建议优先使用 GPIO32/33/34/35/36/39。",
+  "pinLabel": "GPIO"
+}

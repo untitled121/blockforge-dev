@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><title>板卡切换测试</title></head>
+<body>
+<pre id="out"></pre>
+<div id="blocklyDiv" style="width:10px;height:10px;overflow:hidden"></div>
+<script src="../src/renderer/vendor/blockly.min.js"></script>
+<script src="../src/renderer/vendor/zh-hans.js"></script>
+<script src="../boards/boards.js"></script>
+<script src="../src/renderer/blocks/arduino.js"></script>
+<script src="../src/renderer/blocks/wifi.js"></script>
+<script src="../src/renderer/generators/arduino.js"></script>
+<script src="../src/renderer/generators/arduino-wifi.js"></script>
+<script src="../src/renderer/toolbox.js"></script>
+<script>
+(function () {
+  var out = [];
+  function log(s) { out.push(s); document.getElementById('out').textContent = out.join('\n'); }
+
+  var boards = window.BF_BOARDS || [];
+  var esp = boards.find(function (b) { return b.id === 'esp32-devkit'; });
+  var uno = boards.find(function (b) { return b.id === 'uno'; });
+
+  window.BF = window.BF || {};
+
+  // 1) 引脚下拉是否随板卡变化
+  BF.currentBoard = esp;
+  log('[ESP32] digital -> ' + JSON.stringify(BF.pinMenu('digital').slice(0, 4)));
+  log('[ESP32] analog  -> ' + JSON.stringify(BF.pinMenu('analog')));
+
+  BF.currentBoard = uno;
+  log('[UNO]   digital -> ' + JSON.stringify(BF.pinMenu('digital').slice(0, 4)));
+  log('[UNO]   analog  -> ' + JSON.stringify(BF.pinMenu('analog')));
+
+  // 2) 工具箱类别是否按板卡过滤
+  log('[ESP32] 工具箱类别数 = ' + BF.buildToolbox(esp).contents.length);
+  log('[UNO]   工具箱类别数 = ' + BF.buildToolbox(uno).contents.length);
+  log('[ESP32] 类别名 = ' + BF.buildToolbox(esp).contents.map(function (c) { return c.name; }).join(','));
+  log('[UNO]   类别名 = ' + BF.buildToolbox(uno).contents.map(function (c) { return c.name; }).join(','));
+  log('[检查] UNO 是否误显示网络类别 = ' +
+    (/网络/.test(BF.buildToolbox(uno).contents.map(function (c) { return c.name; }).join(',')) ? '是（错误）' : '否（正确）'));
+
+  // 3) 同一条积木链在两块板卡上生成的代码对比
+  var ws = Blockly.inject('blocklyDiv', { renderer: 'geras' });
+  var XML = '<xml xmlns="https://developers.google.com/blockly/xml">' +
+    '<block type="bf_loop" x="0" y="0"><statement name="DO">' +
+    '<block type="bf_digital_write"><field name="PIN">2</field><field name="STATE">HIGH</field><next>' +
+    '<block type="bf_pwm_write"><field name="PIN">2</field>' +
+    '<value name="VALUE"><shadow type="math_number"><field name="NUM">128</field></shadow></value></block>' +
+    '</next></block></statement></block></xml>';
+
+  BW_load(ws, XML, esp);
+  var codeEsp = BF.generator.workspaceToCode(ws);
+
+  ws.clear();
+  BW_load(ws, XML, uno);
+  var codeUno = BF.generator.workspaceToCode(ws);
+
+  log('\n[ESP32] 生成：');
+  log(codeEsp.split('void loop')[1] || codeEsp);
+  log('\n[UNO] 生成：');
+  log(codeUno.split('void loop')[1] || codeUno);
+
+  function BW_load(ws2, xmlText, board) {
+    BF.currentBoard = board;
+    var dom = Blockly.utils.xml.textToDom(xmlText);
+    Blockly.Xml.domToWorkspace(dom, ws2);
+  }
+})();
+</script>
+</body></html>

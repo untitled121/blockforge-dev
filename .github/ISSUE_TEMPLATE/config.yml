@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 使用问题 / 讨论
+    url: https://github.com/untitled121/blockforge/discussions
+    about: 装不上、编译不过、不知道怎么用，先去 Discussions 问

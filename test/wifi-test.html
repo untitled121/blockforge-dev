@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>网络积木生成测试</title></head>
+<body>
+<pre id="out"></pre>
+<div id="blocklyDiv" style="width:10px;height:10px;overflow:hidden"></div>
+
+<script src="../src/renderer/vendor/blockly.min.js"></script>
+<script src="../src/renderer/vendor/zh-hans.js"></script>
+<script src="../boards/boards.js"></script>
+<script src="../src/renderer/blocks/arduino.js"></script>
+<script src="../src/renderer/blocks/wifi.js"></script>
+<script src="../src/renderer/generators/arduino.js"></script>
+<script src="../src/renderer/generators/arduino-wifi.js"></script>
+<script>
+(function () {
+  window.BF = window.BF || {};
+  BF.currentBoard = (window.BF_BOARDS || [])[0];
+
+  var ws = Blockly.inject('blocklyDiv', { renderer: 'geras' });
+
+  var CASES = {
+    // 最小闭环：连网 → 打印 IP 与信号强度
+    wifi_basic: '<xml xmlns="https://developers.google.com/blockly/xml">' +
+      '<block type="bf_setup" x="0" y="0"><statement name="DO">' +
+      '<block type="bf_wifi_connect"><field name="SSID">factory-ap</field>' +
+      '<field name="PASS">sugar2026</field><field name="TIMEOUT">20</field></block>' +
+      '</statement></block>' +
+      '<block type="bf_loop" x="0" y="200"><statement name="DO">' +
+      '<block type="bf_serial_print"><field name="NL">ln</field>' +
+      '<value name="VALUE"><block type="bf_wifi_ip"></block></value><next>' +
+      '<block type="bf_serial_print"><field name="NL">ln</field>' +
+      '<value name="VALUE"><block type="bf_wifi_rssi"></block></value><next>' +
+      '<block type="bf_delay"><value name="MS"><shadow type="math_number"><field name="NUM">5000</field></shadow></value></block>' +
+      '</next></block></next></block></statement></block></xml>',
+
+    // 掉线重连 + 上报：只有连上才 POST
+    wifi_http_post: '<xml xmlns="https://developers.google.com/blockly/xml">' +
+      '<block type="bf_setup" x="0" y="0"><statement name="DO">' +
+      '<block type="bf_wifi_connect"><field name="SSID">factory-ap</field>' +
+      '<field name="PASS">sugar2026</field><field name="TIMEOUT">20</field></block>' +
+      '</statement></block>' +
+      '<block type="bf_loop" x="0" y="200"><statement name="DO">' +
+      '<block type="controls_if">' +
+      '<value name="IF0"><block type="bf_wifi_connected"></block></value>' +
+      '<statement name="DO0">' +
+      '<block type="bf_http_post">' +
+      '<value name="URL"><shadow type="text"><field name="TEXT">http://10.0.0.5/api/ph</field></shadow></value>' +
+      '<value name="DATA"><shadow type="text"><field name="TEXT">ph=9.8</field></shadow></value>' +
+      '<next><block type="bf_serial_print"><field name="NL">ln</field>' +
+      '<value name="VALUE"><block type="bf_http_code"></block></value></block></next>' +
+      '</block></statement></block>' +
+      '<next><block type="bf_delay"><value name="MS"><shadow type="math_number"><field name="NUM">2000</field></shadow></value></block></next>' +
+      '</statement></block></xml>',
+
+    // 同时使用 GET 与 POST：检验 bf_httpCode 不会重复声明
+    wifi_both: '<xml xmlns="https://developers.google.com/blockly/xml">' +
+      '<block type="bf_loop" x="0" y="0"><statement name="DO">' +
+      '<block type="bf_serial_print"><field name="NL">ln</field>' +
+      '<value name="VALUE"><block type="bf_http_get">' +
+      '<value name="URL"><shadow type="text"><field name="TEXT">http://10.0.0.5/api/status</field></shadow></value>' +
+      '</block></value><next>' +
+      '<block type="bf_http_post">' +
+      '<value name="URL"><shadow type="text"><field name="TEXT">http://10.0.0.5/api/log</field></shadow></value>' +
+      '<value name="DATA"><shadow type="text"><field name="TEXT">ok</field></shadow></value>' +
+      '</block></next></block></statement></block></xml>'
+  };
+
+  var out = [];
+  Object.keys(CASES).forEach(function (name) {
+    try {
+      ws.clear();
+      Blockly.Xml.domToWorkspace(Blockly.utils.xml.textToDom(CASES[name]), ws);
+      out.push('===CASE:' + name + '===');
+      out.push(BF.generator.workspaceToCode(ws));
+    } catch (e) {
+      out.push('===CASE:' + name + '===');
+      out.push('/* FAILED: ' + e.message + ' */');
+    }
+  });
+
+  document.getElementById('out').textContent = out.join('\n');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>编译前检查 · 端到端</title></head>
+<body>
+<pre id="out">加载中…</pre>
+
+<script>
+// 先种一个「Uno 板卡 + WiFi 积木」的工程，再让真实界面去加载它。
+// 用来验证 preflight 是接在真实状态上的，而不只是一个孤立的纯函数。
+localStorage.setItem('blockforge.autosave.v1', JSON.stringify({
+  format: 'blockforge-project',
+  version: 1,
+  board: 'uno',
+  workspace: {
+    blocks: {
+      languageVersion: 0,
+      blocks: [
+        { type: 'bf_setup', x: 40, y: 40, inputs: { DO: { block: { type: 'bf_pin_mode', fields: { PIN: '2', MODE: 'OUTPUT' } } } } },
+        { type: 'bf_loop', x: 40, y: 200, inputs: { DO: { block: { type: 'bf_wifi_connect' } } } }
+      ]
+    }
+  },
+  savedAt: new Date().toISOString()
+}));
+
+var frame = document.createElement('iframe');
+frame.src = '../src/renderer/index.html';
+frame.style.cssText = 'width:900px;height:420px;border:1px solid #ccc';
+document.body.appendChild(frame);
+
+frame.addEventListener('load', function () {
+  setTimeout(function () {
+    var W = frame.contentWindow;
+    var out = [];
+    try {
+      var issues = W.BF.diagnose();
+      var errors = issues.filter(function (i) { return i.level === 'error'; });
+
+      out.push('板卡：' + (W.BF.currentBoard && W.BF.currentBoard.name));
+      out.push('检查结果：error=' + errors.length + ' / 共 ' + issues.length + ' 项');
+      issues.forEach(function (i) { out.push('  [' + i.level + '] ' + i.msg); });
+      out.push('');
+      out.push(errors.length >= 1 ? '判定：通过（能拦住 Uno + WiFi）' : '判定：失败（没有拦住）');
+    } catch (e) {
+      out.push('FAILED: ' + e.message);
+    }
+    document.getElementById('out').textContent = out.join('\n');
+  }, 2500);
+});
+</script>
+</body>
+</html>

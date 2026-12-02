@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>MQTT 积木生成测试</title></head>
+<body>
+<pre id="out"></pre>
+<div id="blocklyDiv" style="width:10px;height:10px;overflow:hidden"></div>
+
+<script src="../src/renderer/vendor/blockly.min.js"></script>
+<script src="../src/renderer/vendor/zh-hans.js"></script>
+<script src="../boards/boards.js"></script>
+<script src="../src/renderer/blocks/arduino.js"></script>
+<script src="../src/renderer/blocks/wifi.js"></script>
+<script src="../src/renderer/blocks/mqtt.js"></script>
+<script src="../src/renderer/generators/arduino.js"></script>
+<script src="../src/renderer/generators/arduino-wifi.js"></script>
+<script src="../src/renderer/generators/arduino-mqtt.js"></script>
+<script>
+(function () {
+  window.BF = window.BF || {};
+  BF.currentBoard = (window.BF_BOARDS || [])[0];
+
+  var ws = Blockly.inject('blocklyDiv', { renderer: 'geras' });
+
+  var CONNECT = '<block type="bf_wifi_connect"><field name="SSID">factory-ap</field>' +
+    '<field name="PASS">sugar2026</field><field name="TIMEOUT">20</field><next>' +
+    '<block type="bf_mqtt_connect"><field name="HOST">broker.emqx.io</field>' +
+    '<field name="PORT">1883</field><field name="CLIENT">bf-01</field>' +
+    '<field name="USER"></field><field name="PASS"></field></block></next></block>';
+
+  var CASES = {
+    // 上报：连网 → 连 broker → 每 2 秒发一次 pH
+    mqtt_publish: '<xml xmlns="https://developers.google.com/blockly/xml">' +
+      '<block type="bf_setup" x="0" y="0"><statement name="DO">' + CONNECT + '</statement></block>' +
+      '<block type="bf_loop" x="0" y="260"><statement name="DO">' +
+      '<block type="controls_if">' +
+      '<value name="IF0"><block type="bf_mqtt_connected"></block></value>' +
+      '<statement name="DO0">' +
+      '<block type="bf_mqtt_publish">' +
+      '<value name="TOPIC"><shadow type="text"><field name="TEXT">factory/line1/ph</field></shadow></value>' +
+      '<value name="PAYLOAD"><shadow type="text"><field name="TEXT">9.82</field></shadow></value>' +
+      '</block></statement>' +
+      '<next><block type="bf_mqtt_loop"></block></next>' +
+      '</block>' +
+      '</statement></block></xml>',
+
+    // 订阅：收到消息后打印主题与内容
+    mqtt_subscribe: '<xml xmlns="https://developers.google.com/blockly/xml">' +
+      '<block type="bf_setup" x="0" y="0"><statement name="DO">' +
+      '<block type="bf_wifi_connect"><field name="SSID">factory-ap</field>' +
+      '<field name="PASS">sugar2026</field><field name="TIMEOUT">20</field>' +
+      '<next><block type="bf_mqtt_connect"><field name="HOST">broker.emqx.io</field>' +
+      '<field name="PORT">1883</field><field name="CLIENT">bf-01</field>' +
+      '<field name="USER"></field><field name="PASS"></field>' +
+      '<next><block type="bf_mqtt_subscribe">' +
+      '<value name="TOPIC"><shadow type="text"><field name="TEXT">factory/line1/cmd</field></shadow></value>' +
+      '</block></next>' +
+      '</block></next></block>' +
+      '</statement></block>' +
+      '<block type="bf_loop" x="0" y="260"><statement name="DO">' +
+      '<block type="bf_mqtt_loop"><next>' +
+      '<block type="bf_serial_print"><field name="NL">ln</field>' +
+      '<value name="VALUE"><block type="bf_mqtt_topic"></block></value><next>' +
+      '<block type="bf_serial_print"><field name="NL">ln</field>' +
+      '<value name="VALUE"><block type="bf_mqtt_payload"></block></value></block>' +
+      '</next></block></next></block></statement></block></xml>',
+
+    // 只用发布、不写连接：验证依赖注入是否会漏掉全局对象
+    mqtt_publish_only: '<xml xmlns="https://developers.google.com/blockly/xml">' +
+      '<block type="bf_loop" x="0" y="0"><statement name="DO">' +
+      '<block type="bf_mqtt_publish">' +
+      '<value name="TOPIC"><shadow type="text"><field name="TEXT">t</field></shadow></value>' +
+      '<value name="PAYLOAD"><shadow type="text"><field name="TEXT">v</field></shadow></value>' +
+      '</block></statement></block></xml>'
+  };
+
+  var out = [];
+  Object.keys(CASES).forEach(function (name) {
+    try {
+      ws.clear();
+      Blockly.Xml.domToWorkspace(Blockly.utils.xml.textToDom(CASES[name]), ws);
+      out.push('===CASE:' + name + '===');
+      out.push(BF.generator.workspaceToCode(ws));
+    } catch (e) {
+      out.push('===CASE:' + name + '===');
+      out.push('/* FAILED: ' + e.message + ' */');
+    }
+  });
+
+  document.getElementById('out').textContent = out.join('\n');
+})();
+</script>
+</body>
+</html>

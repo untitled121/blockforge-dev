@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>编译前检查测试</title></head>
+<body>
+<pre id="out">加载中…</pre>
+
+<!-- 直接 iframe 引用真实界面，测的是实际部署的那份 app.js，不是复制品 -->
+<iframe id="app" src="../src/renderer/index.html" style="width:900px;height:500px;border:1px solid #ccc"></iframe>
+
+<script>
+(function () {
+  var frame = document.getElementById('app');
+
+  function blk(type, fields) {
+    return {
+      type: type,
+      getFieldValue: function (n) { return (fields || {})[n]; }
+    };
+  }
+
+  function ws(blocks) {
+    return { getAllBlocks: function () { return blocks; } };
+  }
+
+  function run() {
+    var W = frame.contentWindow;
+    var out = [];
+    var warn = 0;
+    if (!W.BF || !W.BF.preflight) {
+      document.getElementById('out').textContent = 'FAILED: 未拿到 BF.preflight（iframe 未加载完成？）';
+      return;
+    }
+
+    var boards = W.BF_BOARDS || [];
+    function board(id) {
+      for (var i = 0; i < boards.length; i++) if (boards[i].id === id) return boards[i];
+      return boards[0];
+    }
+    var esp = board('esp32-devkit'), uno = board('uno');
+
+    var CASES = [
+      {
+        name: '正常程序',
+        board: esp,
+        blocks: [blk('bf_setup'), blk('bf_loop'),
+                 blk('bf_pin_mode', { PIN: '2', MODE: 'OUTPUT' }),
+                 blk('bf_digital_write', { PIN: '2', STATE: 'HIGH' })],
+        expect: 'error=0'
+      },
+      {
+        name: '缺少 loop 帽子块',
+        board: esp,
+        blocks: [blk('bf_setup')],
+        expect: 'error=0 且有提醒'
+      },
+      {
+        name: 'Uno 上使用 WiFi',
+        board: uno,
+        blocks: [blk('bf_setup'), blk('bf_loop'), blk('bf_wifi_connect')],
+        expect: 'error>=1'
+      },
+      {
+        name: '同一引脚输入输出冲突',
+        board: esp,
+        blocks: [blk('bf_setup'), blk('bf_loop'),
+                 blk('bf_pin_mode', { PIN: '2', MODE: 'OUTPUT' }),
+                 blk('bf_pin_mode', { PIN: '2', MODE: 'INPUT' })],
+        expect: 'error>=1'
+      },
+      {
+        name: 'MQTT 缺少服务器连接',
+        board: esp,
+        blocks: [blk('bf_setup'), blk('bf_loop'),
+                 blk('bf_wifi_connect'), blk('bf_mqtt_publish')],
+        expect: 'error=0 且有提醒'
+      },
+      {
+        name: '未注册的积木类型',
+        board: esp,
+        blocks: [blk('bf_setup'), blk('bf_loop'), blk('not_a_real_block')],
+        expect: 'error>=1'
+      }
+    ];
+
+    CASES.forEach(function (c) {
+      var issues = W.BF.preflight(ws(c.blocks), c.board);
+      var errors = issues.filter(function (i) { return i.level === 'error'; }).length;
+      if (errors > 0) warn++;
+      out.push('===CASE:' + c.name + '===');
+      out.push('期望：' + c.expect);
+      out.push('结果：error=' + errors + ' warn=' + (issues.length - errors));
+      issues.forEach(function (i) {
+        out.push('  [' + i.level + '] ' + i.msg);
+      });
+    });
+
+    out.push('');
+    out.push('含 error 的用例数：' + warn + ' / ' + CASES.length);
+    document.getElementById('out').textContent = out.join('\n');
+  }
+
+  frame.addEventListener('load', function () {
+    setTimeout(run, 2500);
+  });
+})();
+</script>
+</body>
+</html>

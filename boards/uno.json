@@ -1,0 +1,63 @@
+{
+  "id": "uno",
+  "name": "Arduino Uno",
+  "vendor": "Arduino",
+  "language": "cpp",
+  "fqbn": "arduino:avr:uno",
+  "core": "arduino:avr",
+  "coreIndexUrl": "https://downloads.arduino.cc/packages/package_index.json",
+  "uploadBaud": 115200,
+  "monitorBaud": 9600,
+  "clockMhz": 16,
+  "flashMb": 0.032,
+  "pins": {
+    "digital": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "analog": [
+      "A0",
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5"
+    ],
+    "inputOnly": [],
+    "touch": [],
+    "dac": []
+  },
+  "constants": {
+    "HIGH": "HIGH",
+    "LOW": "LOW",
+    "INPUT": "INPUT",
+    "OUTPUT": "OUTPUT",
+    "INPUT_PULLUP": "INPUT_PULLUP"
+  },
+  "features": [
+    "adc10",
+    "pwm8bit"
+  ],
+  "categories": [
+    "setup",
+    "io",
+    "serial",
+    "control",
+    "logic",
+    "math",
+    "text",
+    "variables"
+  ],
+  "notes": "GPIO0/1 被串口占用，请勿使用。",
+  "pinLabel": "D"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "blockforge",
+  "productName": "BlockForge",
+  "version": "0.1.0",
+  "description": "图形化嵌入式编程工具 - 积木工坊",
+  "main": "src/main/main.js",
+  "author": "Liu Chentao",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "start:dev": "electron . --dev",
+    "web": "python -m http.server 8899",
+    "gen:boards": "node build/gen-boards.js",
+    "pack:web": "node build/pack-web.js",
+    "serve:web": "node build/pack-web.js && python -m http.server 8901 --bind 127.0.0.1 --directory dist",
+    "deploy:demo": "node build/pack-web.js && node build/minify.js && node build/publish-api.js --dir dist --branch gh-pages --repo untitled121/bf-demo --message 在线体验版",
+    "minify": "node build/minify.js",
+    "dist": "electron-builder --win --x64"
+  },
+  "dependencies": {
+    "blockly": "^11.2.2"
+  },
+  "optionalDependencies": {
+    "serialport": "^12.0.0"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3",
+    "terser": "^5.51.4"
+  },
+  "build": {
+    "appId": "com.blockforge.app",
+    "productName": "BlockForge",
+    "files": [
+      "src/**/*",
+      "boards/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    }
+  }
+}

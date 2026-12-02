@@ -1,0 +1,286 @@
+/* =========================================================
+   BlockForge 界面样式
+   设计原则：不用任何 CSS 框架，单文件可控，改一次见效
+   ========================================================= */
+
+:root {
+  --teal: #0f9d9d;
+  --teal-dark: #0b7c7c;
+  --ink: #1a2230;
+  --ink-2: #4a5568;
+  --muted: #8a97a8;
+  --line: #e3e8ef;
+  --bg: #f7f9fb;
+  --panel: #ffffff;
+  --code-bg: #1d2433;
+  --code-fg: #d7e0ee;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+body {
+  display: grid;
+  grid-template-rows: 52px minmax(0, 1fr) 26px;
+}
+
+/* ---------------- 顶栏 ---------------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 14px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  user-select: none;
+}
+
+.brand { display: flex; align-items: baseline; gap: 7px; }
+
+.brand-mark {
+  width: 14px; height: 14px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, var(--teal), #5ac8c8);
+  align-self: center;
+}
+
+.brand-name { font-weight: 700; font-size: 15px; letter-spacing: .2px; }
+.brand-sub { font-size: 11px; color: var(--muted); }
+
+.topbar-group { display: flex; align-items: center; gap: 8px; }
+.topbar-group.right { margin-left: auto; }
+
+.field { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ink-2); }
+
+select, input[type="text"] {
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 5px 7px;
+  outline: none;
+}
+
+select:focus, input:focus { border-color: var(--teal); }
+
+#boardSelect { min-width: 148px; }
+#portSelect { min-width: 130px; }
+
+.divider { width: 1px; height: 20px; background: var(--line); margin: 0 4px; }
+
+/* ---------------- 按钮 ---------------- */
+
+button {
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  transition: background .15s, border-color .15s, opacity .15s;
+}
+
+button:disabled { opacity: .45; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--teal);
+  color: #fff;
+  padding: 7px 18px;
+  font-weight: 600;
+}
+.btn-primary:hover:not(:disabled) { background: var(--teal-dark); }
+
+.btn-secondary {
+  background: #eef4f4;
+  color: var(--teal-dark);
+  border-color: #d3e6e6;
+  padding: 7px 14px;
+}
+.btn-secondary:hover:not(:disabled) { background: #e2eeee; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-2);
+  padding: 6px 9px;
+}
+.btn-ghost:hover:not(:disabled) { background: #f0f3f7; }
+
+.btn-icon {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink-2);
+  width: 28px; height: 28px;
+  line-height: 1;
+  font-size: 14px;
+}
+.btn-icon:hover { background: #f0f3f7; }
+
+.btn-mini {
+  background: #f0f3f7;
+  color: var(--ink-2);
+  padding: 3px 9px;
+  font-size: 11px;
+}
+.btn-mini:hover { background: #e4e9f0; }
+
+/* ---------------- 工作区 ---------------- */
+
+.workspace-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  min-height: 0;
+}
+
+.blockly-host { position: relative; min-width: 0; background: #fff; }
+
+#blocklyDiv { position: absolute; inset: 0; }
+
+/* Blockly 自带工具箱的字体微调 */
+.blocklyToolboxDiv { font-family: inherit !important; }
+
+/* ---------------- 侧栏 ---------------- */
+
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+}
+
+.tabs {
+  display: flex;
+  gap: 2px;
+  padding: 6px 6px 0;
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+
+.tab {
+  background: transparent;
+  color: var(--muted);
+  padding: 7px 11px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  border-bottom: 2px solid transparent;
+  font-size: 12px;
+}
+.tab:hover { color: var(--ink-2); }
+.tab.active { color: var(--teal-dark); border-bottom-color: var(--teal); font-weight: 600; }
+
+.tab-pane {
+  display: none;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+.tab-pane.active { display: flex; }
+
+/* ---------------- 代码面板 ---------------- */
+
+.code-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+
+.muted { color: var(--muted); font-size: 11px; }
+
+.code-view {
+  margin: 0;
+  flex: 1;
+  overflow: auto;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  padding: 12px 14px;
+  font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre;
+  tab-size: 2;
+}
+
+/* ---------------- 串口 ---------------- */
+
+.serial-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+
+.mini-select { padding: 3px 5px; font-size: 11px; }
+
+.chk { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--ink-2); }
+
+.serial-view {
+  flex: 1;
+  overflow: auto;
+  background: #0f1420;
+  color: #9fe8c8;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 10px 12px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.serial-send { padding: 7px 10px; border-top: 1px solid var(--line); flex: none; }
+.serial-send input { width: 100%; }
+
+.log-view {
+  margin: 0;
+  flex: 1;
+  overflow: auto;
+  padding: 10px 12px;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  background: #fbfcfd;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* ---------------- 状态栏 ---------------- */
+
+.statusbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  font-size: 11.5px;
+  color: var(--ink-2);
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  user-select: none;
+}
+
+.statusbar .spacer { flex: 1; }
+
+/* 状态颜色 */
+.is-ok { color: #2f855a; }
+.is-err { color: #c53030; }
+.is-busy { color: #b7791f; }
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 6px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; background-clip: content-box; }

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>载入指定示例</title></head>
+<body>
+<p>正在准备示例…</p>
+<script src="../src/renderer/examples.js"></script>
+<script>
+// 用法：seed-example.html?id=mqtt-ph
+// 把指定示例写成自动保存的工程再跳转到主界面，便于截图与演示。
+(function () {
+  var id = (location.search.match(/[?&]id=([^&]+)/) || [])[1] || 'blink';
+  var list = window.BF_EXAMPLES || [];
+  var ex = null;
+  for (var i = 0; i < list.length; i++) if (list[i].id === id) ex = list[i];
+  if (!ex) {
+    document.body.innerHTML = '<p>没有找到示例：' + id + '</p>';
+    return;
+  }
+  localStorage.setItem('blockforge.autosave.v1', JSON.stringify({
+    format: 'blockforge-project',
+    version: 1,
+    board: ex.board,
+    workspace: ex.workspace,
+    savedAt: new Date().toISOString()
+  }));
+  location.replace('../src/renderer/index.html');
+})();
+</script>
+</body>
+</html>

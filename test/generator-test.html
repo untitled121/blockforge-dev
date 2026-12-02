@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>生成器自检</title>
+</head>
+<body>
+<pre id="out" style="font:12px monospace;white-space:pre-wrap"></pre>
+<div id="blocklyDiv" style="width:10px;height:10px;overflow:hidden"></div>
+
+<script src="../src/renderer/vendor/blockly.min.js"></script>
+<script src="../src/renderer/vendor/zh-hans.js"></script>
+<script src="../boards/boards.js"></script>
+<script src="../src/renderer/blocks/arduino.js"></script>
+<script src="../src/renderer/generators/arduino.js"></script>
+<script>
+(function () {
+  var out = [];
+  function log(s) { out.push(s); document.getElementById('out').textContent = out.join('\n'); }
+
+  try {
+    window.BF = window.BF || {};
+    BF.currentBoard = (window.BF_BOARDS || [])[0] || null;
+
+    var ws = Blockly.inject('blocklyDiv', { renderer: 'geras' });
+
+    var XML = '<xml xmlns="https://developers.google.com/blockly/xml">' +
+      '<block type="bf_setup" x="0" y="0"><statement name="DO">' +
+      '<block type="bf_pin_mode"><field name="PIN">2</field><field name="MODE">OUTPUT</field>' +
+      '<next><block type="bf_serial_begin"><field name="BAUD">115200</field></block></next>' +
+      '</block></statement></block></xml>';
+
+    var dom = Blockly.utils.xml.textToDom(XML);
+    log('textToDom 返回 nodeType=' + dom.nodeType + ' nodeName=' + dom.nodeName);
+
+    // 兼容处理：如果返回的是 Document，取 documentElement
+    var root = dom.nodeType === 9 ? dom.documentElement : dom;
+    log('实际传入 domToWorkspace 的节点=' + root.nodeName);
+
+    Blockly.Xml.domToWorkspace(root, ws);
+
+    var blocks = ws.getAllBlocks(false);
+    log('工作区块数量 = ' + blocks.length);
+    blocks.forEach(function (b) {
+      var next = b.getNextBlock();
+      log('  · ' + b.type + '  next=' + (next ? next.type : 'null'));
+    });
+
+    log('---- 生成结果 ----');
+    log(BF.generator.workspaceToCode(ws));
+  } catch (e) {
+    log('ERROR: ' + e.message + '\n' + e.stack);
+  }
+})();
+</script>
+</body>
+</html>

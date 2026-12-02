@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>内置示例生成测试</title></head>
+<body>
+<pre id="out"></pre>
+<div id="blocklyDiv" style="width:10px;height:10px;overflow:hidden"></div>
+
+<script src="../src/renderer/vendor/blockly.min.js"></script>
+<script src="../src/renderer/vendor/zh-hans.js"></script>
+<script src="../boards/boards.js"></script>
+<script src="../src/renderer/blocks/arduino.js"></script>
+<script src="../src/renderer/blocks/wifi.js"></script>
+<script src="../src/renderer/blocks/mqtt.js"></script>
+<script src="../src/renderer/generators/arduino.js"></script>
+<script src="../src/renderer/generators/arduino-wifi.js"></script>
+<script src="../src/renderer/generators/arduino-mqtt.js"></script>
+<script src="../src/renderer/examples.js"></script>
+<script>
+(function () {
+  window.BF = window.BF || {};
+  var boards = window.BF_BOARDS || [];
+  var ws = Blockly.inject('blocklyDiv', { renderer: 'geras' });
+
+  function boardById(id) {
+    for (var i = 0; i < boards.length; i++) if (boards[i].id === id) return boards[i];
+    return boards[0];
+  }
+
+  var out = [];
+  (window.BF_EXAMPLES || []).forEach(function (ex) {
+    try {
+      BF.currentBoard = boardById(ex.board);
+      ws.clear();
+      Blockly.serialization.workspaces.load(ex.workspace, ws);
+      var code = BF.generator.workspaceToCode(ws);
+      var count = ws.getAllBlocks(false).length;
+      out.push('===CASE:' + ex.id + '===');
+      out.push('// 积木数：' + count + ' / 板卡：' + BF.currentBoard.name);
+      out.push(code);
+    } catch (e) {
+      out.push('===CASE:' + ex.id + '===');
+      out.push('/* FAILED: ' + e.message + ' */');
+    }
+  });
+
+  document.getElementById('out').textContent = out.join('\n');
+})();
+</script>
+</body>
+</html>
