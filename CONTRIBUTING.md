@@ -52,7 +52,7 @@ chore: 升级 Blockly 到 11.2.2
 
 ## 三、加积木的三条硬规矩
 
-这是本项目最容易出错的地方，三条都必须做：
+这是本项目最容易出错的地方，三条都必须做。（完整代码示例见 [`docs/extending.md`](docs/extending.md)）
 
 ### 1. `blocks/` 只管外观，`generators/` 只管代码
 
@@ -91,6 +91,8 @@ g++ -std=gnu++17 -fsyntax-only -x c++ -include test/arduino-stub.h \
 ```
 
 `test/stubs/` 下有 `WiFi.h`、`HTTPClient.h`、`PubSubClient.h` 的桩，不接硬件、不装 ESP32 核心也能验证语法。
+
+> 完整的测试页清单和当前基线见 [`docs/testing.md`](docs/testing.md)。
 
 ---
 
