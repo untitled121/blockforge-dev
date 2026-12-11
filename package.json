@@ -8,10 +8,15 @@
   "license": "MIT",
   "private": true,
   "scripts": {
-    "start": "electron .",
+    "prestart": "node build/gen-boards.js",
+    "start": "npx electron .",
+    "prestart:dev": "node build/gen-boards.js",
     "start:dev": "electron . --dev",
     "web": "python -m http.server 8899",
     "gen:boards": "node build/gen-boards.js",
+    "test:sync": "node test/code-sync.test.mjs",
+    "setup:toolchain": "node scripts/setup-toolchain.js",
+    "vendor:codemirror": "node scripts/vendor-codemirror.js",
     "pack:web": "node build/pack-web.js",
     "serve:web": "node build/pack-web.js && python -m http.server 8901 --bind 127.0.0.1 --directory dist",
     "deploy:demo": "node build/pack-web.js && node build/minify.js && node build/publish-api.js --dir dist --branch gh-pages --repo untitled121/bf-demo --message 在线体验版",
@@ -25,6 +30,7 @@
     "serialport": "^12.0.0"
   },
   "devDependencies": {
+    "codemirror": "^5.65.18",
     "electron": "^31.7.7",
     "electron-builder": "^24.13.3",
     "terser": "^5.51.4"
@@ -35,6 +41,8 @@
     "files": [
       "src/**/*",
       "boards/**/*",
+      "GuJian/**/*",
+      "vendor/runtime/**/*",
       "package.json"
     ],
     "directories": {

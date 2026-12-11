@@ -1,0 +1,10 @@
+{
+  "id": "blockforge-bundled-python",
+  "pythonVersion": "3.12.7",
+  "packages": [
+    "mpremote",
+    "esptool",
+    "pyserial"
+  ],
+  "installedAt": "2026-12-05T03:29:44.591Z"
+}

@@ -36,7 +36,8 @@
         sel.value = ex.id;
         sel.dispatchEvent(new W.Event('change'));
 
-        var code = doc.querySelector('#codeView code').textContent || '';
+        var code = (W.BF && W.BF.codeEditor && W.BF.codeEditor.getValue)
+          ? W.BF.codeEditor.getValue() : '';
         var board = doc.getElementById('boardSelect').value;
         var stats = doc.getElementById('codeStats').textContent;
         var ok = code.indexOf(EXPECT[ex.id]) >= 0;

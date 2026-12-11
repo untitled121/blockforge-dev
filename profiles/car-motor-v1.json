@@ -1,0 +1,20 @@
+{
+  "id": "car-motor-v1",
+  "description": "GuJian 预装 SDK — yugege_robot / chassis（伙伴维护 drivers/）",
+  "minFirmwareVersion": "1.1",
+  "onDeviceModules": ["config", "chassis", "yugege_robot", "boot"],
+  "entryFile": "main.py",
+  "chassisKind": "mecanum",
+  "generator": {
+    "headerLines": [
+      "# BlockForge 生成 — 板载库已由「初始化固件」写入，日常只上传本文件",
+      "from yugege_robot import YugegeRobot"
+    ],
+    "initCalls": [
+      "robot = YugegeRobot()"
+    ],
+    "loopWrapper": "while True:"
+  },
+  "apis": [],
+  "notes": "apis 与 minFirmwareVersion 待固件伙伴填写后，再实现 car-motor 积木与 preflight"
+}

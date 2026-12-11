@@ -36,7 +36,8 @@ app.whenReady().then(async () => {
     await new Promise((r) => setTimeout(r, 3500));
 
     const probe = await win.webContents.executeJavaScript(`(function(){
-      var code = document.getElementById('codeView').textContent || '';
+      var code = (window.BF && BF.codeEditor && BF.codeEditor.getValue)
+        ? BF.codeEditor.getValue() : (document.getElementById('codeEditor') || {}).value || '';
       return {
         hasBridge: typeof window.bridge === 'object' && window.bridge !== null,
         bridgeKeys: window.bridge ? Object.keys(window.bridge).join(',') : '',

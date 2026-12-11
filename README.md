@@ -1,6 +1,9 @@
 # BlockForge 积木工坊
 
-面向 ESP32 / ESP8266 / Arduino 的图形化编程工具：拖积木 → 实时生成 Arduino C++ → 一键编译烧录 → 串口看数据。
+面向 **ESP32-S3 竞赛小车（MicroPython 快传）** 的图形化客户端：  
+拖积木或手写 Python → 上传 `main.py` → 板载 GuJian 固件解释执行。
+
+> **统一客户端重新设计**见 [docs/client-redesign.md](docs/client-redesign.md)；与固件伙伴对接见 [docs/firmware-contract.md](docs/firmware-contract.md)。
 
 在线体验：<https://untitled121.github.io/bf-demo/>（不用安装，能拖积木和生成代码，编译烧录需要桌面端）
 
@@ -9,10 +12,10 @@
 ## 功能
 
 - 10 类积木、28 个自研硬件积木，外加 Blockly 内置的逻辑/循环/数学/文本/变量
-- ESP32 DevKit V1、Arduino Uno 双板卡，切换后引脚和工具箱自动联动
+- 固定板卡 **ESP32-S3 竞赛小车**，工具箱按小车能力配置
 - ESP32 网络积木：连 WiFi、读 IP、信号强度、HTTP GET/POST
 - MQTT 积木：连接、发布、订阅、维持在线、读取消息
-- 4 个内置示例，顶栏下拉一键载入
+- 内置示例将随小车积木补齐
 - 编译前检查：板卡能力、引脚冲突、未注册积木、缺帽子块，致命项直接拦住
 - 工程保存为 `.bfproj`（JSON），支持自动恢复
 - 串口监视器
@@ -25,8 +28,11 @@
 git clone https://github.com/untitled121/blockforge-dev.git
 cd blockforge-dev
 npm install
+npm run setup:toolchain   # Windows：内置 mpremote / esptool / pyserial，离线烧录
 npm start
 ```
+
+小车板 **无需** 再单独 `pip install`。详见 [docs/setup-windows.md](docs/setup-windows.md)。
 
 ### 只想看界面，不装 Electron
 
@@ -36,18 +42,12 @@ python -m http.server 8899
 
 浏览器打开 <http://127.0.0.1:8899/src/renderer/index.html>。能拖积木、看生成代码、存工程，只是碰不到串口和本地编译器。
 
-### 要烧录到真机
+### ESP32-S3 小车（MicroPython）
 
-额外装 arduino-cli 和对应核心：
+- 内置工具链：`npm run setup:toolchain`（开发）或安装 `npm run dist` 打好的安装包（用户）
+- 顶栏：**初始化固件** → **上传** `main.py`
 
-```bash
-arduino-cli config init
-arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
-arduino-cli core update-index
-arduino-cli core install esp32:esp32
-```
-
-装完重启软件，状态栏会显示 arduino-cli 版本号。
+### 串口依赖
 
 串口用的是原生模块，需要按 Electron 的 ABI 重编译：
 
@@ -106,7 +106,10 @@ docs/            文档
 
 | 文档 | 内容 |
 |---|---|
-| [docs/architecture.md](docs/architecture.md) | 分层、数据流、关键设计决策、IPC 协议、编译链路 |
+| [docs/product-mixly-aligned.md](docs/product-mixly-aligned.md) | **Mixly 对齐**单客户端功能表与顶栏设计 |
+| [docs/client-redesign.md](docs/client-redesign.md) | **统一客户端**目标架构、板卡 runtime、与固件契约 |
+| [docs/firmware-contract.md](docs/firmware-contract.md) | 固件伙伴与 IDE 对接模板 |
+| [docs/architecture.md](docs/architecture.md) | 当前 v0.1 实现（C++/arduino-cli）分层与 IPC |
 | [docs/extending.md](docs/extending.md) | 加积木、加板卡、加示例 |
 | [docs/testing.md](docs/testing.md) | 自检顺序、测试页清单、当前基线 |
 | [docs/deploy.md](docs/deploy.md) | 在线体验站的发布方式和托管路线 |

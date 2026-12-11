@@ -17,6 +17,14 @@ contextBridge.exposeInMainWorld('bridge', {
   build: {
     run: (payload) => ipcRenderer.invoke('build:run', payload)
   },
+  transport: {
+    detect: () => ipcRenderer.invoke('transport:detect'),
+    upload: (payload) => ipcRenderer.invoke('transport:upload', payload)
+  },
+  firmware: {
+    init: (port) => ipcRenderer.invoke('firmware:init', port),
+    syncDrivers: (port) => ipcRenderer.invoke('firmware:sync-drivers', port)
+  },
   serial: {
     list: () => ipcRenderer.invoke('serial:list'),
     open: (path, baud) => ipcRenderer.invoke('serial:open', path, baud),

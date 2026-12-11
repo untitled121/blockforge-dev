@@ -84,6 +84,14 @@ function open(portPath, baudRate, onData) {
             if (onData) onData('\n[串口已断开]\n');
           });
 
+          // 打开监视器时触发一次硬件复位，便于看到 main.py 启动时的 print（CH340/CP2102 常见接法）
+          try {
+            port.set({ dtr: false, rts: true });
+            setTimeout(function () {
+              try { port.set({ dtr: false, rts: false }); } catch (_) { /* noop */ }
+            }, 120);
+          } catch (_) { /* noop */ }
+
           resolve({ ok: true });
         });
       } catch (e) {

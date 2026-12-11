@@ -10,6 +10,8 @@ const fs = require('fs');
 
 const toolchain = require('./arduino-cli');
 const serial = require('./serial');
+const mpy = require('./transport/micropython');
+const gujian = require('./gujian');
 
 let mainWindow = null;
 
@@ -66,18 +68,23 @@ function buildMenu() {
     {
       label: '编辑',
       submenu: [
-        { label: '撤销', role: 'undo' },
-        { label: '重做', role: 'redo' },
+        { label: '撤销', accelerator: 'CmdOrCtrl+Z', click: () => send('menu:action', 'edit-undo') },
+        { label: '重做', accelerator: process.platform === 'darwin' ? 'CmdOrCtrl+Shift+Z' : 'CmdOrCtrl+Y', click: () => send('menu:action', 'edit-redo') },
         { type: 'separator' },
-        { label: '剪切', role: 'cut' },
-        { label: '复制', role: 'copy' },
-        { label: '粘贴', role: 'paste' }
+        { label: '剪切', accelerator: 'CmdOrCtrl+X', click: () => send('menu:action', 'edit-cut') },
+        { label: '复制', accelerator: 'CmdOrCtrl+C', click: () => send('menu:action', 'edit-copy') },
+        { label: '粘贴', accelerator: 'CmdOrCtrl+V', click: () => send('menu:action', 'edit-paste') },
+        { label: '全选', accelerator: 'CmdOrCtrl+A', click: () => send('menu:action', 'edit-select-all') }
       ]
     },
     {
       label: '设备',
       submenu: [
         { label: '刷新串口', click: () => send('menu:action', 'refresh-ports') },
+        { type: 'separator' },
+        { label: '初始化固件 (GuJian)', click: () => send('menu:action', 'init-firmware') },
+        { label: '同步底层驱动', click: () => send('menu:action', 'sync-drivers') },
+        { type: 'separator' },
         { label: '编译', accelerator: 'F7', click: () => send('menu:action', 'verify') },
         { label: '上传', accelerator: 'F8', click: () => send('menu:action', 'upload') }
       ]
@@ -101,8 +108,9 @@ function buildMenu() {
             title: '关于 BlockForge',
             message: 'BlockForge 积木工坊 ' + app.getVersion(),
             detail: '图形化嵌入式编程工具\n' +
+                    '目标板卡：ESP32-S3 竞赛小车 (MicroPython)\n' +
                     '积木引擎：Blockly (Apache-2.0)\n' +
-                    '编译后端：arduino-cli'
+                    '内置 Python 工具链 (mpremote / esptool)'
           })
         }
       ]
@@ -174,6 +182,42 @@ ipcMain.handle('build:run', async (event, payload) => {
     }
   };
   return await toolchain.run(payload, sendLog);
+});
+
+ipcMain.handle('transport:detect', async () => {
+  const mp = await mpy.detectMpremote();
+  const ard = await toolchain.detect();
+  return { mpremote: mp, arduinoCli: ard, gujianPath: gujian.gujianRoot() };
+});
+
+ipcMain.handle('transport:upload', async (event, payload) => {
+  await serial.close();
+  const sendLog = (chunk) => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('build:log', chunk);
+    }
+  };
+  return mpy.uploadMain(payload, sendLog);
+});
+
+ipcMain.handle('firmware:init', async (event, port) => {
+  await serial.close();
+  const sendLog = (chunk) => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('build:log', chunk);
+    }
+  };
+  return gujian.initFirmware(port, sendLog);
+});
+
+ipcMain.handle('firmware:sync-drivers', async (event, port) => {
+  await serial.close();
+  const sendLog = (chunk) => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('build:log', chunk);
+    }
+  };
+  return gujian.syncDrivers(port, sendLog);
 });
 
 /* ---------------- 串口 ---------------- */

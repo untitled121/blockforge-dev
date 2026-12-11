@@ -15,7 +15,20 @@
   var bridge = window.bridge || null;
 
   var BOARDS = window.BF_BOARDS || [];
-  var AUTOSAVE_KEY = 'blockforge.autosave.v1';
+  var PROFILES = window.BF_PROFILES || {};
+  var AUTOSAVE_KEY = 'blockforge.autosave.v2';
+  var LEGACY_AUTOSAVE_KEY = 'blockforge.autosave.v1';
+  var SIDE_WIDTH_KEY = 'blockforge.sideWidth.v1';
+  var CODE_SYNC_MODE_KEY = 'blockforge.codeSyncMode.v1';
+  var DEFAULT_BOARD_ID = 'esp32s3-car';
+
+  function loadCodeSyncMode() {
+    try {
+      var v = localStorage.getItem(CODE_SYNC_MODE_KEY);
+      if (v === 'manual' || v === 'auto') return v;
+    } catch (e) { /* ignore */ }
+    return 'auto';
+  }
 
   var state = {
     board: null,
@@ -23,13 +36,19 @@
     serialOpen: false,
     serialPort: '',
     compiling: false,
-    projectPath: null
+    projectPath: null,
+    codeDirty: false,
+    codeComposing: false,
+    codeSyncMode: loadCodeSyncMode(),
+    codeEditorFocused: false,
+    lastEditorMode: null
   };
 
   /* ================= DOM ================= */
   var $ = function (id) { return document.getElementById(id); };
   var el = {
     boardSelect: $('boardSelect'),
+    boardLabel: $('boardLabel'),
     portSelect: $('portSelect'),
     btnRefreshPorts: $('btnRefreshPorts'),
     exampleSelect: $('exampleSelect'),
@@ -38,7 +57,15 @@
     btnSave: $('btnSave'),
     btnVerify: $('btnVerify'),
     btnUpload: $('btnUpload'),
-    codeView: $('codeView').querySelector('code'),
+    btnInitFirmware: $('btnInitFirmware'),
+    btnSyncDrivers: $('btnSyncDrivers'),
+    btnSyncFromBlocks: $('btnSyncFromBlocks'),
+    codeSyncModeSelect: $('codeSyncModeSelect'),
+    codeEditor: $('codeEditor'),
+    codeEditorWrap: $('codeEditorWrap'),
+    workspaceShell: $('workspaceShell'),
+    sidePanel: $('sidePanel'),
+    panelResizer: $('panelResizer'),
     codeStats: $('codeStats'),
     btnCopyCode: $('btnCopyCode'),
     logView: $('logView'),
@@ -70,6 +97,214 @@
     return BOARDS[0] || null;
   }
 
+  function boardRuntime(board) {
+    if (!board) return 'arduino';
+    if (board.runtime) return board.runtime;
+    return board.fqbn ? 'arduino' : 'micropython';
+  }
+
+  function isMicroPythonBoard(board) {
+    return boardRuntime(board || state.board) === 'micropython';
+  }
+
+  function profileForBoard(board) {
+    if (!board || !board.firmwareProfile) return null;
+    return PROFILES[board.firmwareProfile] || null;
+  }
+
+  function defaultBoard() {
+    return boardById(DEFAULT_BOARD_ID) || BOARDS[0] || null;
+  }
+
+  function setEditorText(text, options) {
+    var t = text != null ? String(text) : '';
+    if (BF.codeEditor && BF.codeEditor.setValue) {
+      BF.codeEditor.setValue(t, options || {});
+      return;
+    }
+    if (el.codeEditor && el.codeEditor.value !== t) {
+      el.codeEditor.value = t;
+    }
+  }
+
+  function getEditorText() {
+    if (BF.codeEditor && BF.codeEditor.getValue) return BF.codeEditor.getValue();
+    if (el.codeEditor) return el.codeEditor.value;
+    return '';
+  }
+
+  function markEditorDirty(dirty) {
+    state.codeDirty = !!dirty;
+    if (BF.codeEditor && BF.codeEditor.setDirtyClass) {
+      BF.codeEditor.setDirtyClass(state.codeDirty);
+    }
+  }
+
+  function refreshEditorLayout() {
+    if (BF.codeEditor && BF.codeEditor.refreshLayout) {
+      BF.codeEditor.refreshLayout();
+    }
+  }
+
+  function activityBegin(kind, title) {
+    if (BF.activity && BF.activity.begin) BF.activity.begin(kind, title);
+  }
+
+  function activityFeed(chunk) {
+    if (BF.activity && BF.activity.feed) BF.activity.feed(chunk);
+  }
+
+  function activityEnd(ok, message) {
+    if (BF.activity && BF.activity.end) BF.activity.end(ok, message);
+  }
+
+  function appendBuildLog(line) {
+    el.logView.textContent += line;
+    el.logView.scrollTop = el.logView.scrollHeight;
+    activityFeed(line);
+  }
+
+  function mpyCodeFromBlocks() {
+    if (BF.mpyGenerator && state.workspace && BF.mpyGenerator.workspaceToCode) {
+      try {
+        return BF.mpyGenerator.workspaceToCode(state.workspace);
+      } catch (err) {
+        return '# 代码生成失败：' + err.message + '\n# 请检查是否有未支持的积木或缺少「重复执行」帽子块';
+      }
+    }
+    return '# MicroPython 生成器未加载\n';
+  }
+
+  function codeFromBlocks() {
+    if (isMicroPythonBoard()) return mpyCodeFromBlocks();
+    return currentCodeFromBlocks();
+  }
+
+  function getActiveCodeText() {
+    var sync = BF.codeSync;
+    var gen = codeFromBlocks();
+    if (sync && sync.resolveActiveCode) {
+      return sync.resolveActiveCode(state, getEditorText(), gen);
+    }
+    if (state.codeDirty) return getEditorText();
+    return gen;
+  }
+
+  function editorModeForBoard() {
+    return isMicroPythonBoard() ? 'python' : 'text/x-c++src';
+  }
+
+  function codeEditorHasFocus() {
+    return !!(BF.codeEditor && BF.codeEditor.hasFocus && BF.codeEditor.hasFocus());
+  }
+
+  function isCodeEditContext() {
+    if (codeEditorHasFocus()) return true;
+    if (BF.codeEditor && BF.codeEditor.isActiveTarget && document.activeElement &&
+        BF.codeEditor.isActiveTarget(document.activeElement)) {
+      return true;
+    }
+    var codePane = document.querySelector('.tab-pane[data-pane="code"]');
+    if (codePane && codePane.classList.contains('active') && state.codeDirty) {
+      return true;
+    }
+    return false;
+  }
+
+  function blocklyKeyTarget() {
+    return document.querySelector('#blocklyDiv .injectionDiv') || document.getElementById('blocklyDiv');
+  }
+
+  function forwardEditKeyToBlockly(kind) {
+    var key = kind === 'edit-cut' ? 'x' : kind === 'edit-copy' ? 'c' : kind === 'edit-paste' ? 'v' : '';
+    if (!key) return;
+    var target = blocklyKeyTarget();
+    if (!target) return;
+    target.dispatchEvent(new KeyboardEvent('keydown', {
+      key: key,
+      code: 'Key' + key.toUpperCase(),
+      ctrlKey: true,
+      metaKey: false,
+      bubbles: true,
+      cancelable: true
+    }));
+  }
+
+  function handleEditMenuAction(action) {
+    var ed = BF.codeEditor;
+    if (isCodeEditContext() && ed) {
+      if (action === 'edit-undo' && ed.undo) { ed.undo(); return; }
+      if (action === 'edit-redo' && ed.redo) { ed.redo(); return; }
+      if (action === 'edit-cut' && ed.cut) { ed.cut(); return; }
+      if (action === 'edit-copy' && ed.copy) { ed.copy(); return; }
+      if (action === 'edit-paste' && ed.paste) { ed.paste(); return; }
+      if (action === 'edit-select-all' && ed.selectAll) { ed.selectAll(); return; }
+    }
+    if (action === 'edit-undo' && state.workspace && state.workspace.undo) {
+      state.workspace.undo(false);
+      return;
+    }
+    if (action === 'edit-redo' && state.workspace && state.workspace.undo) {
+      state.workspace.undo(true);
+      return;
+    }
+    if (action === 'edit-cut' || action === 'edit-copy' || action === 'edit-paste') {
+      forwardEditKeyToBlockly(action);
+    }
+  }
+
+  function canSyncCodeFromBlocks(force) {
+    var sync = BF.codeSync;
+    if (sync && sync.canPushBlocksToEditor) {
+      return sync.canPushBlocksToEditor(state, !!force);
+    }
+    if (force) return true;
+    if (state.codeSyncMode === 'manual') return false;
+    if (state.codeDirty || state.codeComposing) return false;
+    return true;
+  }
+
+  function reconcileCodeDirtyWithBlocks() {
+    var sync = BF.codeSync;
+    var gen = codeFromBlocks();
+    var ed = getEditorText();
+    if (sync && sync.shouldClearDirty && sync.shouldClearDirty(state, ed, gen)) {
+      markEditorDirty(false);
+    }
+  }
+
+  function syncCodeFromBlocks(options) {
+    options = options || {};
+    if (!options.force) {
+      reconcileCodeDirtyWithBlocks();
+    }
+    if (!canSyncCodeFromBlocks(options.force)) return;
+    var next = codeFromBlocks();
+    if (getEditorText() === next && !options.force) return;
+    var hadEditorFocus = codeEditorHasFocus();
+    setEditorText(next, {
+      preserveSelection: hadEditorFocus,
+      force: !!options.force,
+      clearHistory: !!options.clearHistory
+    });
+  }
+
+  function updateCodePanelMode() {
+    var mpy = isMicroPythonBoard();
+    var mode = editorModeForBoard();
+    if (BF.codeEditor && BF.codeEditor.setMode && mode !== state.lastEditorMode) {
+      try {
+        BF.codeEditor.setMode(mode);
+      } catch (e) { /* ignore */ }
+      state.lastEditorMode = mode;
+      refreshEditorLayout();
+    }
+    if (el.btnVerify) el.btnVerify.style.display = mpy ? 'none' : '';
+    if (el.btnInitFirmware) el.btnInitFirmware.style.display = mpy ? '' : 'none';
+    if (el.btnSyncDrivers) el.btnSyncDrivers.style.display = mpy ? '' : 'none';
+    if (el.btnUpload) el.btnUpload.textContent = '上传';
+  }
+
   function download(filename, content) {
     var blob = new Blob([content], { type: 'application/json' });
     var a = document.createElement('a');
@@ -83,12 +318,16 @@
 
   var codeTimer = null;
 
-  function currentCode() {
+  function currentCodeFromBlocks() {
     try {
       return BF.generator.workspaceToCode(state.workspace);
     } catch (err) {
       return '// 代码生成失败：' + err.message + '\n// 请检查是否有积木连接不完整';
     }
+  }
+
+  function currentCode() {
+    return getActiveCodeText();
   }
 
   /* 板卡能力检查：某些积木只在特定芯片上成立（如 WiFi 只有 ESP32 有）。
@@ -117,12 +356,19 @@
    * "Uno 上用了 WiFi 积木"这种问题，所以这里先自己查一遍。
    * level=error 会拦截编译，warn 只提示。
    */
+  function generatorForBoard(board) {
+    if (boardRuntime(board) === 'micropython' && BF.mpyGenerator) return BF.mpyGenerator;
+    return BF.generator;
+  }
+
   function preflight(workspace, board) {
     var issues = [];
     if (!workspace) return issues;
 
     var blocks = workspace.getAllBlocks(false);
     var feats = (board && board.features) || [];
+    var isMpy = boardRuntime(board) === 'micropython';
+    var gen = generatorForBoard(board);
 
     function add(level, msg) { issues.push({ level: level, msg: msg }); }
     function has(type) {
@@ -137,13 +383,21 @@
     }
 
     // 1) 程序结构
-    if (!has('bf_setup')) add('warn', '没有"初始化 setup"积木：引脚模式和串口不会被配置。');
-    if (!has('bf_loop')) add('warn', '没有"重复执行 loop"积木：程序只会执行一次。');
+    if (isMpy) {
+      if (!has('bf_car_forever')) add('warn', '建议添加「重复执行」帽子块，否则循环体为空。');
+      if (anyType(/^bf_car_line_/) && !has('bf_car_line_init')) {
+        add('warn', '用了寻迹积木但没有「初始化五路灰度寻迹」，探头可能读不到值。');
+      }
+    } else {
+      if (!has('bf_setup')) add('warn', '没有"初始化 setup"积木：引脚模式和串口不会被配置。');
+      if (!has('bf_loop')) add('warn', '没有"重复执行 loop"积木：程序只会执行一次。');
+    }
 
     // 2) 生成器是否覆盖了所有用到的积木
     var unknown = [];
+    var reg = (gen && gen.forBlock) || {};
     blocks.forEach(function (b) {
-      if (!BF.generator.forBlock[b.type] && unknown.indexOf(b.type) < 0) unknown.push(b.type);
+      if (!reg[b.type] && unknown.indexOf(b.type) < 0) unknown.push(b.type);
     });
     if (unknown.length) {
       add('error', '这些积木没有代码生成规则，无法编译：' + unknown.join('、'));
@@ -155,6 +409,8 @@
       add('error', (board && board.name ? board.name : '当前板卡') +
         ' 不支持 ' + miss.join('/') + '，请切换到 ESP32 系列。');
     }
+
+    if (isMpy) return issues;
 
     // 4) 同一引脚被设成互斥的模式
     var modeMap = {};
@@ -198,38 +454,60 @@
     return errors;
   }
 
-  function refreshCode() {
-    var code = currentCode();
-    el.codeView.textContent = code;
+  function updateCodeStats() {
+    var code = getActiveCodeText();
     var bytes = new Blob([code]).size;
     var lines = code.split('\n').length;
-    el.codeStats.textContent = lines + ' 行 · ' + bytes + ' 字节';
+    var syncHint = state.codeSyncMode === 'manual' ? ' · 积木→代码：手动' : ' · 积木→代码：自动';
+    if (state.codeDirty) syncHint += ' · 已手改（上传/编译以此为准）';
+    var stats = lines + ' 行 · ' + bytes + ' 字节' + syncHint;
 
-    var miss = unsupportedFeatures(state.workspace, state.board);
-    if (miss.length) {
-      el.codeStats.textContent += ' · ⚠ ' + (state.board.name || '当前板卡') + ' 不支持' + miss.join('/');
-      el.codeStats.classList.add('is-busy');
+    if (!isMicroPythonBoard()) {
+      var miss = unsupportedFeatures(state.workspace, state.board);
+      if (miss.length) {
+        stats += ' · ⚠ ' + (state.board.name || '当前板卡') + ' 不支持' + miss.join('/');
+        el.codeStats.classList.add('is-busy');
+      } else {
+        el.codeStats.classList.remove('is-busy');
+      }
     } else {
       el.codeStats.classList.remove('is-busy');
     }
+
+    el.codeStats.textContent = stats;
+  }
+
+  function refreshCode(options) {
+    syncCodeFromBlocks(options || {});
+    updateCodeStats();
+    updateCodePanelMode();
   }
 
   function scheduleRefresh() {
     clearTimeout(codeTimer);
     codeTimer = setTimeout(function () {
-      refreshCode();
+      syncCodeFromBlocks();
+      updateCodeStats();
       autosave();
     }, 150);
   }
 
   /* ================= 项目序列化 ================= */
 
+  function migrateAutosaveBoardId(id) {
+    if (id === DEFAULT_BOARD_ID) return id;
+    return DEFAULT_BOARD_ID;
+  }
+
   function serialize() {
     return {
       format: 'blockforge-project',
-      version: 1,
-      board: state.board ? state.board.id : 'esp32-devkit',
+      version: 2,
+      board: state.board ? state.board.id : DEFAULT_BOARD_ID,
       workspace: Blockly.serialization.workspaces.save(state.workspace),
+      code: getActiveCodeText(),
+      codeDirty: !!state.codeDirty,
+      codeSyncMode: state.codeSyncMode || 'auto',
       savedAt: new Date().toISOString()
     };
   }
@@ -238,7 +516,21 @@
     if (!data || data.format !== 'blockforge-project') {
       throw new Error('不是有效的 BlockForge 工程文件');
     }
-    var b = boardById(data.board);
+    if ((!data.version || data.version < 2) && data.board) {
+      data.board = migrateAutosaveBoardId(data.board);
+    }
+
+    var savedCode = (data.version >= 2 && typeof data.code === 'string') ? data.code : null;
+    var savedDirty = (data.version >= 2) ? !!data.codeDirty : false;
+    if (data.version >= 2 && (data.codeSyncMode === 'manual' || data.codeSyncMode === 'auto')) {
+      state.codeSyncMode = data.codeSyncMode;
+      applyCodeSyncModeUi();
+    }
+
+    var b = boardById(data.board) || defaultBoard();
+    if (data.board && data.board !== b.id) {
+      data.board = b.id;
+    }
     if (b && b.id !== (state.board && state.board.id)) {
       // 必须重建工具箱：否则从 Uno 工程切回来时，
       // 左侧仍是上一块板卡的类别（Uno 上会出现本不该有的“网络 WiFi”）
@@ -246,7 +538,22 @@
       el.boardSelect.value = b.id;
     }
     Blockly.serialization.workspaces.load(data.workspace || {}, state.workspace);
-    refreshCode();
+
+    if (savedCode !== null) {
+      state.codeDirty = savedDirty;
+      markEditorDirty(savedDirty);
+      if (savedDirty) {
+        setEditorText(savedCode, { focus: false });
+      } else {
+        syncCodeFromBlocks({ force: state.codeSyncMode !== 'manual' });
+      }
+      updateCodeStats();
+      updateCodePanelMode();
+    } else {
+      state.codeDirty = false;
+      markEditorDirty(false);
+      refreshCode();
+    }
   }
 
   function autosave() {
@@ -257,15 +564,27 @@
 
   /* ================= 板卡 ================= */
 
+  function updateBoardLabel() {
+    if (el.boardLabel && state.board) {
+      el.boardLabel.textContent = state.board.name.replace(/\s*\(MicroPython\)\s*$/, '');
+    }
+  }
+
   function applyBoard(board, rebuildToolbox) {
-    state.board = board;
-    BF.currentBoard = board;
+    state.board = board || defaultBoard();
+    BF.currentBoard = state.board;
+    state.codeDirty = false;
+    markEditorDirty(false);
+    updateBoardLabel();
+    if (el.boardSelect && state.board) el.boardSelect.value = state.board.id;
 
     if (state.workspace && rebuildToolbox !== false) {
       state.workspace.updateToolbox(BF.buildToolbox(board));
     }
     refreshPinFields();
     refreshCode();
+    updateCodePanelMode();
+    detectToolchain();
   }
 
   /** 板卡切换后，把已放置在画布上的引脚下拉项换成新板卡的引脚 */
@@ -345,26 +664,36 @@
 
     window.addEventListener('resize', function () {
       Blockly.svgResize(state.workspace);
+      refreshEditorLayout();
     });
   }
 
   function restoreOrExample() {
     var raw = null;
-    try { raw = localStorage.getItem(AUTOSAVE_KEY); } catch (e) { }
+    try {
+      raw = localStorage.getItem(AUTOSAVE_KEY);
+      if (!raw) raw = localStorage.getItem(LEGACY_AUTOSAVE_KEY);
+    } catch (e) { }
     if (raw) {
       try {
         deserialize(JSON.parse(raw));
-        setStatus('已恢复上次编辑的内容', 'is-ok');
+        autosave();
+        try { localStorage.removeItem(LEGACY_AUTOSAVE_KEY); } catch (e2) { }
+        if (isMicroPythonBoard()) {
+          setStatus('已恢复上次工程（竞赛小车）', 'is-ok');
+        } else {
+          setStatus('已恢复上次工程（' + (state.board && state.board.name) + '）', 'is-ok');
+        }
         return;
       } catch (e) {
         log('恢复自动保存失败：' + e.message);
       }
     }
-    // 首次启动没有自动保存时，直接载入第一个示例（loadExampleById 内部会写状态栏）
-    if (!loadExampleById(EXAMPLES.length ? EXAMPLES[0].id : null, true)) {
-      refreshCode();
-      setStatus('空白画布，从左侧拖入积木开始', 'is-ok');
-    }
+    // 首次启动：保持默认竞赛小车板，不自动载入 Arduino 示例
+    applyBoard(defaultBoard(), true);
+    el.boardSelect.value = state.board.id;
+    refreshCode();
+    setStatus('竞赛小车 · 拖积木或在右侧编辑 Python 后上传', 'is-ok');
   }
 
   /* ================= 文件操作 ================= */
@@ -431,6 +760,13 @@
         !confirm('新建会清空当前画布，确定吗？')) return;
     state.workspace.clear();
     state.projectPath = null;
+    state.codeDirty = false;
+    var car = defaultBoard();
+    if (car && (!state.board || state.board.id !== car.id)) {
+      applyBoard(car, true);
+      el.boardSelect.value = car.id;
+    }
+    markEditorDirty(false);
     refreshCode();
     autosave();
     setStatus('已新建空白工程', 'is-ok');
@@ -438,13 +774,60 @@
 
   /* ================= 编译 / 上传 ================= */
 
+  async function runFirmwareAction(kind) {
+    if (!bridge || !bridge.firmware) {
+      setStatus('请使用桌面客户端', 'is-err');
+      return;
+    }
+    var port = el.portSelect.value;
+    if (!port) {
+      setStatus('请先选择 UART 串口（CH340 一侧）', 'is-err');
+      return;
+    }
+    var msg = kind === 'init'
+      ? '将全片擦除并烧录 GuJian 固件，并预装 drivers。\n请关闭 Thonny，确认继续？'
+      : '将覆盖板载底层驱动（chassis.py 等），不修改 main.py。\n确认继续？';
+    if (!confirm(msg)) return;
+
+    state.compiling = true;
+    setBusyButtons(true);
+    setStatus(kind === 'init' ? '正在初始化固件…' : '正在同步驱动…', 'is-busy');
+    var actKind = kind === 'init' ? 'firmware-init' : 'firmware-sync';
+    activityBegin(actKind, kind === 'init' ? '正在初始化固件' : '正在同步底层驱动');
+    log('=== ' + (kind === 'init' ? '初始化固件' : '同步驱动') + ' @ ' + new Date().toLocaleTimeString() + ' ===');
+
+    try {
+      var res = kind === 'init'
+        ? await bridge.firmware.init(port)
+        : await bridge.firmware.syncDrivers(port);
+      if (res.output) {
+        log(res.output);
+        activityFeed(res.output);
+      }
+      var okMsg = kind === 'init' ? '固件流程已结束，可尝试上传 main.py' : '驱动已同步到板载';
+      setStatus(res.ok ? '操作完成' : (res.error || '失败'), res.ok ? 'is-ok' : 'is-err');
+      activityEnd(!!res.ok, res.ok ? okMsg : (res.error || '请查看完整日志'));
+    } catch (e) {
+      setStatus(e.message, 'is-err');
+      activityEnd(false, e.message);
+    } finally {
+      state.compiling = false;
+      setBusyButtons(false);
+    }
+  }
+
+  function setBusyButtons(disabled) {
+    el.btnVerify.disabled = disabled;
+    el.btnUpload.disabled = disabled;
+    if (el.btnInitFirmware) el.btnInitFirmware.disabled = disabled;
+    if (el.btnSyncDrivers) el.btnSyncDrivers.disabled = disabled;
+  }
+
   async function runBuild(upload) {
     if (state.compiling) return;
 
-    if (!bridge || !bridge.build) {
-      setStatus('浏览器模式无法调用本地编译器，请在桌面端运行', 'is-err');
-      log('[提示] 编译烧录需要 Electron 桌面环境 + arduino-cli。\n' +
-          '当前是浏览器调试模式，可以正常拖积木和生成代码。');
+    if (!bridge) {
+      setStatus('浏览器模式无法上传，请使用桌面客户端', 'is-err');
       return;
     }
 
@@ -454,27 +837,70 @@
       return;
     }
 
-    var code = currentCode();
+    if (isMicroPythonBoard()) {
+      if (!upload) {
+        setStatus('MicroPython 板卡请直接点「上传」', 'is-ok');
+        return;
+      }
+      if (!bridge.transport) {
+        setStatus('需要更新桌面端（transport 模块）', 'is-err');
+        return;
+      }
+      var codeM = getActiveCodeText();
+      if (!codeM.trim()) {
+        setStatus('代码为空', 'is-err');
+        return;
+      }
+      state.compiling = true;
+      setBusyButtons(true);
+      setStatus('正在上传 main.py…', 'is-busy');
+      activityBegin('upload', '正在上传 main.py');
+      log('=== 上传 MicroPython @ ' + new Date().toLocaleTimeString() + ' ===');
+      try {
+        var entry = (state.board.upload && state.board.upload.entry) || 'main.py';
+        var resM = await bridge.transport.upload({
+          code: codeM,
+          port: port,
+          entry: entry
+        });
+        if (resM.output) {
+          log(resM.output);
+          activityFeed(resM.output);
+        }
+        setStatus(resM.ok ? '上传成功' : (resM.error || '上传失败'), resM.ok ? 'is-ok' : 'is-err');
+        activityEnd(!!resM.ok, resM.ok ? '设备已复位并开始运行脚本' : (resM.error || '上传失败'));
+      } catch (err) {
+        setStatus(err.message, 'is-err');
+        activityEnd(false, err.message);
+      } finally {
+        state.compiling = false;
+        setBusyButtons(false);
+      }
+      return;
+    }
+
+    if (!bridge.build) return;
+
+    var code = getActiveCodeText();
     if (/代码生成失败/.test(code)) {
       setStatus('代码有错误，已中止', 'is-err');
       return;
     }
 
-    // 编译前自检：先拦住能解释得清的问题，不要把天书一样的编译器报错甩给用户
     var issues = preflight(state.workspace, state.board);
     if (issues.length) {
       log('--- 编译前检查 ---');
       var errors = reportIssues(issues);
       if (errors) {
-        setStatus('编译前检查发现 ' + errors + ' 个致命问题，已中止（详见构建日志）', 'is-err');
+        setStatus('编译前检查发现 ' + errors + ' 个致命问题，已中止', 'is-err');
         return;
       }
     }
 
     state.compiling = true;
-    el.btnVerify.disabled = true;
-    el.btnUpload.disabled = true;
+    setBusyButtons(true);
     setStatus(upload ? '正在编译并上传…' : '正在编译…', 'is-busy');
+    activityBegin('build', upload ? '正在编译并上传' : '正在编译');
     log('=== ' + (upload ? '编译并上传' : '编译') + ' @ ' + new Date().toLocaleTimeString() + ' ===');
 
     try {
@@ -485,18 +911,23 @@
         port: port,
         upload: !!upload
       });
-      if (res.output) log(res.output);
+      if (res.output) {
+        log(res.output);
+        activityFeed(res.output);
+      }
       if (res.ok) {
         setStatus(upload ? '上传成功，设备已开始运行' : '编译通过', 'is-ok');
+        activityEnd(true, upload ? '编译上传完成' : '编译通过');
       } else {
         setStatus((upload ? '上传失败：' : '编译失败：') + (res.error || '未知错误'), 'is-err');
+        activityEnd(false, res.error || '请查看完整日志');
       }
     } catch (err) {
       setStatus('调用编译器出错：' + err.message, 'is-err');
+      activityEnd(false, err.message);
     } finally {
       state.compiling = false;
-      el.btnVerify.disabled = false;
-      el.btnUpload.disabled = false;
+      setBusyButtons(false);
     }
   }
 
@@ -541,12 +972,18 @@
     var port = el.portSelect.value;
     if (!port) { setStatus('请先选择串口', 'is-err'); return; }
 
-    var res = await bridge.serial.open(port, parseInt(el.serialBaud.value, 10));
+    var baud = parseInt(el.serialBaud.value, 10) || 115200;
+    var res = await bridge.serial.open(port, baud);
     if (res && res.ok) {
       state.serialOpen = true;
       state.serialPort = port;
       el.btnSerialToggle.textContent = '关闭串口';
       el.serialInput.disabled = false;
+      appendSerial(
+        '── 已连接 ' + port + ' · ' + baud + ' ──\n' +
+        '提示：只有代码里写了 print() 才会有文字；打开串口时会自动复位板子以刷新输出。\n' +
+        '若仍空白，请在上传前打开串口，或给循环里加 print。\n\n'
+      );
       setStatus('串口已打开：' + port, 'is-ok');
     } else {
       setStatus('打开串口失败：' + ((res && res.error) || '未知'), 'is-err');
@@ -563,32 +1000,172 @@
   /* ================= 工具链 ================= */
 
   async function detectToolchain() {
-    if (!bridge || !bridge.toolchain) {
+    if (!bridge) {
       el.toolchainInfo.textContent = '浏览器调试模式';
       el.btnVerify.disabled = true;
       el.btnUpload.disabled = true;
       return;
     }
+    if (isMicroPythonBoard()) {
+      el.btnVerify.disabled = true;
+      el.btnUpload.disabled = false;
+      if (!bridge.transport) {
+        el.toolchainInfo.textContent = 'MicroPython 板卡 · 请用完整桌面客户端';
+        el.toolchainInfo.className = 'muted is-err';
+        return;
+      }
+      var tr = await bridge.transport.detect();
+      var mp = tr.mpremote;
+      var gj = tr.gujianPath || 'GuJian';
+      if (mp && mp.found) {
+        var tag = mp.bundled ? '内置' : '系统';
+        el.toolchainInfo.textContent = tag + ' mpremote ' + mp.version + ' · ' + gj;
+        el.toolchainInfo.className = 'muted is-ok';
+        el.toolchainInfo.style.cursor = '';
+        el.toolchainInfo.onclick = null;
+      } else {
+        el.toolchainInfo.textContent = '内置工具链未安装 · 见 setup-windows.md';
+        el.toolchainInfo.className = 'muted is-err';
+        el.toolchainInfo.style.cursor = 'pointer';
+        el.toolchainInfo.onclick = function () {
+          alert('离线版需内置 Python 工具链（mpremote / esptool / pyserial）。\n\n' +
+                '开发者在项目根目录执行一次：\n  npm run setup:toolchain\n\n' +
+                '完成后重启 BlockForge。\n' +
+                '最终用户应使用已打包的安装程序，无需 pip。');
+        };
+      }
+      return;
+    }
+
+    if (!bridge.toolchain) return;
     var info = await bridge.toolchain.detect();
     if (info && info.found) {
       el.toolchainInfo.textContent = 'arduino-cli ' + info.version;
       el.toolchainInfo.className = 'muted is-ok';
+      el.toolchainInfo.onclick = null;
     } else {
-      el.toolchainInfo.textContent = '未找到 arduino-cli（点击查看安装说明）';
+      el.toolchainInfo.textContent = 'Arduino 板需 arduino-cli（小车请换 ESP32-S3 竞赛小车板）';
       el.toolchainInfo.className = 'muted is-err';
       el.toolchainInfo.style.cursor = 'pointer';
       el.toolchainInfo.onclick = function () {
-        alert('需要先安装 arduino-cli 才能编译上传：\n\n' +
-              '1. 下载 https://arduino.github.io/arduino-cli/latest/installation/\n' +
-              '2. 安装 ESP32 核心：\n' +
-              '   arduino-cli config init\n' +
-              '   arduino-cli config add board_manager.additional_urls \\\n' +
-              '     https://espressif.github.io/arduino-esp32/package_esp32_index.json\n' +
-              '   arduino-cli core update-index\n' +
-              '   arduino-cli core install esp32:esp32\n\n' +
-              '装好后重启本软件。');
+        alert('当前是 Arduino/C++ 板卡模式，需要安装 arduino-cli。\n\n' +
+              '若做 ESP32-S3 竞赛小车：请在顶栏「板卡」中选择\n「ESP32-S3 竞赛小车 (MicroPython)」，无需 arduino-cli。');
       };
     }
+  }
+
+  /* ================= 分栏宽度 ================= */
+
+  function applySideWidth(px) {
+    if (!el.workspaceShell) return;
+    var maxW = Math.max(320, Math.floor(window.innerWidth * 0.72));
+    var w = Math.max(280, Math.min(maxW, px));
+    el.workspaceShell.style.setProperty('--side-width', w + 'px');
+    try { localStorage.setItem(SIDE_WIDTH_KEY, String(w)); } catch (e) { /* ignore */ }
+    if (state.workspace) Blockly.svgResize(state.workspace);
+    refreshEditorLayout();
+  }
+
+  function restoreSideWidth() {
+    var px = 420;
+    try {
+      var raw = localStorage.getItem(SIDE_WIDTH_KEY);
+      if (raw) px = parseInt(raw, 10) || px;
+    } catch (e) { /* ignore */ }
+    applySideWidth(px);
+  }
+
+  function bindPanelResize() {
+    if (!el.panelResizer || !el.workspaceShell || !el.sidePanel) return;
+    var dragging = false;
+    var startX = 0;
+    var startW = 0;
+
+    el.panelResizer.addEventListener('mousedown', function (e) {
+      dragging = true;
+      startX = e.clientX;
+      startW = el.sidePanel.getBoundingClientRect().width;
+      el.workspaceShell.classList.add('is-resizing');
+      document.body.style.cursor = 'col-resize';
+      document.body.style.userSelect = 'none';
+      e.preventDefault();
+    });
+
+    document.addEventListener('mousemove', function (e) {
+      if (!dragging) return;
+      var dx = startX - e.clientX;
+      applySideWidth(startW + dx);
+    });
+
+    document.addEventListener('mouseup', function () {
+      if (!dragging) return;
+      dragging = false;
+      el.workspaceShell.classList.remove('is-resizing');
+      document.body.style.cursor = '';
+      document.body.style.userSelect = '';
+    });
+  }
+
+  function pauseBlockCodeSync() {
+    clearTimeout(codeTimer);
+  }
+
+  function applyCodeSyncModeUi() {
+    if (el.codeSyncModeSelect) {
+      el.codeSyncModeSelect.value = state.codeSyncMode === 'manual' ? 'manual' : 'auto';
+    }
+    try {
+      localStorage.setItem(CODE_SYNC_MODE_KEY, state.codeSyncMode);
+    } catch (e) { /* ignore */ }
+    if (el.btnSyncFromBlocks) {
+      el.btnSyncFromBlocks.style.display = state.codeSyncMode === 'manual' ? '' : '';
+    }
+    updateCodeStats();
+  }
+
+  function setCodeSyncMode(mode) {
+    state.codeSyncMode = (mode === 'manual') ? 'manual' : 'auto';
+    applyCodeSyncModeUi();
+    autosave();
+  }
+
+  function onEditorDirty() {
+    markEditorDirty(true);
+    updateCodeStats();
+    autosave();
+  }
+
+  function initCodeEditor() {
+    if (!el.codeEditor || !el.codeEditorWrap) return;
+
+    var hooks = {
+      onEngage: function () {
+        state.codeEditorFocused = true;
+        pauseBlockCodeSync();
+      },
+      onDirty: onEditorDirty,
+      onSave: function () { saveProject(false); },
+      onFocus: function () {
+        state.codeEditorFocused = true;
+        pauseBlockCodeSync();
+      },
+      onBlur: function () {
+        state.codeEditorFocused = false;
+      },
+      onComposeStart: function () {
+        state.codeComposing = true;
+        pauseBlockCodeSync();
+      },
+      onComposeEnd: function () {
+        state.codeComposing = false;
+        updateCodeStats();
+      }
+    };
+
+    if (BF.codeEditor && typeof BF.codeEditor.init === 'function') {
+      BF.codeEditor.init(el.codeEditor, el.codeEditorWrap, hooks);
+    }
+    refreshEditorLayout();
   }
 
   /* ================= UI 绑定 ================= */
@@ -602,7 +1179,11 @@
         panes.forEach(function (p) { p.classList.remove('active'); });
         tab.classList.add('active');
         document.querySelector('[data-pane="' + tab.dataset.tab + '"]').classList.add('active');
-        if (tab.dataset.tab === 'code') Blockly.svgResize(state.workspace);
+        if (tab.dataset.tab === 'code') {
+          Blockly.svgResize(state.workspace);
+          refreshCode();
+          refreshEditorLayout();
+        }
       });
     });
   }
@@ -616,12 +1197,14 @@
       el.boardSelect.appendChild(opt);
     });
 
-    el.boardSelect.addEventListener('change', function () {
-      var b = boardById(el.boardSelect.value);
-      if (!b) return;
-      applyBoard(b, true);
-      setStatus('已切换到 ' + b.name + '，请核对引脚编号', 'is-ok');
-    });
+    if (BOARDS.length > 1) {
+      el.boardSelect.addEventListener('change', function () {
+        var b = boardById(el.boardSelect.value);
+        if (!b) return;
+        applyBoard(b, true);
+        setStatus('已切换到 ' + b.name + '，请核对引脚编号', 'is-ok');
+      });
+    }
 
     // 示例下拉：选项来自 examples.js，主程序不写死任何示例
     EXAMPLES.forEach(function (ex) {
@@ -641,6 +1224,38 @@
 
     el.btnVerify.addEventListener('click', function () { runBuild(false); });
     el.btnUpload.addEventListener('click', function () { runBuild(true); });
+    if (el.btnInitFirmware) {
+      el.btnInitFirmware.addEventListener('click', function () { runFirmwareAction('init'); });
+    }
+    if (el.btnSyncDrivers) {
+      el.btnSyncDrivers.addEventListener('click', function () { runFirmwareAction('sync'); });
+    }
+    if (el.codeSyncModeSelect) {
+      applyCodeSyncModeUi();
+      el.codeSyncModeSelect.addEventListener('change', function () {
+        setCodeSyncMode(el.codeSyncModeSelect.value);
+        setStatus(
+          state.codeSyncMode === 'manual'
+            ? '已切换：改积木后请点「从积木刷新」更新代码'
+            : '已切换：积木变更将自动更新代码区',
+          'is-ok'
+        );
+      });
+    }
+
+    if (el.btnSyncFromBlocks) {
+      el.btnSyncFromBlocks.title = '用当前积木重新生成代码（会覆盖手改内容）';
+      el.btnSyncFromBlocks.setAttribute('type', 'button');
+      el.btnSyncFromBlocks.addEventListener('click', function () {
+        if (state.codeDirty && !confirm('将覆盖手改内容，确定？')) return;
+        state.codeDirty = false;
+        markEditorDirty(false);
+        syncCodeFromBlocks({ force: true, clearHistory: true });
+        updateCodeStats();
+        updateCodePanelMode();
+        setStatus('已从积木刷新代码', 'is-ok');
+      });
+    }
 
     el.btnRefreshPorts.addEventListener('click', refreshPorts);
     el.btnSerialToggle.addEventListener('click', toggleSerial);
@@ -648,7 +1263,7 @@
     el.btnClearLog.addEventListener('click', function () { el.logView.textContent = ''; });
 
     el.btnCopyCode.addEventListener('click', function () {
-      navigator.clipboard.writeText(el.codeView.textContent || '');
+      navigator.clipboard.writeText(getActiveCodeText() || '');
       setStatus('代码已复制到剪贴板', 'is-ok');
     });
 
@@ -662,9 +1277,16 @@
 
     document.addEventListener('keydown', function (e) {
       if (!(e.ctrlKey || e.metaKey)) return;
-      if (e.key === 's') { e.preventDefault(); saveProject(e.shiftKey); }
-      else if (e.key === 'o') { e.preventDefault(); openProject(); }
-      else if (e.key === 'n') { e.preventDefault(); newProject(); }
+      if (codeEditorHasFocus()) {
+        if (e.key === 's' || e.key === 'S') {
+          e.preventDefault();
+          saveProject(e.shiftKey);
+        }
+        return;
+      }
+      if (e.key === 's' || e.key === 'S') { e.preventDefault(); saveProject(e.shiftKey); }
+      else if (e.key === 'o' || e.key === 'O') { e.preventDefault(); openProject(); }
+      else if (e.key === 'n' || e.key === 'N') { e.preventDefault(); newProject(); }
     });
 
     if (bridge) {
@@ -679,13 +1301,15 @@
           else if (action === 'verify') runBuild(false);
           else if (action === 'upload') runBuild(true);
           else if (action === 'refresh-ports') refreshPorts();
+          else if (action === 'init-firmware') runFirmwareAction('init');
+          else if (action === 'sync-drivers') runFirmwareAction('sync');
+          else if (action && action.indexOf('edit-') === 0) handleEditMenuAction(action);
         });
       }
 
       if (bridge.onBuildLog) {
         bridge.onBuildLog(function (line) {
-          el.logView.textContent += line;
-          el.logView.scrollTop = el.logView.scrollHeight;
+          appendBuildLog(line);
         });
       }
     }
@@ -699,13 +1323,20 @@
       return;
     }
 
-    state.board = boardById('esp32-devkit') || BOARDS[0];
+    state.board = defaultBoard();
 
     bindTabs();
     initWorkspace();
+    initCodeEditor();
+    if (BF.activity && BF.activity.bind) BF.activity.bind();
+    restoreSideWidth();
+    bindPanelResize();
     bindUI();
+    applyCodeSyncModeUi();
     el.boardSelect.value = state.board.id;
     BF.currentBoard = state.board;
+    applyBoard(state.board, true);
+    updateCodePanelMode();
 
     restoreOrExample();
     detectToolchain();

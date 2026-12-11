@@ -1,10 +1,61 @@
 /**
  * BlockForge - 工具箱层
- * 根据板卡描述（boards/*.json 的 categories 字段）动态组装工具箱，
- * 因此给新硬件适配时不需要改这个文件。
+ * 根据板卡描述（boards/*.json 的 categories + features）动态组装工具箱。
  */
 (function (global) {
   'use strict';
+
+  /** 仅特定底盘形态显示的积木（profile.chassisKind） */
+  var CHASSIS_BLOCK_KIND = {
+    bf_car_skid_straight: 'skid',
+    bf_car_skid_spin: 'skid',
+    bf_car_skid_straight_dist: 'skid',
+    bf_car_mecanum_vector: 'mecanum',
+    bf_car_mecanum_spin: 'mecanum'
+  };
+
+  var FEATURE_FOR_CATEGORY = {
+    car_line: 'line',
+    car_color: 'color',
+    car_oled: 'oled'
+  };
+
+  function profileForBoard(board) {
+    if (!board || !board.firmwareProfile || !global.BF_PROFILES) return null;
+    return global.BF_PROFILES[board.firmwareProfile] || null;
+  }
+
+  function chassisKind(board) {
+    var p = profileForBoard(board);
+    return (p && p.chassisKind) || 'mecanum';
+  }
+
+  function blockVisibleOnBoard(board, blockType) {
+    var needKind = CHASSIS_BLOCK_KIND[blockType];
+    if (needKind && needKind !== chassisKind(board)) return false;
+    return true;
+  }
+
+  function categoryVisible(board, key) {
+    var feat = FEATURE_FOR_CATEGORY[key];
+    if (!feat) return true;
+    var feats = (board && board.features) || [];
+    return feats.indexOf(feat) >= 0;
+  }
+
+  function filterCategory(cat, board) {
+    if (!cat || !cat.contents) return cat;
+    var contents = cat.contents.filter(function (item) {
+      if (!item || item.kind !== 'block' || !item.type) return true;
+      return blockVisibleOnBoard(board, item.type);
+    });
+    if (!contents.length) return null;
+    var copy = {};
+    Object.keys(cat).forEach(function (k) {
+      copy[k] = k === 'contents' ? contents : cat[k];
+    });
+    return copy;
+  }
 
   var CATEGORIES = {
     setup: {
@@ -101,6 +152,99 @@
     },
     variables: {
       kind: 'category', name: '变量', custom: 'VARIABLE', categorystyle: 'variable_category'
+    },
+    car_structure: {
+      kind: 'category', name: 'ESP32-S3 · 程序', colour: '#0f9d9d',
+      contents: [
+        { kind: 'block', type: 'bf_car_setup' },
+        { kind: 'block', type: 'bf_car_forever' },
+        { kind: 'block', type: 'bf_car_robot_init' },
+        { kind: 'block', type: 'bf_car_sleep_ms' }
+      ]
+    },
+    car_led: {
+      kind: 'category', name: 'ESP32-S3 · 彩灯', colour: '#e67e22',
+      contents: [
+        { kind: 'block', type: 'bf_car_led_preset' },
+        { kind: 'block', type: 'bf_car_led_rgb' },
+        { kind: 'block', type: 'bf_car_led_off' }
+      ]
+    },
+    car_motor: {
+      kind: 'category', name: 'ESP32-S3 · 电机', colour: '#2980b9',
+      contents: [
+        { kind: 'block', type: 'bf_car_motor_pct' },
+        { kind: 'block', type: 'bf_car_motor_stop' },
+        { kind: 'block', type: 'bf_car_diff_drive' },
+        { kind: 'block', type: 'bf_car_all_stop' }
+      ]
+    },
+    car_motion: {
+      kind: 'category', name: 'ESP32-S3 · 运动', colour: '#16a085',
+      contents: [
+        { kind: 'block', type: 'bf_car_mecanum_vector' },
+        { kind: 'block', type: 'bf_car_mecanum_spin' },
+        { kind: 'block', type: 'bf_car_skid_straight' },
+        { kind: 'block', type: 'bf_car_skid_spin' },
+        { kind: 'block', type: 'bf_car_skid_straight_dist' }
+      ]
+    },
+    car_line: {
+      kind: 'category', name: 'ESP32-S3 · 寻迹', colour: '#27ae60',
+      contents: [
+        { kind: 'block', type: 'bf_car_line_init' },
+        { kind: 'block', type: 'bf_car_line_on' },
+        { kind: 'block', type: 'bf_car_line_cross' },
+        { kind: 'block', type: 'bf_car_line_error' },
+        { kind: 'block', type: 'bf_car_line_mask' }
+      ]
+    },
+    car_input: {
+      kind: 'category', name: 'ESP32-S3 · 按键', colour: '#8e44ad',
+      contents: [
+        { kind: 'block', type: 'bf_car_key_pressed' },
+        { kind: 'block', type: 'bf_car_any_key' },
+        { kind: 'block', type: 'bf_car_wait_key' }
+      ]
+    },
+    car_sound: {
+      kind: 'category', name: 'ESP32-S3 · 蜂鸣', colour: '#c0392b',
+      contents: [
+        { kind: 'block', type: 'bf_car_beep' },
+        { kind: 'block', type: 'bf_car_tone_preset' }
+      ]
+    },
+    car_sense: {
+      kind: 'category', name: 'ESP32-S3 · 传感', colour: '#27ae60',
+      contents: [
+        { kind: 'block', type: 'bf_car_battery' },
+        { kind: 'block', type: 'bf_car_yaw' },
+        { kind: 'block', type: 'bf_car_yaw_reset' },
+        { kind: 'block', type: 'bf_car_encoder' },
+        { kind: 'block', type: 'bf_car_encoder_clear' }
+      ]
+    },
+    car_color: {
+      kind: 'category', name: 'ESP32-S3 · 颜色', colour: '#9b59b6',
+      contents: [
+        { kind: 'block', type: 'bf_car_color_init' },
+        { kind: 'block', type: 'bf_car_color_is' },
+        { kind: 'block', type: 'bf_car_color_name' }
+      ]
+    },
+    car_oled: {
+      kind: 'category', name: 'ESP32-S3 · 屏幕', colour: '#34495e',
+      contents: [
+        { kind: 'block', type: 'bf_car_oled_init' },
+        { kind: 'block', type: 'bf_car_oled_text' }
+      ]
+    },
+    car_debug: {
+      kind: 'category', name: 'ESP32-S3 · 调试', colour: '#4a90d9',
+      contents: [
+        { kind: 'block', type: 'bf_car_print' },
+        { kind: 'block', type: 'text' }
+      ]
     }
   };
 
@@ -109,7 +253,11 @@
     var wanted = (board && board.categories) || ['setup', 'io', 'serial', 'control', 'logic', 'math', 'text', 'variables'];
     var cats = [];
     wanted.forEach(function (key) {
-      if (CATEGORIES[key]) cats.push(CATEGORIES[key]);
+      if (!categoryVisible(board, key)) return;
+      var raw = CATEGORIES[key];
+      if (!raw) return;
+      var filtered = filterCategory(raw, board);
+      if (filtered) cats.push(filtered);
     });
     return { kind: 'categoryToolbox', contents: cats };
   }
@@ -117,4 +265,5 @@
   global.BF = global.BF || {};
   global.BF.buildToolbox = buildToolbox;
   global.BF.allCategories = CATEGORIES;
+  global.BF.chassisKind = chassisKind;
 })(window);

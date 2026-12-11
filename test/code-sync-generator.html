@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>积木↔代码 同步与生成自检</title>
+</head>
+<body>
+<pre id="out" style="font:13px monospace;white-space:pre-wrap;padding:12px"></pre>
+<div id="blocklyDiv" style="width:4px;height:4px;overflow:hidden"></div>
+<script src="../src/renderer/vendor/blockly.min.js"></script>
+<script src="../boards/boards.js"></script>
+<script src="../profiles/profiles.js"></script>
+<script src="../src/renderer/code-sync.js"></script>
+<script src="../src/renderer/blocks/micropython-car.js"></script>
+<script src="../src/renderer/generators/micropython-car.js"></script>
+<script>
+(function () {
+  var out = [];
+  var fail = 0;
+  function log(s) { out.push(s); }
+  function assert(name, ok) {
+    if (ok) log('  ✓ ' + name);
+    else { log('  ✗ ' + name); fail++; }
+  }
+
+  BF.currentBoard = (window.BF_BOARDS || []).filter(function (b) { return b.id === 'esp32s3-car'; })[0];
+
+  var ws = Blockly.inject('blocklyDiv', { renderer: 'geras' });
+  var xml = '<xml xmlns="https://developers.google.com/blockly/xml">' +
+    '<block type="bf_car_forever" x="20" y="20"><statement name="DO">' +
+    '<block type="bf_car_led_preset"><field name="COLOR">green</field></block>' +
+    '</statement></block></xml>';
+  Blockly.Xml.domToWorkspace(Blockly.utils.xml.textToDom(xml), ws);
+
+  var code1 = BF.mpyGenerator.workspaceToCode(ws);
+  assert('生成器产出含 set_preset', code1.indexOf("set_preset") >= 0);
+  assert('生成器产出含 while True', code1.indexOf('while True') >= 0);
+
+  var state = { codeDirty: false, codeComposing: false };
+  assert('未手改：resolve 用生成代码', BF.codeSync.resolveActiveCode(state, 'stale', code1) === code1);
+
+  state.codeDirty = true;
+  assert('手改后：resolve 用编辑器', BF.codeSync.resolveActiveCode(state, 'hand_edit', code1) === 'hand_edit');
+
+  assert('未手改：允许 push', BF.codeSync.canPushBlocksToEditor({ codeDirty: false, codeComposing: false }));
+  assert('手改后：禁止 push', !BF.codeSync.canPushBlocksToEditor({ codeDirty: true, codeComposing: false }));
+
+  log('\n--- 生成示例 ---\n' + code1);
+  log('\n结果：' + (fail ? fail + ' 项失败' : '全部通过'));
+  document.getElementById('out').textContent = out.join('\n');
+  if (fail) document.title = 'FAILED';
+})();
+</script>
+</body>
+</html>

@@ -6,6 +6,8 @@
         content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
   <title>BlockForge 积木工坊</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="vendor/codemirror/lib/codemirror.css">
+  <link rel="stylesheet" href="vendor/codemirror/theme/material-darker.css">
 </head>
 <body>
 
@@ -18,19 +20,17 @@
     </div>
 
     <div class="topbar-group">
-      <label class="field">
+      <span class="field field-static">
         <span>板卡</span>
-        <select id="boardSelect"></select>
-      </label>
+        <strong id="boardLabel">ESP32-S3 竞赛小车</strong>
+      </span>
+      <select id="boardSelect" hidden aria-hidden="true"></select>
       <label class="field">
         <span>端口</span>
         <select id="portSelect"><option value="">未连接</option></select>
       </label>
       <button id="btnRefreshPorts" class="btn-icon" title="刷新端口">⟳</button>
-      <label class="field">
-        <span>示例</span>
-        <select id="exampleSelect"><option value="">选择示例…</option></select>
-      </label>
+      <select id="exampleSelect" hidden aria-hidden="true"><option value=""></option></select>
     </div>
 
     <div class="topbar-group right">
@@ -38,18 +38,20 @@
       <button id="btnOpen" class="btn-ghost">打开</button>
       <button id="btnSave" class="btn-ghost">保存</button>
       <span class="divider"></span>
-      <button id="btnVerify" class="btn-secondary">编译</button>
+      <button id="btnInitFirmware" class="btn-ghost" title="新板或救砖：烧录 GuJian 固件并预装 drivers">初始化固件</button>
+      <button id="btnSyncDrivers" class="btn-ghost" title="伙伴更新 SDK 后同步 drivers">同步驱动</button>
+      <button id="btnVerify" class="btn-secondary" hidden>编译</button>
       <button id="btnUpload" class="btn-primary">上传</button>
     </div>
   </header>
 
   <!-- ================= 主体 ================= -->
-  <main class="workspace-shell">
+  <main class="workspace-shell" id="workspaceShell">
     <div class="blockly-host"><div id="blocklyDiv"></div></div>
-
-    <aside class="side-panel">
+    <div id="panelResizer" class="panel-resizer" title="拖动调整积木区与代码区宽度" aria-label="调整分栏宽度"></div>
+    <aside class="side-panel" id="sidePanel">
       <div class="tabs">
-        <button class="tab active" data-tab="code">生成的代码</button>
+        <button class="tab active" data-tab="code">Python / 代码</button>
         <button class="tab" data-tab="serial">串口监视器</button>
         <button class="tab" data-tab="log">构建日志</button>
       </div>
@@ -57,9 +59,34 @@
       <section class="tab-pane active" data-pane="code">
         <div class="code-toolbar">
           <span id="codeStats" class="muted">—</span>
-          <button id="btnCopyCode" class="btn-mini">复制</button>
+          <label class="code-sync-field" title="改积木后代码区如何更新">
+            <span class="muted">积木→代码</span>
+            <select id="codeSyncModeSelect" class="code-sync-select">
+              <option value="auto">自动同步</option>
+              <option value="manual">手动刷新</option>
+            </select>
+          </label>
+          <button type="button" id="btnCopyCode" class="btn-mini">复制</button>
+          <button type="button" id="btnSyncFromBlocks" class="btn-mini" title="用积木重新生成代码">从积木刷新</button>
         </div>
-        <pre id="codeView" class="code-view"><code></code></pre>
+        <div class="code-body">
+          <div id="codeEditorWrap" class="code-editor-wrap">
+            <textarea id="codeEditor" spellcheck="false" aria-label="生成的代码，可直接编辑"></textarea>
+          </div>
+        </div>
+        <div id="activityStrip" class="activity-strip" hidden aria-live="polite">
+          <div class="activity-strip-inner">
+            <div class="activity-row">
+              <span id="activityTitle" class="activity-title">就绪</span>
+              <span id="activityPercent" class="activity-percent">0%</span>
+              <button type="button" id="btnActivityLog" class="btn-mini activity-log-btn">完整日志</button>
+            </div>
+            <div class="activity-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+              <div id="activityBarFill" class="activity-bar-fill"></div>
+            </div>
+            <p id="activityDetail" class="activity-detail">—</p>
+          </div>
+        </div>
       </section>
 
       <section class="tab-pane" data-pane="serial">
@@ -80,7 +107,7 @@
 
       <section class="tab-pane" data-pane="log">
         <div class="code-toolbar">
-          <span class="muted">arduino-cli 输出</span>
+          <span class="muted">上传 / 固件 / 编译日志</span>
           <button id="btnClearLog" class="btn-mini">清空</button>
         </div>
         <pre id="logView" class="log-view"></pre>
@@ -98,14 +125,26 @@
   <script src="vendor/blockly.min.js"></script>
   <script src="vendor/zh-hans.js"></script>
   <script src="../../boards/boards.js"></script>
+  <script src="../../profiles/profiles.js"></script>
   <script src="blocks/arduino.js"></script>
+  <script src="blocks/micropython-car.js"></script>
   <script src="blocks/wifi.js"></script>
   <script src="blocks/mqtt.js"></script>
   <script src="generators/arduino.js"></script>
   <script src="generators/arduino-wifi.js"></script>
   <script src="generators/arduino-mqtt.js"></script>
+  <script src="generators/micropython-car.js"></script>
   <script src="toolbox.js"></script>
   <script src="examples.js"></script>
+  <script src="code-sync.js"></script>
+  <script src="vendor/codemirror/lib/codemirror.js"></script>
+  <script src="vendor/codemirror/mode/python/python.js"></script>
+  <script src="vendor/codemirror/mode/clike/clike.js"></script>
+  <script src="vendor/codemirror/addon/edit/matchbrackets.js"></script>
+  <script src="vendor/codemirror/addon/edit/closebrackets.js"></script>
+  <script src="vendor/codemirror/addon/selection/active-line.js"></script>
+  <script src="editor-codemirror.js"></script>
+  <script src="activity-strip.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
