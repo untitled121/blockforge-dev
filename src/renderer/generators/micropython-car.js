@@ -408,7 +408,7 @@
     if (!block) return '';
     var fn = gen.forBlock[block.type];
     if (!fn) throw new Error('未注册的积木类型：' + block.type);
-    var res = fn.call(gen, block, thisOnly);
+    var res = fn.call(block, block, thisOnly);
     if (thisOnly) return res;
     if (Array.isArray(res)) return res;
     var code = res || '';
@@ -456,6 +456,8 @@
 
   gen.workspaceToCode = function (workspace) {
     resetVarMap();
+    gen.definitions_ = {};
+    if (gen.resetTaskSeq) gen.resetTaskSeq();   // 每次生成前重置后台任务序号，避免函数名累加
     needsTime = false;
     needsMath = false;
     needsRandom = false;
@@ -471,6 +473,13 @@
     var meta = profileHeader();
     var lines = meta.lines.slice();
     var prof = meta.prof;
+
+    // Mixly 兼容：输出积木生成过程中收集的 import 语句（definitions_）
+    if (gen.definitions_) {
+      Object.keys(gen.definitions_).forEach(function (k) {
+        lines.push(gen.definitions_[k]);
+      });
+    }
 
     if (needsMath) lines.push('import math');
     if (needsRandom) lines.push('import random');
@@ -489,20 +498,37 @@
 
     if (setupBody.trim()) {
       lines.push('');
-      lines.push.apply(lines, setupBody.trim().split('\n'));
+      setupBody.replace(/\s+$/, '').split('\n').forEach(function (ln) {
+        lines.push(ln.replace(/^ {4}/, ''));   // setup 内容在顶层，去掉 statement 加的首层缩进
+      });
     }
 
     lines.push('');
     var wrap = (prof && prof.generator && prof.generator.loopWrapper) || 'while True:';
     lines.push(wrap);
     if (loopBody.trim()) {
-      loopBody.trim().split('\n').forEach(function (ln) { lines.push(ln); });
+      loopBody.replace(/\s+$/, '').split('\n').forEach(function (ln) { lines.push(ln); });   // 保留 while 内缩进
     } else {
       lines.push(gen.INDENT + 'pass');
     }
 
     return lines.join('\n') + '\n';
   };
+
+  // —— Mixly 积木兼容层 ——
+  gen.definitions_ = gen.definitions_ || {};
+  gen.ORDER_ATOMIC = ATOMIC;
+  gen.ORDER_NONE = NONE;
+  gen.ORDER_ADDITIVE = ADDITIVE;
+  gen.ORDER_MULTIPLICATIVE = MULTIPLICATIVE;
+  gen.ORDER_RELATIONAL = RELATIONAL;
+  gen.ORDER_EQUALITY = EQUALITY;
+  gen.ORDER_LOGICAL_AND = LOGICAL_AND;
+  gen.ORDER_LOGICAL_OR = LOGICAL_OR;
+  gen.ORDER_UNARY_SIGN = UNARY;
+  gen.ORDER_UNARY = UNARY;
+  // Mixly 生成器代码通过 Blockly.Python 引用本生成器
+  Blockly.Python = gen;
 
   global.BF = global.BF || {};
   global.BF.mpyGenerator = gen;

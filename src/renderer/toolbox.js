@@ -259,6 +259,12 @@
       var filtered = filterCategory(raw, board);
       if (filtered) cats.push(filtered);
     });
+    // 追加积木包分类（由 package-loader 注入到 BF.packageCategories）
+    var pkgCats = global.BF.packageCategories || {};
+    Object.keys(pkgCats).forEach(function (key) {
+      var c = pkgCats[key];
+      if (c) cats.push(c);
+    });
     return { kind: 'categoryToolbox', contents: cats };
   }
 

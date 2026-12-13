@@ -230,6 +230,16 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   padding: 0 !important;
   color: var(--bf-c, #45515f) !important;
   font-weight: 700;
+  font-size: 11px;            /* 长分类名缩小字号，更紧凑 */
+  white-space: normal;        /* 允许换行，避免横向撑宽分类栏 */
+  overflow-wrap: break-word;  /* 仅英文单词超宽时兜底断行，不拆正常单词 */
+  max-width: 78px;
+  line-height: 1.25;
+}
+
+/* 选中态：文字变白，避免与选中高亮背景同色被"覆盖"（原生分类与新包分类统一生效） */
+.blocklyTreeSelected .blocklyTreeLabel {
+  color: #ffffff !important;
 }
 
 /* 分类图标：掌机造型（主题色机身 + 白色屏幕/摇杆/按钮），类似 Switch 掌机 */

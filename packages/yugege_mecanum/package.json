@@ -1,0 +1,797 @@
+{
+  "name": "yugege_mecanum",
+  "title": "Yugege Mecanum 麦轮全向",
+  "version": "2.0.0",
+  "author": "宇哥哥",
+  "description": "Yugege Mecanum 麦轮全向 v2.0（mecanum-v1.0 实车基线 / 一键默认参数 / 8向开环与PWM闭环 / 直行横移自适应积分分离RPM闭环）",
+  "blocks": "blocks.js",
+  "generator": "generator.js",
+  "lib": "lib",
+  "categories": [
+    {
+      "id": "YG_MECANUM_HW",
+      "name": "Setup 硬件初始化",
+      "colour": "#0288d1",
+      "contents": [
+        {
+          "kind": "block",
+          "type": "yg_mecanum_init_wheel",
+          "fields": {
+            "SLOT": "LF",
+            "DIR": "-1",
+            "EINV": "-1"
+          },
+          "inputs": {
+            "IN1": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 15
+                }
+              }
+            },
+            "IN2": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 16
+                }
+              }
+            },
+            "EA": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 17
+                }
+              }
+            },
+            "EB": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 18
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_mecanum_init_wheel",
+          "fields": {
+            "SLOT": "RF",
+            "DIR": "1",
+            "EINV": "-1"
+          },
+          "inputs": {
+            "IN1": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 4
+                }
+              }
+            },
+            "IN2": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 5
+                }
+              }
+            },
+            "EA": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 6
+                }
+              }
+            },
+            "EB": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 7
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_mecanum_init_wheel",
+          "fields": {
+            "SLOT": "LR",
+            "DIR": "-1",
+            "EINV": "-1"
+          },
+          "inputs": {
+            "IN1": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 8
+                }
+              }
+            },
+            "IN2": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 3
+                }
+              }
+            },
+            "EA": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 46
+                }
+              }
+            },
+            "EB": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 9
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_mecanum_init_wheel",
+          "fields": {
+            "SLOT": "RR",
+            "DIR": "1",
+            "EINV": "-1"
+          },
+          "inputs": {
+            "IN1": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 10
+                }
+              }
+            },
+            "IN2": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 11
+                }
+              }
+            },
+            "EA": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 12
+                }
+              }
+            },
+            "EB": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 13
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_mecanum_bind_imu",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_mecanum_deinit",
+          "fields": {},
+          "inputs": {}
+        }
+      ]
+    },
+    {
+      "id": "YG_MECANUM_CALIB",
+      "name": "Params 参数与标定",
+      "colour": "#039be5",
+      "contents": [
+        {
+          "kind": "block",
+          "type": "yg_mecanum_init_default_params",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_mecanum_set_geometry",
+          "fields": {},
+          "inputs": {
+            "CIRC": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 154
+                }
+              }
+            },
+            "TRACK": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 174
+                }
+              }
+            },
+            "BASE": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 144.5
+                }
+              }
+            },
+            "TPR": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 1060.8
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_mecanum_set_pwm_tuning",
+          "fields": {},
+          "inputs": {
+            "MIN": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 9
+                }
+              }
+            },
+            "ACC": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 35
+                }
+              }
+            },
+            "DEC": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 25
+                }
+              }
+            },
+            "HKP": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_mecanum_set_rpm_ff",
+          "fields": {},
+          "inputs": {
+            "DZ": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 24.4
+                }
+              }
+            },
+            "FK": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 2.41
+                }
+              }
+            },
+            "MAXR": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 259.7
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_mecanum_set_rpm_pi",
+          "fields": {},
+          "inputs": {
+            "KP": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 1.5
+                }
+              }
+            },
+            "KI": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 13
+                }
+              }
+            },
+            "IB_S": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 15
+                }
+              }
+            },
+            "IB_X": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 30
+                }
+              }
+            },
+            "RAMP": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 280
+                }
+              }
+            },
+            "SRAMP": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 200
+                }
+              }
+            },
+            "YKP": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 1.2
+                }
+              }
+            },
+            "SYKP": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 1.5
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_mecanum_set_yaw_turn",
+          "fields": {},
+          "inputs": {
+            "TKP": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 2.2
+                }
+              }
+            },
+            "MAXR": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 120
+                }
+              }
+            },
+            "MINR": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 12
+                }
+              }
+            },
+            "TOL": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 0.5
+                }
+              }
+            },
+            "SETMS": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 150
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_mecanum_load_calib",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_mecanum_save_calib",
+          "fields": {},
+          "inputs": {}
+        }
+      ]
+    },
+    {
+      "id": "YG_MECANUM_OPEN",
+      "name": "Open-Loop 开环直驱",
+      "colour": "#26a69a",
+      "contents": [
+        {
+          "kind": "block",
+          "type": "yg_mecanum_open_move",
+          "fields": {},
+          "inputs": {
+            "PCT": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 50
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_mecanum_open_vector",
+          "fields": {},
+          "inputs": {
+            "VY": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 50
+                }
+              }
+            },
+            "VX": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 0
+                }
+              }
+            },
+            "VW": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_mecanum_open_spin",
+          "fields": {},
+          "inputs": {
+            "PCT": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 40
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_mecanum_teleop_pad",
+          "fields": {},
+          "inputs": {
+            "MAXP": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 60
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_mecanum_stop",
+          "fields": {},
+          "inputs": {}
+        }
+      ]
+    },
+    {
+      "id": "YG_MECANUM_PWM",
+      "name": "PWM Loop PWM闭环",
+      "colour": "#00acc1",
+      "contents": [
+        {
+          "kind": "block",
+          "type": "yg_mecanum_pwm_move",
+          "fields": {},
+          "inputs": {
+            "PCT": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 50
+                }
+              }
+            },
+            "MS": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 1000
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_mecanum_pwm_distance",
+          "fields": {},
+          "inputs": {
+            "PCT": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 50
+                }
+              }
+            },
+            "DIST": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 500
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_mecanum_pwm_step_heading",
+          "fields": {},
+          "inputs": {
+            "PCT": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 45
+                }
+              }
+            },
+            "YAW": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_mecanum_pwm_turn",
+          "fields": {},
+          "inputs": {
+            "ANG": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 90
+                }
+              }
+            },
+            "MAXP": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 35
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "YG_MECANUM_RPM",
+      "name": "RPM Loop RPM闭环",
+      "colour": "#5c6bc0",
+      "contents": [
+        {
+          "kind": "block",
+          "type": "yg_mecanum_rpm_move",
+          "fields": {},
+          "inputs": {
+            "RPM": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 140
+                }
+              }
+            },
+            "MS": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 1500
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_mecanum_rpm_distance",
+          "fields": {},
+          "inputs": {
+            "RPM": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 120
+                }
+              }
+            },
+            "DIST": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 500
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_mecanum_rpm_turn",
+          "fields": {},
+          "inputs": {
+            "ANG": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 90
+                }
+              }
+            },
+            "MAXR": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 120
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "YG_MECANUM_TEST",
+      "name": "Debug 校准与调试",
+      "colour": "#ef6c00",
+      "contents": [
+        {
+          "kind": "block",
+          "type": "yg_mecanum_calib_ff",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_mecanum_verify_ppr",
+          "fields": {},
+          "inputs": {
+            "SEC": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_mecanum_test_wheel_open",
+          "fields": {},
+          "inputs": {
+            "PCT": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 40
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_mecanum_test_wheel_rpm",
+          "fields": {},
+          "inputs": {
+            "RPM": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 100
+                }
+              }
+            },
+            "MS": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 1500
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_mecanum_get_encoder",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_mecanum_clear_encoder",
+          "fields": {},
+          "inputs": {}
+        }
+      ]
+    }
+  ]
+}

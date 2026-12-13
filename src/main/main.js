@@ -176,6 +176,42 @@ ipcMain.handle('project:open', async () => {
 // 记录当前工程路径，让 Ctrl+S 不用每次弹框
 const registry = { currentPath: null };
 
+/* ---------------- 积木包 ---------------- */
+
+function packagesRoot() {
+  const candidates = [
+    path.join(process.cwd(), 'packages'),
+    path.join(app.getAppPath(), 'packages'),
+    path.join(app.getAppPath(), '..', 'packages')
+  ];
+  for (const p of candidates) {
+    try { if (fs.existsSync(p)) return p; } catch (_) { /* noop */ }
+  }
+  return candidates[0];
+}
+
+ipcMain.handle('packages:list', async () => {
+  try {
+    const root = packagesRoot();
+    if (!fs.existsSync(root)) return { ok: true, packages: [] };
+    const names = fs.readdirSync(root, { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .map((d) => d.name)
+      .sort();
+    const list = [];
+    for (const name of names) {
+      try {
+        const m = JSON.parse(fs.readFileSync(path.join(root, name, 'package.json'), 'utf8'));
+        m.dir = name;
+        list.push(m);
+      } catch (_) { /* skip */ }
+    }
+    return { ok: true, packages: list };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+});
+
 /* ---------------- 工具链 ---------------- */
 
 ipcMain.handle('toolchain:detect', async () => {

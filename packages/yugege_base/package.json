@@ -1,0 +1,1195 @@
+{
+  "name": "yugege_base",
+  "title": "Yugege Base 核心外设",
+  "version": "2.0.0",
+  "author": "宇哥哥",
+  "description": "Yugege Base 核心外设 v2.0（System调试与RTOS / GPIO冲突守卫 / PCA9546四路复用 / 按键RGB蜂鸣器 / 电池 / MPU6050 / TOF050C / TCS34725 / WS2812 / 按需OLED / 外接电机 / BLE与ESPNOW）",
+  "blocks": "blocks.js",
+  "generator": "generator.js",
+  "lib": "lib",
+  "categories": [
+    {
+      "id": "YG_BASE_CAT_RTOS",
+      "name": "System 系统与多任务",
+      "colour": "#7e57c2",
+      "contents": [
+        {
+          "kind": "block",
+          "type": "yg_base_set_debug",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_sleep_ms",
+          "fields": {},
+          "inputs": {
+            "MS": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 100
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_ticks_ms",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_rtos_init",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_rtos_task",
+          "fields": {},
+          "inputs": {
+            "STACK": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 8192
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_rtos_queue_create",
+          "fields": {},
+          "inputs": {
+            "SZ": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 16
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_rtos_queue_send",
+          "fields": {},
+          "inputs": {
+            "VAL": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 1
+                }
+              }
+            },
+            "MS": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 50
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_rtos_queue_recv",
+          "fields": {},
+          "inputs": {
+            "MS": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 50
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "YG_BASE_CAT_BUS",
+      "name": "I2C 总线与复用",
+      "colour": "#5c6bc0",
+      "contents": [
+        {
+          "kind": "block",
+          "type": "yg_base_mux_init",
+          "fields": {},
+          "inputs": {
+            "SDA": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 20
+                }
+              }
+            },
+            "SCL": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 19
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_mux_select",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_mux_disable",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_mux_channel",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_gpio_allocations",
+          "fields": {},
+          "inputs": {}
+        }
+      ]
+    },
+    {
+      "id": "YG_BASE_CAT_IO",
+      "name": "Board 板载交互",
+      "colour": "#26a69a",
+      "contents": [
+        {
+          "kind": "block",
+          "type": "yg_base_keys_init",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_keys_cfg",
+          "fields": {},
+          "inputs": {
+            "DEB": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 30
+                }
+              }
+            },
+            "DBL": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 280
+                }
+              }
+            },
+            "LNG": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 800
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_keys_is_down",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_keys_is_pressed",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_keys_check_event",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_keys_wait_press",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_rgb_init",
+          "fields": {},
+          "inputs": {
+            "PIN": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 48
+                }
+              }
+            },
+            "CNT": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_rgb_preset",
+          "fields": {},
+          "inputs": {
+            "BRI": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 100
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_rgb_color",
+          "fields": {},
+          "inputs": {
+            "R": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 255
+                }
+              }
+            },
+            "G": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 120
+                }
+              }
+            },
+            "B": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 0
+                }
+              }
+            },
+            "BRI": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 100
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_buz_init",
+          "fields": {},
+          "inputs": {
+            "PIN": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 14
+                }
+              }
+            },
+            "FREQ": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 3000
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_buz_beep",
+          "fields": {},
+          "inputs": {
+            "FREQ": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 2800
+                }
+              }
+            },
+            "MS": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 50
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_buz_preset",
+          "fields": {},
+          "inputs": {}
+        }
+      ]
+    },
+    {
+      "id": "YG_BASE_CAT_POWER",
+      "name": "Power 电源监测",
+      "colour": "#66bb6a",
+      "contents": [
+        {
+          "kind": "block",
+          "type": "yg_base_bat_init_ph",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_bat_init_adc",
+          "fields": {},
+          "inputs": {
+            "PIN": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 7
+                }
+              }
+            },
+            "DIV": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 4
+                }
+              }
+            },
+            "LOW_V": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 6.8
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_bat_voltage",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_bat_is_low",
+          "fields": {},
+          "inputs": {}
+        }
+      ]
+    },
+    {
+      "id": "YG_BASE_CAT_IMU",
+      "name": "MPU6050 姿态陀螺仪",
+      "colour": "#ab47bc",
+      "contents": [
+        {
+          "kind": "block",
+          "type": "yg_base_imu_init",
+          "fields": {},
+          "inputs": {
+            "SDA": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 20
+                }
+              }
+            },
+            "SCL": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 19
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_imu_init_mux",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_imu_cfg",
+          "fields": {},
+          "inputs": {
+            "SCALE": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 1
+                }
+              }
+            },
+            "COEF": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 0.98
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_imu_zero",
+          "fields": {},
+          "inputs": {
+            "SAMPLES": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 500
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_imu_reset_yaw",
+          "fields": {},
+          "inputs": {
+            "ANGLE": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_imu_update",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_imu_get",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_imu_calib_manual",
+          "fields": {},
+          "inputs": {
+            "TARGET": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 360
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_imu_file_io",
+          "fields": {},
+          "inputs": {}
+        }
+      ]
+    },
+    {
+      "id": "YG_BASE_CAT_TOF",
+      "name": "TOF050C 激光测距",
+      "colour": "#29b6f6",
+      "contents": [
+        {
+          "kind": "block",
+          "type": "yg_base_tof_init",
+          "fields": {},
+          "inputs": {
+            "SDA": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 9
+                }
+              }
+            },
+            "SCL": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 8
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_tof_init_mux",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_tof_cfg",
+          "fields": {},
+          "inputs": {
+            "OFF": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_tof_read_mm",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_tof_read_sample",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_tof_flag",
+          "fields": {},
+          "inputs": {}
+        }
+      ]
+    },
+    {
+      "id": "YG_BASE_CAT_COLOR",
+      "name": "TCS34725 颜色识别",
+      "colour": "#ec407a",
+      "contents": [
+        {
+          "kind": "block",
+          "type": "yg_base_color_init",
+          "fields": {},
+          "inputs": {
+            "SDA": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 20
+                }
+              }
+            },
+            "SCL": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 19
+                }
+              }
+            },
+            "LED": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": -1
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_color_init_mux",
+          "fields": {},
+          "inputs": {
+            "LED": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": -1
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_color_cfg",
+          "fields": {},
+          "inputs": {
+            "KR": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 1
+                }
+              }
+            },
+            "KG": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 1
+                }
+              }
+            },
+            "KB": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_color_calib_white",
+          "fields": {},
+          "inputs": {
+            "SAMPLES": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 5
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_color_read",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_color_is",
+          "fields": {},
+          "inputs": {}
+        }
+      ]
+    },
+    {
+      "id": "YG_BASE_CAT_RING",
+      "name": "WS2812 圆形灯环",
+      "colour": "#ffa726",
+      "contents": [
+        {
+          "kind": "block",
+          "type": "yg_base_ring_init",
+          "fields": {},
+          "inputs": {
+            "PIN": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 21
+                }
+              }
+            },
+            "CNT": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 16
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_ring_cfg",
+          "fields": {},
+          "inputs": {
+            "BRI": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 50
+                }
+              }
+            },
+            "OFF": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_ring_fill",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_ring_angle",
+          "fields": {},
+          "inputs": {
+            "ANG": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 0
+                }
+              }
+            },
+            "W": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_ring_half",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_ring_bar",
+          "fields": {},
+          "inputs": {
+            "VAL": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 50
+                }
+              }
+            },
+            "MAX": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 100
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_ring_step",
+          "fields": {},
+          "inputs": {
+            "STEP": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 2
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "YG_BASE_CAT_OLED",
+      "name": "OLED 显示屏",
+      "colour": "#78909c",
+      "contents": [
+        {
+          "kind": "block",
+          "type": "yg_base_oled_init",
+          "fields": {},
+          "inputs": {
+            "SDA": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 20
+                }
+              }
+            },
+            "SCL": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 19
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_oled_init_mux",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_oled_cfg",
+          "fields": {},
+          "inputs": {
+            "BRI": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 128
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_oled_ctrl",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_oled_lines",
+          "fields": {},
+          "inputs": {
+            "L1": {
+              "shadow": {
+                "type": "text",
+                "fields": {
+                  "TEXT": "READY"
+                }
+              }
+            },
+            "L2": {
+              "shadow": {
+                "type": "text",
+                "fields": {
+                  "TEXT": "yugege v2.0"
+                }
+              }
+            },
+            "L3": {
+              "shadow": {
+                "type": "text",
+                "fields": {
+                  "TEXT": ""
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_oled_sync",
+          "fields": {},
+          "inputs": {
+            "VBAT": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 7.4
+                }
+              }
+            },
+            "YAW": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 0
+                }
+              }
+            },
+            "SPD": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 0
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "YG_BASE_CAT_EXT_MOTOR",
+      "name": "Actuator 外接执行器",
+      "colour": "#ef5350",
+      "contents": [
+        {
+          "kind": "block",
+          "type": "yg_base_ext_init",
+          "fields": {},
+          "inputs": {
+            "IN1": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 10
+                }
+              }
+            },
+            "IN2": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 11
+                }
+              }
+            },
+            "EA": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": -1
+                }
+              }
+            },
+            "EB": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": -1
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_ext_cfg",
+          "fields": {},
+          "inputs": {
+            "TPR": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 1060.8
+                }
+              }
+            },
+            "DZ": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 25
+                }
+              }
+            },
+            "FK": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 2.4
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_ext_run_pct",
+          "fields": {},
+          "inputs": {
+            "PCT": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 50
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_ext_stop",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_ext_calib_ff",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_ext_run_rpm",
+          "fields": {},
+          "inputs": {
+            "RPM": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 60
+                }
+              }
+            },
+            "MS": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 1000
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_ext_ticks",
+          "fields": {},
+          "inputs": {}
+        }
+      ]
+    },
+    {
+      "id": "YG_BASE_CAT_WIRELESS",
+      "name": "Wireless 无线与遥控",
+      "colour": "#42a5f5",
+      "contents": [
+        {
+          "kind": "block",
+          "type": "yg_base_pad_init",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_pad_connect",
+          "fields": {},
+          "inputs": {
+            "MS": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 5000
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_pad_connected",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_pad_btn",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_pad_axis",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_espnow_init",
+          "fields": {},
+          "inputs": {
+            "CH": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_espnow_send",
+          "fields": {},
+          "inputs": {
+            "DATA": {
+              "shadow": {
+                "type": "text",
+                "fields": {
+                  "TEXT": "GO"
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_espnow_avail",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_base_espnow_read",
+          "fields": {},
+          "inputs": {}
+        }
+      ]
+    }
+  ]
+}

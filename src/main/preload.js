@@ -11,6 +11,9 @@ contextBridge.exposeInMainWorld('bridge', {
     save: (content, forceDialog) => ipcRenderer.invoke('project:save', content, forceDialog),
     open: () => ipcRenderer.invoke('project:open')
   },
+  packages: {
+    list: () => ipcRenderer.invoke('packages:list')
+  },
   toolchain: {
     detect: () => ipcRenderer.invoke('toolchain:detect')
   },

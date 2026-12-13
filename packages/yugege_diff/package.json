@@ -1,0 +1,670 @@
+{
+  "name": "yugege_diff",
+  "title": "Yugege Diff 双轮差速",
+  "version": "2.0.0",
+  "author": "宇哥哥",
+  "description": "Yugege Diff 双轮差速 v2.0（370 M3/M4 默认双通道 / M1M2 闲置通道锁定 / 一键默认参数 / 开环·PWM闭环·RPM闭环全分层）",
+  "blocks": "blocks.js",
+  "generator": "generator.js",
+  "lib": "lib",
+  "categories": [
+    {
+      "id": "YG_DIFF_HW",
+      "name": "Setup 硬件初始化",
+      "colour": "#2e7d32",
+      "contents": [
+        {
+          "kind": "block",
+          "type": "yg_diff_init_wheel",
+          "fields": {
+            "SIDE": "L",
+            "DIR": "1",
+            "EINV": "-1"
+          },
+          "inputs": {
+            "IN1": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 15
+                }
+              }
+            },
+            "IN2": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 16
+                }
+              }
+            },
+            "EA": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 17
+                }
+              }
+            },
+            "EB": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 18
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_diff_init_wheel",
+          "fields": {
+            "SIDE": "R",
+            "DIR": "-1",
+            "EINV": "-1"
+          },
+          "inputs": {
+            "IN1": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 4
+                }
+              }
+            },
+            "IN2": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 5
+                }
+              }
+            },
+            "EA": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 6
+                }
+              }
+            },
+            "EB": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 7
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_diff_lock_idle",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_diff_bind_imu",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_diff_deinit",
+          "fields": {},
+          "inputs": {}
+        }
+      ]
+    },
+    {
+      "id": "YG_DIFF_CALIB",
+      "name": "Params 参数与标定",
+      "colour": "#388e3c",
+      "contents": [
+        {
+          "kind": "block",
+          "type": "yg_diff_init_default_params",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_diff_set_geometry",
+          "fields": {},
+          "inputs": {
+            "CIRC": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 210
+                }
+              }
+            },
+            "TRACK": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 172
+                }
+              }
+            },
+            "TPR": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 937
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_diff_set_pwm_tuning",
+          "fields": {},
+          "inputs": {
+            "MIN": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 9
+                }
+              }
+            },
+            "ACC": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 35
+                }
+              }
+            },
+            "DEC": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 25
+                }
+              }
+            },
+            "HKP": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_diff_set_rpm_ff",
+          "fields": {},
+          "inputs": {
+            "DZ": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 30.84
+                }
+              }
+            },
+            "FK": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 1.764
+                }
+              }
+            },
+            "MAXR": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 182.4
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_diff_set_rpm_pi",
+          "fields": {},
+          "inputs": {
+            "KP": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 1.5
+                }
+              }
+            },
+            "KI": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 13
+                }
+              }
+            },
+            "IB": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 25
+                }
+              }
+            },
+            "RAMP": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 200
+                }
+              }
+            },
+            "YKP": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 2.2
+                }
+              }
+            },
+            "YFL": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 0.4
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_diff_set_yaw_turn",
+          "fields": {},
+          "inputs": {
+            "TKP": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 2
+                }
+              }
+            },
+            "MAXR": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 100
+                }
+              }
+            },
+            "MINR": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 10
+                }
+              }
+            },
+            "TOL": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 0.7
+                }
+              }
+            },
+            "SETMS": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 150
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_diff_load_calib",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_diff_save_calib",
+          "fields": {},
+          "inputs": {}
+        }
+      ]
+    },
+    {
+      "id": "YG_DIFF_OPEN",
+      "name": "Open-Loop 开环直驱",
+      "colour": "#43a047",
+      "contents": [
+        {
+          "kind": "block",
+          "type": "yg_diff_open_drive",
+          "fields": {},
+          "inputs": {
+            "LPCT": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 50
+                }
+              }
+            },
+            "RPCT": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 50
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_diff_open_move",
+          "fields": {},
+          "inputs": {
+            "PCT": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 50
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_diff_teleop_pad",
+          "fields": {},
+          "inputs": {
+            "MAXP": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 60
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_diff_stop",
+          "fields": {},
+          "inputs": {}
+        }
+      ]
+    },
+    {
+      "id": "YG_DIFF_PWM",
+      "name": "PWM Loop PWM闭环",
+      "colour": "#00897b",
+      "contents": [
+        {
+          "kind": "block",
+          "type": "yg_diff_pwm_move",
+          "fields": {},
+          "inputs": {
+            "PCT": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 50
+                }
+              }
+            },
+            "MS": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 1000
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_diff_pwm_distance",
+          "fields": {},
+          "inputs": {
+            "PCT": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 50
+                }
+              }
+            },
+            "DIST": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 500
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_diff_pwm_step_heading",
+          "fields": {},
+          "inputs": {
+            "PCT": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 45
+                }
+              }
+            },
+            "YAW": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_diff_pwm_turn",
+          "fields": {},
+          "inputs": {
+            "ANG": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 90
+                }
+              }
+            },
+            "MAXP": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 45
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "YG_DIFF_RPM",
+      "name": "RPM Loop RPM闭环",
+      "colour": "#5c6bc0",
+      "contents": [
+        {
+          "kind": "block",
+          "type": "yg_diff_rpm_move",
+          "fields": {},
+          "inputs": {
+            "RPM": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 120
+                }
+              }
+            },
+            "MS": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 1500
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_diff_rpm_distance",
+          "fields": {},
+          "inputs": {
+            "RPM": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 100
+                }
+              }
+            },
+            "DIST": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 500
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_diff_rpm_turn",
+          "fields": {},
+          "inputs": {
+            "ANG": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 90
+                }
+              }
+            },
+            "MAXR": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 100
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "YG_DIFF_TEST",
+      "name": "Debug 校准与调试",
+      "colour": "#ef6c00",
+      "contents": [
+        {
+          "kind": "block",
+          "type": "yg_diff_calib_ff",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_diff_verify_ppr",
+          "fields": {},
+          "inputs": {
+            "SEC": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_diff_test_wheel_open",
+          "fields": {},
+          "inputs": {
+            "PCT": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 40
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_diff_test_wheel_rpm",
+          "fields": {},
+          "inputs": {
+            "RPM": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 100
+                }
+              }
+            },
+            "MS": {
+              "shadow": {
+                "type": "math_number",
+                "fields": {
+                  "NUM": 1500
+                }
+              }
+            }
+          }
+        },
+        {
+          "kind": "block",
+          "type": "yg_diff_get_encoder",
+          "fields": {},
+          "inputs": {}
+        },
+        {
+          "kind": "block",
+          "type": "yg_diff_clear_encoder",
+          "fields": {},
+          "inputs": {}
+        }
+      ]
+    }
+  ]
+}

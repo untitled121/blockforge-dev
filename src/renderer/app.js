@@ -1421,13 +1421,20 @@
 
   /* ================= 启动 ================= */
 
-  function boot() {
+  async function boot() {
     if (!BOARDS.length) {
       document.body.innerHTML = '<p style="padding:40px">未找到板卡描述文件 boards/boards.js，请检查目录结构。</p>';
       return;
     }
 
     state.board = defaultBoard();
+
+    // 先加载可配置积木包，再初始化工具箱（包分类会注入 BF.packageCategories）
+    try {
+      if (BF.loadPackages) await BF.loadPackages();
+    } catch (e) {
+      console.error('积木包加载失败：', e);
+    }
 
     bindTabs();
     initWorkspace();

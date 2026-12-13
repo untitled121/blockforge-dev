@@ -8,6 +8,7 @@ const runtime = require('./runtime');
 function gujianRoot() {
   const candidates = [
     path.join(process.cwd(), 'GuJian'),
+    path.join(process.resourcesPath, 'GuJian'),
     path.join(app.getAppPath(), 'GuJian'),
     path.join(app.getAppPath(), '..', 'GuJian')
   ];

@@ -11,6 +11,8 @@ function runtimeRoots() {
   if (process.env.BF_RUNTIME_ROOT) roots.push(process.env.BF_RUNTIME_ROOT);
   roots.push(path.join(process.cwd(), 'vendor', 'runtime'));
   try {
+    // 打包版：extraResources 位于 process.resourcesPath/vendor/runtime（首选）
+    roots.push(path.join(process.resourcesPath, 'vendor', 'runtime'));
     roots.push(path.join(app.getAppPath(), 'vendor', 'runtime'));
     roots.push(path.join(app.getAppPath(), '..', 'vendor', 'runtime'));
   } catch (_) { /* noop — 非 Electron 环境 */ }
