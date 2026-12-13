@@ -22,3 +22,6 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# UI 调试截图与临时脚本
+.ui-shots/

@@ -41,17 +41,29 @@
     "files": [
       "src/**/*",
       "boards/**/*",
-      "GuJian/**/*",
-      "vendor/runtime/**/*",
+      "profiles/**/*",
       "package.json"
+    ],
+    "extraResources": [
+      { "from": "GuJian", "to": "GuJian" },
+      { "from": "vendor/runtime", "to": "vendor/runtime" }
     ],
     "directories": {
       "output": "dist"
     },
     "win": {
       "target": [
-        "nsis"
-      ]
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "BlockForge 积木工坊"
     }
   }
 }

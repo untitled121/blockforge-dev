@@ -59,14 +59,14 @@
 
   var CATEGORIES = {
     setup: {
-      kind: 'category', name: '程序结构', colour: '#0f9d9d',
+      kind: 'category', name: '程序结构', colour: '#0f9d9d', cssConfig: { row: 'blocklyTreeRow bf-cat-setup' },
       contents: [
         { kind: 'block', type: 'bf_setup' },
         { kind: 'block', type: 'bf_loop' }
       ]
     },
     io: {
-      kind: 'category', name: '硬件 IO', colour: '#0f9d9d',
+      kind: 'category', name: '硬件 IO', colour: '#0f9d9d', cssConfig: { row: 'blocklyTreeRow bf-cat-io' },
       contents: [
         { kind: 'block', type: 'bf_pin_mode' },
         { kind: 'block', type: 'bf_digital_write' },
@@ -77,7 +77,7 @@
       ]
     },
     serial: {
-      kind: 'category', name: '串口通信', colour: '#4a90d9',
+      kind: 'category', name: '串口通信', colour: '#4a90d9', cssConfig: { row: 'blocklyTreeRow bf-cat-serial' },
       contents: [
         { kind: 'block', type: 'bf_serial_begin' },
         { kind: 'block', type: 'bf_serial_print' },
@@ -87,7 +87,7 @@
       ]
     },
     network: {
-      kind: 'category', name: '网络 WiFi', colour: '#7d5ba6',
+      kind: 'category', name: '网络 WiFi', colour: '#7d5ba6', cssConfig: { row: 'blocklyTreeRow bf-cat-network' },
       contents: [
         { kind: 'block', type: 'bf_wifi_connect' },
         { kind: 'block', type: 'bf_wifi_connected' },
@@ -99,7 +99,7 @@
       ]
     },
     mqtt: {
-      kind: 'category', name: 'MQTT 物联网', colour: '#2c7a7b',
+      kind: 'category', name: 'MQTT 物联网', colour: '#2c7a7b', cssConfig: { row: 'blocklyTreeRow bf-cat-mqtt' },
       contents: [
         { kind: 'block', type: 'bf_mqtt_connect' },
         { kind: 'block', type: 'bf_mqtt_connected' },
@@ -111,7 +111,7 @@
       ]
     },
     control: {
-      kind: 'category', name: '控制', colour: '#b06ab3',
+      kind: 'category', name: '控制', colour: '#b06ab3', cssConfig: { row: 'blocklyTreeRow bf-cat-control' },
       contents: [
         { kind: 'block', type: 'controls_if' },
         { kind: 'block', type: 'controls_repeat_ext' },
@@ -121,7 +121,7 @@
       ]
     },
     logic: {
-      kind: 'category', name: '逻辑', colour: '#4a90d9',
+      kind: 'category', name: '逻辑', colour: '#4a90d9', cssConfig: { row: 'blocklyTreeRow bf-cat-logic' },
       contents: [
         { kind: 'block', type: 'logic_compare' },
         { kind: 'block', type: 'logic_operation' },
@@ -130,7 +130,7 @@
       ]
     },
     math: {
-      kind: 'category', name: '数学', colour: '#5b8c5a',
+      kind: 'category', name: '数学', colour: '#5b8c5a', cssConfig: { row: 'blocklyTreeRow bf-cat-math' },
       contents: [
         { kind: 'block', type: 'math_number' },
         { kind: 'block', type: 'math_arithmetic' },
@@ -143,7 +143,7 @@
       ]
     },
     text: {
-      kind: 'category', name: '文本', colour: '#a5745b',
+      kind: 'category', name: '文本', colour: '#a5745b', cssConfig: { row: 'blocklyTreeRow bf-cat-text' },
       contents: [
         { kind: 'block', type: 'text' },
         { kind: 'block', type: 'text_join' },
@@ -151,10 +151,10 @@
       ]
     },
     variables: {
-      kind: 'category', name: '变量', custom: 'VARIABLE', categorystyle: 'variable_category'
+      kind: 'category', name: '变量', custom: 'VARIABLE', categorystyle: 'variable_category', cssConfig: { row: 'blocklyTreeRow bf-cat-variables' }
     },
     car_structure: {
-      kind: 'category', name: 'ESP32-S3 · 程序', colour: '#0f9d9d',
+      kind: 'category', name: '程序', colour: '#0f9d9d', cssConfig: { row: 'blocklyTreeRow bf-cat-car_structure' },
       contents: [
         { kind: 'block', type: 'bf_car_setup' },
         { kind: 'block', type: 'bf_car_forever' },
@@ -163,7 +163,7 @@
       ]
     },
     car_led: {
-      kind: 'category', name: 'ESP32-S3 · 彩灯', colour: '#e67e22',
+      kind: 'category', name: '彩灯', colour: '#e67e22', cssConfig: { row: 'blocklyTreeRow bf-cat-car_led' },
       contents: [
         { kind: 'block', type: 'bf_car_led_preset' },
         { kind: 'block', type: 'bf_car_led_rgb' },
@@ -171,7 +171,7 @@
       ]
     },
     car_motor: {
-      kind: 'category', name: 'ESP32-S3 · 电机', colour: '#2980b9',
+      kind: 'category', name: '电机', colour: '#2980b9', cssConfig: { row: 'blocklyTreeRow bf-cat-car_motor' },
       contents: [
         { kind: 'block', type: 'bf_car_motor_pct' },
         { kind: 'block', type: 'bf_car_motor_stop' },
@@ -180,7 +180,7 @@
       ]
     },
     car_motion: {
-      kind: 'category', name: 'ESP32-S3 · 运动', colour: '#16a085',
+      kind: 'category', name: '运动', colour: '#16a085', cssConfig: { row: 'blocklyTreeRow bf-cat-car_motion' },
       contents: [
         { kind: 'block', type: 'bf_car_mecanum_vector' },
         { kind: 'block', type: 'bf_car_mecanum_spin' },
@@ -190,7 +190,7 @@
       ]
     },
     car_line: {
-      kind: 'category', name: 'ESP32-S3 · 寻迹', colour: '#27ae60',
+      kind: 'category', name: '寻迹', colour: '#27ae60', cssConfig: { row: 'blocklyTreeRow bf-cat-car_line' },
       contents: [
         { kind: 'block', type: 'bf_car_line_init' },
         { kind: 'block', type: 'bf_car_line_on' },
@@ -200,7 +200,7 @@
       ]
     },
     car_input: {
-      kind: 'category', name: 'ESP32-S3 · 按键', colour: '#8e44ad',
+      kind: 'category', name: '按键', colour: '#8e44ad', cssConfig: { row: 'blocklyTreeRow bf-cat-car_input' },
       contents: [
         { kind: 'block', type: 'bf_car_key_pressed' },
         { kind: 'block', type: 'bf_car_any_key' },
@@ -208,14 +208,14 @@
       ]
     },
     car_sound: {
-      kind: 'category', name: 'ESP32-S3 · 蜂鸣', colour: '#c0392b',
+      kind: 'category', name: '蜂鸣', colour: '#c0392b', cssConfig: { row: 'blocklyTreeRow bf-cat-car_sound' },
       contents: [
         { kind: 'block', type: 'bf_car_beep' },
         { kind: 'block', type: 'bf_car_tone_preset' }
       ]
     },
     car_sense: {
-      kind: 'category', name: 'ESP32-S3 · 传感', colour: '#27ae60',
+      kind: 'category', name: '传感', colour: '#27ae60', cssConfig: { row: 'blocklyTreeRow bf-cat-car_sense' },
       contents: [
         { kind: 'block', type: 'bf_car_battery' },
         { kind: 'block', type: 'bf_car_yaw' },
@@ -225,7 +225,7 @@
       ]
     },
     car_color: {
-      kind: 'category', name: 'ESP32-S3 · 颜色', colour: '#9b59b6',
+      kind: 'category', name: '颜色', colour: '#9b59b6', cssConfig: { row: 'blocklyTreeRow bf-cat-car_color' },
       contents: [
         { kind: 'block', type: 'bf_car_color_init' },
         { kind: 'block', type: 'bf_car_color_is' },
@@ -233,14 +233,14 @@
       ]
     },
     car_oled: {
-      kind: 'category', name: 'ESP32-S3 · 屏幕', colour: '#34495e',
+      kind: 'category', name: '屏幕', colour: '#34495e', cssConfig: { row: 'blocklyTreeRow bf-cat-car_oled' },
       contents: [
         { kind: 'block', type: 'bf_car_oled_init' },
         { kind: 'block', type: 'bf_car_oled_text' }
       ]
     },
     car_debug: {
-      kind: 'category', name: 'ESP32-S3 · 调试', colour: '#4a90d9',
+      kind: 'category', name: '调试', colour: '#4a90d9', cssConfig: { row: 'blocklyTreeRow bf-cat-car_debug' },
       contents: [
         { kind: 'block', type: 'bf_car_print' },
         { kind: 'block', type: 'text' }

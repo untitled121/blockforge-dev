@@ -44,6 +44,79 @@
     lastEditorMode: null
   };
 
+  /* ================= 应用内对话框（替代原生 confirm/alert） =================
+   * 为什么不用原生 confirm/alert：Electron 下原生对话框是 OS 级模态窗口，会让
+   * 整个窗口失焦；关闭后 Chromium 的焦点态不同步，导致代码区「有光标却打不进字」
+   * （真实键盘依赖 OS 焦点路由，JS 的 field.focus() 无法修复 OS 焦点）。
+   * 应用内 DOM 弹窗全程不离开页面，焦点完全可控。
+   */
+  function showDialog(options) {
+    options = options || {};
+    var overlay = document.createElement('div');
+    overlay.className = 'bf-dialog-overlay';
+    overlay.setAttribute('role', 'alertdialog');
+
+    var box = document.createElement('div');
+    box.className = 'bf-dialog';
+
+    var msg = document.createElement('div');
+    msg.className = 'bf-dialog-msg';
+    msg.textContent = options.message || '';
+
+    var actions = document.createElement('div');
+    actions.className = 'bf-dialog-actions';
+
+    var okBtn = document.createElement('button');
+    okBtn.type = 'button';
+    okBtn.className = 'bf-dialog-btn bf-dialog-primary' + (options.danger ? ' bf-dialog-danger' : '');
+    okBtn.textContent = options.confirmText || '确定';
+
+    var cancelBtn = null;
+
+    function close() {
+      document.removeEventListener('keydown', onKey, true);
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+    }
+    function confirm() { close(); if (options.onOk) options.onOk(true); }
+    function cancel() { close(); if (options.onCancel) options.onCancel(false); }
+    function onKey(e) {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cancel(); }
+      else if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); confirm(); }
+    }
+
+    okBtn.addEventListener('click', confirm);
+
+    if (options.onCancel) {
+      cancelBtn = document.createElement('button');
+      cancelBtn.type = 'button';
+      cancelBtn.className = 'bf-dialog-btn';
+      cancelBtn.textContent = options.cancelText || '取消';
+      cancelBtn.addEventListener('click', cancel);
+      actions.appendChild(cancelBtn);
+    }
+    actions.appendChild(okBtn);
+
+    box.appendChild(msg);
+    box.appendChild(actions);
+    overlay.appendChild(box);
+    document.body.appendChild(overlay);
+
+    (cancelBtn || okBtn).focus();
+    document.addEventListener('keydown', onKey, true);
+  }
+
+  function bfConfirm(message, onOk, onCancel, options) {
+    showDialog(Object.assign({
+      message: message,
+      onOk: onOk,
+      onCancel: onCancel || function () {}
+    }, options || {}));
+  }
+
+  function bfAlert(message, onOk) {
+    showDialog({ message: message, confirmText: '知道了', onOk: onOk || function () {} });
+  }
+
   /* ================= DOM ================= */
   var $ = function (id) { return document.getElementById(id); };
   var el = {
@@ -77,7 +150,10 @@
     serialInput: $('serialInput'),
     serialAutoScroll: $('serialAutoScroll'),
     statusText: $('statusText'),
-    toolchainInfo: $('toolchainInfo')
+    toolchainInfo: $('toolchainInfo'),
+    btnWinMin: $('btnWinMin'),
+    btnWinMax: $('btnWinMax'),
+    btnWinClose: $('btnWinClose')
   };
 
   /* ================= 工具函数 ================= */
@@ -614,27 +690,32 @@
     for (i = 0; i < EXAMPLES.length; i++) if (EXAMPLES[i].id === id) ex = EXAMPLES[i];
     if (!ex) return false;
 
-    if (!silent && state.workspace.getAllBlocks(false).length &&
-        !confirm('载入示例会替换当前画布内容，确定吗？')) {
-      el.exampleSelect.value = '';
-      return false;
+    function apply() {
+      var b = boardById(ex.board);
+      if (b && b.id !== state.board.id) {
+        applyBoard(b, true);
+        el.boardSelect.value = b.id;
+      }
+
+      state.workspace.clear();
+      Blockly.serialization.workspaces.load(ex.workspace, state.workspace);
+      state.projectPath = null;
+      refreshCode();
+      autosave();
+      Blockly.svgResize(state.workspace);
+
+      setStatus('已载入示例：' + ex.name, 'is-ok');
+      if (ex.note) log('[示例] ' + ex.name + ' —— ' + ex.note);
     }
 
-    var b = boardById(ex.board);
-    if (b && b.id !== state.board.id) {
-      applyBoard(b, true);
-      el.boardSelect.value = b.id;
+    if (silent || !state.workspace.getAllBlocks(false).length) {
+      apply();
+    } else {
+      bfConfirm('载入示例会替换当前画布内容，确定吗？', function (ok) {
+        if (ok) apply();
+        else el.exampleSelect.value = '';
+      });
     }
-
-    state.workspace.clear();
-    Blockly.serialization.workspaces.load(ex.workspace, state.workspace);
-    state.projectPath = null;
-    refreshCode();
-    autosave();
-    Blockly.svgResize(state.workspace);
-
-    setStatus('已载入示例：' + ex.name, 'is-ok');
-    if (ex.note) log('[示例] ' + ex.name + ' —— ' + ex.note);
     return true;
   }
 
@@ -756,8 +837,12 @@
   }
 
   async function newProject() {
-    if (state.workspace.getAllBlocks(false).length &&
-        !confirm('新建会清空当前画布，确定吗？')) return;
+    if (state.workspace.getAllBlocks(false).length) {
+      var ok = await new Promise(function (resolve) {
+        bfConfirm('新建会清空当前画布，确定吗？', function (r) { resolve(r); });
+      });
+      if (!ok) return;
+    }
     state.workspace.clear();
     state.projectPath = null;
     state.codeDirty = false;
@@ -787,7 +872,10 @@
     var msg = kind === 'init'
       ? '将全片擦除并烧录 GuJian 固件，并预装 drivers。\n请关闭 Thonny，确认继续？'
       : '将覆盖板载底层驱动（chassis.py 等），不修改 main.py。\n确认继续？';
-    if (!confirm(msg)) return;
+    var ok = await new Promise(function (resolve) {
+      bfConfirm(msg, function (r) { resolve(r); });
+    });
+    if (!ok) return;
 
     state.compiling = true;
     setBusyButtons(true);
@@ -1028,7 +1116,7 @@
         el.toolchainInfo.className = 'muted is-err';
         el.toolchainInfo.style.cursor = 'pointer';
         el.toolchainInfo.onclick = function () {
-          alert('离线版需内置 Python 工具链（mpremote / esptool / pyserial）。\n\n' +
+          bfAlert('离线版需内置 Python 工具链（mpremote / esptool / pyserial）。\n\n' +
                 '开发者在项目根目录执行一次：\n  npm run setup:toolchain\n\n' +
                 '完成后重启 BlockForge。\n' +
                 '最终用户应使用已打包的安装程序，无需 pip。');
@@ -1048,7 +1136,7 @@
       el.toolchainInfo.className = 'muted is-err';
       el.toolchainInfo.style.cursor = 'pointer';
       el.toolchainInfo.onclick = function () {
-        alert('当前是 Arduino/C++ 板卡模式，需要安装 arduino-cli。\n\n' +
+        bfAlert('当前是 Arduino/C++ 板卡模式，需要安装 arduino-cli。\n\n' +
               '若做 ESP32-S3 竞赛小车：请在顶栏「板卡」中选择\n「ESP32-S3 竞赛小车 (MicroPython)」，无需 arduino-cli。');
       };
     }
@@ -1222,6 +1310,11 @@
     el.btnNew.addEventListener('click', newProject);    el.btnOpen.addEventListener('click', openProject);
     el.btnSave.addEventListener('click', function () { saveProject(false); });
 
+    // 自绘标题栏：窗口控制按钮
+    if (el.btnWinMin) el.btnWinMin.addEventListener('click', function () { if (bridge && bridge.window) bridge.window.minimize(); });
+    if (el.btnWinMax) el.btnWinMax.addEventListener('click', function () { if (bridge && bridge.window) bridge.window.toggleMaximize(); });
+    if (el.btnWinClose) el.btnWinClose.addEventListener('click', function () { if (bridge && bridge.window) bridge.window.close(); });
+
     el.btnVerify.addEventListener('click', function () { runBuild(false); });
     el.btnUpload.addEventListener('click', function () { runBuild(true); });
     if (el.btnInitFirmware) {
@@ -1247,13 +1340,24 @@
       el.btnSyncFromBlocks.title = '用当前积木重新生成代码（会覆盖手改内容）';
       el.btnSyncFromBlocks.setAttribute('type', 'button');
       el.btnSyncFromBlocks.addEventListener('click', function () {
-        if (state.codeDirty && !confirm('将覆盖手改内容，确定？')) return;
-        state.codeDirty = false;
-        markEditorDirty(false);
-        syncCodeFromBlocks({ force: true, clearHistory: true });
-        updateCodeStats();
-        updateCodePanelMode();
-        setStatus('已从积木刷新代码', 'is-ok');
+        function doRefresh() {
+          state.codeDirty = false;
+          markEditorDirty(false);
+          syncCodeFromBlocks({ force: true, clearHistory: true });
+          if (BF.codeEditor && BF.codeEditor.resyncInput) BF.codeEditor.resyncInput();
+          updateCodeStats();
+          updateCodePanelMode();
+          if (BF.codeEditor && BF.codeEditor.resyncFocus) BF.codeEditor.resyncFocus();
+          setStatus('已从积木刷新代码', 'is-ok');
+        }
+        if (!state.codeDirty) {
+          doRefresh();
+          return;
+        }
+        bfConfirm('将覆盖手改内容，确定？', function (ok) {
+          if (ok) doRefresh();
+          else if (BF.codeEditor && BF.codeEditor.resyncFocus) BF.codeEditor.resyncFocus();
+        });
       });
     }
 

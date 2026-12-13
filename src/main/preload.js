@@ -39,5 +39,10 @@ contextBridge.exposeInMainWorld('bridge', {
   },
   onMenuAction: (cb) => {
     ipcRenderer.on('menu:action', (_e, action) => cb(action));
+  },
+  window: {
+    minimize: () => ipcRenderer.send('window:minimize'),
+    toggleMaximize: () => ipcRenderer.send('window:toggle-maximize'),
+    close: () => ipcRenderer.send('window:close')
   }
 });

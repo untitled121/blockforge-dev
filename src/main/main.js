@@ -24,7 +24,8 @@ function createWindow() {
     minWidth: 1024,
     minHeight: 640,
     title: 'BlockForge 积木工坊',
-    backgroundColor: '#f7f9fb',
+    backgroundColor: '#2fa4e0',
+    frame: false,               // 无边框：去掉原生黑色标题栏，改自绘标题栏
     show: false,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
@@ -119,6 +120,16 @@ function buildMenu() {
 
   Menu.setApplicationMenu(Menu.buildFromTemplate(template));
 }
+
+/* ---------------- 窗口控制（自绘标题栏） ---------------- */
+
+ipcMain.on('window:minimize', () => { if (mainWindow) mainWindow.minimize(); });
+ipcMain.on('window:toggle-maximize', () => {
+  if (!mainWindow) return;
+  if (mainWindow.isMaximized()) mainWindow.unmaximize();
+  else mainWindow.maximize();
+});
+ipcMain.on('window:close', () => { if (mainWindow) mainWindow.close(); });
 
 /* ---------------- 文件读写 ---------------- */
 
