@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "notes": "与 Mixly v2 相同思路：foundation 必选 + chassis 三选一；另提供竞赛一体包 esp32robot 2.2。",
+  "exclusiveGroups": {
+    "chassis": ["yugege-diff-v2", "yugege-mecanum-v2", "yugege-maze-v2"]
+  },
+  "modules": [
+    {
+      "id": "esp32robot-unified",
+      "type": "builtin",
+      "role": "preset",
+      "label": "竞赛一体 SDK 2.2",
+      "version": "2.2.0"
+    },
+    {
+      "id": "yugege-base-v2",
+      "type": "mixly-package",
+      "role": "foundation",
+      "label": "Base 核心外设",
+      "version": "2.0.0",
+      "zip": "zips/yugege_base_v2.zip",
+      "packageDir": "packages/yugege-base-v2",
+      "mixlyFolder": "yugege_base",
+      "xml": "yugege_base.xml",
+      "blockPrefix": "yg_base_"
+    },
+    {
+      "id": "yugege-diff-v2",
+      "type": "mixly-package",
+      "role": "chassis",
+      "label": "Diff 双轮差速",
+      "version": "2.0.0",
+      "zip": "zips/yugege_diff_v2.zip",
+      "packageDir": "packages/yugege-diff-v2",
+      "mixlyFolder": "yugege_diff",
+      "xml": "yugege_diff.xml",
+      "blockPrefix": "yg_diff_"
+    },
+    {
+      "id": "yugege-mecanum-v2",
+      "type": "mixly-package",
+      "role": "chassis",
+      "label": "Mecanum 麦轮",
+      "version": "2.0.0",
+      "zip": "zips/yugege_mecanum_v2.zip",
+      "packageDir": "packages/yugege-mecanum-v2",
+      "mixlyFolder": "yugege_mecanum",
+      "xml": "yugege_mecanum.xml",
+      "blockPrefix": "yg_mecanum_"
+    },
+    {
+      "id": "yugege-maze-v2",
+      "type": "mixly-package",
+      "role": "chassis",
+      "label": "Maze 迷宫 DRV8837",
+      "version": "2.0.0",
+      "zip": "zips/yugege_maze_v2.zip",
+      "packageDir": "packages/yugege-maze-v2",
+      "mixlyFolder": "yugege_maze",
+      "xml": "yugege_maze.xml",
+      "blockPrefix": "yg_maze_"
+    }
+  ],
+  "kits": [
+    {
+      "id": "competition-2.2",
+      "label": "竞赛一体包（推荐）",
+      "description": "157 块 · 01–12 分类 · 板载 YugegeRobot",
+      "modules": ["esp32robot-unified"],
+      "firmwareProfile": "car-motor-v1",
+      "includesLineBlocks": true
+    },
+    {
+      "id": "modular-base-diff",
+      "label": "模块化 · 基础 + 差速",
+      "description": "Mixly v2 同款组合 · DiffCar + yg_base 外设",
+      "modules": ["yugege-base-v2", "yugege-diff-v2"],
+      "firmwareProfile": "car-modular-v2",
+      "includesLineBlocks": true
+    },
+    {
+      "id": "modular-base-mecanum",
+      "label": "模块化 · 基础 + 麦轮",
+      "modules": ["yugege-base-v2", "yugege-mecanum-v2"],
+      "firmwareProfile": "car-modular-v2",
+      "includesLineBlocks": true
+    },
+    {
+      "id": "modular-base-maze",
+      "label": "模块化 · 基础 + 迷宫",
+      "modules": ["yugege-base-v2", "yugege-maze-v2"],
+      "firmwareProfile": "car-modular-v2",
+      "includesLineBlocks": true
+    }
+  ]
+}

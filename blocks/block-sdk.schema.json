@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BlockForge block-sdk",
+  "type": "object",
+  "required": ["schemaVersion", "sdk", "categories", "toolbox", "blocks"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "sdk": {
+      "type": "object",
+      "required": ["version"],
+      "properties": {
+        "version": { "type": "string" },
+        "firmwareProfile": { "type": "string" },
+        "python": {
+          "type": "object",
+          "properties": {
+            "importFrom": { "type": "string" },
+            "importClass": { "type": "string" },
+            "instance": { "type": "string" }
+          }
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "colour"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "colour": { "type": "string" }
+        }
+      }
+    },
+    "toolbox": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["categoryId", "items"],
+        "properties": {
+          "categoryId": { "type": "string" },
+          "items": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "required": ["kind", "text"],
+                  "properties": { "kind": { "const": "label" }, "text": { "type": "string" } }
+                },
+                {
+                  "type": "object",
+                  "required": ["kind", "type"],
+                  "properties": { "kind": { "const": "block" }, "type": { "type": "string" } }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "blocks": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["type", "role", "api", "colour"],
+        "properties": {
+          "type": { "type": "string" },
+          "role": { "enum": ["hat", "statement", "value"] },
+          "api": { "type": "string", "description": "对用户/AI 可见的调用描述，不含库实现" },
+          "colour": { "type": "string" },
+          "categoryId": { "type": "string" },
+          "blocklyInit": { "type": "string", "description": "Blockly init 函数体（仅 UI）" },
+          "codegen": { "type": "string", "description": "生成器函数体，仅 robot.* / time.* 调用" },
+          "agentNote": { "type": "string", "description": "给 AI / agent manifest 的额外说明（可选）" }
+        }
+      }
+    }
+  }
+}

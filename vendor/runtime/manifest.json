@@ -6,10 +6,5 @@
     "esptool",
     "pyserial"
   ],
-  "versions": {
-    "mpremote": "1.29.0",
-    "esptool": "5.7.0",
-    "pyserial": "3.5"
-  },
-  "installedAt": "2026-12-13T02:45:00+08:00"
+  "installedAt": "2026-12-14T19:27:54.235Z"
 }

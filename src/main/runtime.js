@@ -9,14 +9,50 @@ const TOOLCHAIN_ID = 'blockforge-bundled-python';
 function runtimeRoots() {
   const roots = [];
   if (process.env.BF_RUNTIME_ROOT) roots.push(process.env.BF_RUNTIME_ROOT);
-  roots.push(path.join(process.cwd(), 'vendor', 'runtime'));
+
+  let packaged = false;
   try {
-    // 打包版：extraResources 位于 process.resourcesPath/vendor/runtime（首选）
+    packaged = app.isPackaged;
+  } catch (_) { /* 非 Electron */ }
+
+  // 开发态优先用仓库内 vendor/runtime，避免误命中 Electron/Node 安装目录下的空路径
+  if (!packaged) {
+    roots.push(path.join(process.cwd(), 'vendor', 'runtime'));
+    try {
+      roots.push(path.join(app.getAppPath(), 'vendor', 'runtime'));
+      roots.push(path.join(app.getAppPath(), '..', 'vendor', 'runtime'));
+    } catch (_) { /* noop */ }
+  }
+
+  // electron-builder extraResources → <install>/resources/vendor/runtime
+  if (process.resourcesPath) {
     roots.push(path.join(process.resourcesPath, 'vendor', 'runtime'));
-    roots.push(path.join(app.getAppPath(), 'vendor', 'runtime'));
-    roots.push(path.join(app.getAppPath(), '..', 'vendor', 'runtime'));
-  } catch (_) { /* noop — 非 Electron 环境 */ }
-  return roots;
+  }
+  if (process.execPath) {
+    roots.push(path.join(path.dirname(process.execPath), 'resources', 'vendor', 'runtime'));
+  }
+  if (process.env.PORTABLE_EXECUTABLE_DIR) {
+    roots.push(path.join(process.env.PORTABLE_EXECUTABLE_DIR, 'resources', 'vendor', 'runtime'));
+  }
+
+  if (packaged) {
+    roots.push(path.join(process.cwd(), 'vendor', 'runtime'));
+    try {
+      roots.push(path.join(app.getAppPath(), 'vendor', 'runtime'));
+      roots.push(path.join(app.getAppPath(), '..', 'vendor', 'runtime'));
+    } catch (_) { /* noop */ }
+  }
+
+  const seen = new Set();
+  const out = [];
+  for (const r of roots) {
+    if (!r) continue;
+    const n = path.normalize(r);
+    if (seen.has(n)) continue;
+    seen.add(n);
+    out.push(n);
+  }
+  return out;
 }
 
 function pythonHome(root) {
@@ -49,9 +85,23 @@ function bundledMpremoteExe() {
   return null;
 }
 
-/** 优先内置 Python，其次 BF_PYTHON，最后系统 python */
+function isExistingExe(filePath) {
+  if (!filePath || typeof filePath !== 'string') return false;
+  if (!/[\\/]/.test(filePath)) return true;
+  try {
+    return fs.existsSync(filePath);
+  } catch (_) {
+    return false;
+  }
+}
+
+/** 优先内置 Python，其次有效的 BF_PYTHON，最后系统 python */
 function pythonCmd() {
-  return process.env.BF_PYTHON || bundledPythonExe() || 'python';
+  const bundled = bundledPythonExe();
+  if (bundled) return bundled;
+  const envPy = process.env.BF_PYTHON;
+  if (envPy && isExistingExe(envPy)) return envPy;
+  return 'python';
 }
 
 function spawnEnv() {
@@ -81,11 +131,23 @@ function readManifest() {
 }
 
 function isBundledReady() {
+  return !!bundledPythonExe();
+}
+
+function toolchainDebugInfo() {
   const py = bundledPythonExe();
-  if (!py) return false;
   const mp = bundledMpremoteExe();
-  if (mp) return true;
-  return false;
+  let packaged = false;
+  try {
+    packaged = app.isPackaged;
+  } catch (_) { /* noop */ }
+  return {
+    packaged,
+    bundledReady: !!py,
+    pythonExe: py,
+    mpremoteExe: mp,
+    searchRoots: runtimeRoots()
+  };
 }
 
 module.exports = {
@@ -96,5 +158,6 @@ module.exports = {
   pythonCmd,
   spawnEnv,
   readManifest,
-  isBundledReady
+  isBundledReady,
+  toolchainDebugInfo
 };

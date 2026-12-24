@@ -58,9 +58,10 @@ function close() {
   });
 }
 
-function open(portPath, baudRate, onData) {
+function open(portPath, baudRate, onData, options) {
   return new Promise((resolve) => {
     if (!SerialPortClass) return resolve(unavailable());
+    const skipHwReset = !!(options && options.skipHwReset);
 
     close().then(() => {
       try {
@@ -84,12 +85,15 @@ function open(portPath, baudRate, onData) {
             if (onData) onData('\n[串口已断开]\n');
           });
 
-          // 打开监视器时触发一次硬件复位，便于看到 main.py 启动时的 print（CH340/CP2102 常见接法）
           try {
-            port.set({ dtr: false, rts: true });
-            setTimeout(function () {
-              try { port.set({ dtr: false, rts: false }); } catch (_) { /* noop */ }
-            }, 120);
+            if (skipHwReset) {
+              port.set({ dtr: false, rts: false });
+            } else {
+              port.set({ dtr: false, rts: true });
+              setTimeout(function () {
+                try { port.set({ dtr: false, rts: false }); } catch (_) { /* noop */ }
+              }, 120);
+            }
           } catch (_) { /* noop */ }
 
           resolve({ ok: true });
@@ -111,4 +115,66 @@ function write(text) {
   });
 }
 
-module.exports = { list, open, close, write, loadError };
+function isOpen() {
+  return !!(current && current.isOpen);
+}
+
+/** 向 MicroPython 发送多轮 Ctrl+C（监视器已连接时用，等同 Thonny 停止） */
+function interrupt() {
+  return new Promise((resolve) => {
+    if (!current || !current.isOpen) {
+      return resolve({ ok: false, error: '串口未打开' });
+    }
+    const port = current;
+    const chunk = Buffer.from([0x0d, 0x03, 0x03]);
+    let round = 0;
+    const maxRounds = 8;
+
+    function fail(err) {
+      resolve({ ok: false, error: err && err.message ? err.message : String(err) });
+    }
+
+    function next() {
+      if (round >= maxRounds) {
+        port.write(Buffer.from([0x0d, 0x02]), (err) => {
+          if (err) return fail(err);
+          resolve({ ok: true, via: 'serial' });
+        });
+        return;
+      }
+      round += 1;
+      port.write(chunk, (err) => {
+        if (err) return fail(err);
+        setTimeout(next, 85);
+      });
+    }
+    next();
+  });
+}
+
+/** DTR 脉冲硬复位（与打开监视器时的复位类似，用于 Ctrl+C 无效时） */
+function hardResetPulse() {
+  return new Promise((resolve) => {
+    if (!current || !current.isOpen) {
+      return resolve({ ok: false, error: '串口未打开' });
+    }
+    try {
+      current.set({ dtr: false, rts: false });
+      setTimeout(() => {
+        try { current.set({ dtr: true, rts: true }); } catch (e) {
+          return resolve({ ok: false, error: e.message });
+        }
+        setTimeout(() => {
+          try { current.set({ dtr: false, rts: false }); } catch (e) {
+            return resolve({ ok: false, error: e.message });
+          }
+          resolve({ ok: true });
+        }, 55);
+      }, 55);
+    } catch (e) {
+      resolve({ ok: false, error: e.message });
+    }
+  });
+}
+
+module.exports = { list, open, close, write, interrupt, hardResetPulse, isOpen, loadError };

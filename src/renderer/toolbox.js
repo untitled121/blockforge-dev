@@ -250,6 +250,12 @@
 
   /** 按板卡声明的类别顺序组装工具箱 */
   function buildToolbox(board) {
+    if (board && board.runtime === 'micropython' && global.BF.buildCarToolbox) {
+      var keys = (board.categories || []).join(',');
+      if (keys.indexOf('car_sdk') >= 0 || keys.indexOf('car_structure') >= 0) {
+        return global.BF.buildCarToolbox(board);
+      }
+    }
     var wanted = (board && board.categories) || ['setup', 'io', 'serial', 'control', 'logic', 'math', 'text', 'variables'];
     var cats = [];
     wanted.forEach(function (key) {

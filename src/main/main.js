@@ -11,7 +11,8 @@ const fs = require('fs');
 const toolchain = require('./arduino-cli');
 const serial = require('./serial');
 const mpy = require('./transport/micropython');
-const gujian = require('./gujian');
+const firmwareTools = require('./firmware-tools');
+const aiProxy = require('./ai-proxy');
 
 let mainWindow = null;
 
@@ -83,8 +84,8 @@ function buildMenu() {
       submenu: [
         { label: '刷新串口', click: () => send('menu:action', 'refresh-ports') },
         { type: 'separator' },
-        { label: '初始化固件 (GuJian)', click: () => send('menu:action', 'init-firmware') },
-        { label: '同步底层驱动', click: () => send('menu:action', 'sync-drivers') },
+        { label: '初始化固件 (8M/16M 自动)', click: () => send('menu:action', 'init-firmware') },
+        { label: '激活主控…', click: () => send('menu:action', 'license-refresh') },
         { type: 'separator' },
         { label: '编译', accelerator: 'F7', click: () => send('menu:action', 'verify') },
         { label: '上传', accelerator: 'F8', click: () => send('menu:action', 'upload') }
@@ -108,10 +109,7 @@ function buildMenu() {
             type: 'info',
             title: '关于 BlockForge',
             message: 'BlockForge 积木工坊 ' + app.getVersion(),
-            detail: '图形化嵌入式编程工具\n' +
-                    '目标板卡：ESP32-S3 竞赛小车 (MicroPython)\n' +
-                    '积木引擎：Blockly (Apache-2.0)\n' +
-                    '内置 Python 工具链 (mpremote / esptool)'
+            detail: 'ESP32-S3 竞赛小车 · MicroPython'
           })
         }
       ]
@@ -231,14 +229,32 @@ ipcMain.handle('build:run', async (event, payload) => {
   return await toolchain.run(payload, sendLog);
 });
 
+ipcMain.handle('device:health-check', async (event, port) => {
+  await serial.close();
+  await new Promise((r) => setTimeout(r, 350));
+  const sendLog = (chunk) => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('build:log', chunk);
+    }
+  };
+  return mpy.deviceHealthCheck(port, sendLog);
+});
+
 ipcMain.handle('transport:detect', async () => {
+  const runtime = require('./runtime');
   const mp = await mpy.detectMpremote();
   const ard = await toolchain.detect();
-  return { mpremote: mp, arduinoCli: ard, gujianPath: gujian.gujianRoot() };
+  return {
+    mpremote: mp,
+    arduinoCli: ard,
+    firmwarePath: firmwareTools.firmwareRoot(),
+    bundledToolchain: runtime.toolchainDebugInfo()
+  };
 });
 
 ipcMain.handle('transport:upload', async (event, payload) => {
   await serial.close();
+  await new Promise((r) => setTimeout(r, 450));
   const sendLog = (chunk) => {
     if (mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.webContents.send('build:log', chunk);
@@ -254,17 +270,33 @@ ipcMain.handle('firmware:init', async (event, port) => {
       mainWindow.webContents.send('build:log', chunk);
     }
   };
-  return gujian.initFirmware(port, sendLog);
+  return firmwareTools.initFirmware(port, sendLog);
 });
 
-ipcMain.handle('firmware:sync-drivers', async (event, port) => {
+ipcMain.handle('device:license-status', async (event, port) => {
   await serial.close();
   const sendLog = (chunk) => {
     if (mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.webContents.send('build:log', chunk);
     }
   };
-  return gujian.syncDrivers(port, sendLog);
+  const res = await mpy.queryLicense(port, sendLog);
+  await new Promise((r) => setTimeout(r, 550));
+  return res;
+});
+
+ipcMain.handle('device:license-apply', async (event, payload) => {
+  await serial.close();
+  const sendLog = (chunk) => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('build:log', chunk);
+    }
+  };
+  const port = payload && payload.port;
+  const key = payload && payload.licenseKey;
+  const res = await mpy.applyLicense(port, key, sendLog);
+  await new Promise((r) => setTimeout(r, 800));
+  return res;
 });
 
 /* ---------------- 串口 ---------------- */
@@ -273,12 +305,12 @@ ipcMain.handle('serial:list', async () => {
   return await serial.list();
 });
 
-ipcMain.handle('serial:open', async (event, portPath, baudRate) => {
+ipcMain.handle('serial:open', async (event, portPath, baudRate, options) => {
   return await serial.open(portPath, baudRate, (text) => {
     if (mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.webContents.send('serial:data', text);
     }
-  });
+  }, options || {});
 });
 
 ipcMain.handle('serial:close', async () => {
@@ -288,6 +320,8 @@ ipcMain.handle('serial:close', async () => {
 ipcMain.handle('serial:write', async (event, text) => {
   return await serial.write(text);
 });
+
+aiProxy.register(ipcMain);
 
 /* ---------------- 生命周期 ---------------- */
 

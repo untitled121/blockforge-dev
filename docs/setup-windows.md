@@ -63,7 +63,7 @@ npm start
 
 `package.json` 已改为 `npx electron .`，不依赖全局 `electron` 命令。
 
-右下角应显示 **「内置 mpremote x.x · GuJian」**。
+右下角应显示 **「内置 mpremote x.x · firmware」**（或工具链路径提示）。
 
 可选串口模块：
 

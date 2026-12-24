@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http:;">
   <title>BlockForge 积木工坊</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="vendor/codemirror/lib/codemirror.css">
@@ -14,9 +14,11 @@
   <!-- ================= 顶栏 ================= -->
   <header class="topbar">
     <div class="brand">
-      <span class="brand-mark"></span>
-      <span class="brand-name">BlockForge</span>
-      <span class="brand-sub">积木工坊</span>
+      <img class="brand-icon" src="brand-icon.png" width="32" height="32" alt="">
+      <div class="brand-text">
+        <span class="brand-name">BlockForge</span>
+        <span class="brand-sub">积木工坊</span>
+      </div>
     </div>
 
     <div class="topbar-group">
@@ -38,8 +40,9 @@
       <button id="btnOpen" class="btn-ghost">打开</button>
       <button id="btnSave" class="btn-ghost">保存</button>
       <span class="divider"></span>
-      <button id="btnInitFirmware" class="btn-ghost" title="新板或救砖：烧录 GuJian 固件并预装 drivers">初始化固件</button>
-      <button id="btnSyncDrivers" class="btn-ghost" title="伙伴更新 SDK 后同步 drivers">同步驱动</button>
+      <button type="button" id="btnInitFirmware" class="btn-ghost btn-mpy-only" title="烧录固件">初始化固件</button>
+      <button type="button" id="btnLicenseDevice" class="btn-ghost btn-mpy-only" title="填写 MYD1 激活码">激活主控</button>
+      <button type="button" id="btnDeviceCheck" class="btn-ghost btn-mpy-only" title="串口与 SDK 自检">设备自检</button>
       <button id="btnVerify" class="btn-secondary" hidden>编译</button>
       <button id="btnUpload" class="btn-primary">上传</button>
     </div>
@@ -80,6 +83,32 @@
             <textarea id="codeEditor" spellcheck="false" aria-label="生成的代码，可直接编辑"></textarea>
           </div>
         </div>
+        <div id="aiDock" class="ai-dock" hidden aria-label="AI 助手">
+          <div id="aiDockResizer" class="ai-dock-resizer" title="拖动调整 AI 面板高度" aria-label="拖动调整 AI 面板高度"></div>
+          <div class="ai-dock-head">
+            <span class="ai-dock-title">AI 助手</span>
+            <button type="button" id="btnAiSettings" class="btn-mini" title="API 设置">设置</button>
+            <button type="button" id="btnAiClose" class="btn-mini" title="收起">收起</button>
+          </div>
+          <div id="aiChatLog" class="ai-chat-log" aria-live="polite"></div>
+          <div id="aiPreview" class="ai-preview" hidden>
+            <div class="ai-preview-head">
+              <strong id="aiPreviewSummary">预览</strong>
+              <span id="aiPreviewMeta" class="muted"></span>
+            </div>
+            <ul id="aiPreviewIssues" class="ai-preview-issues"></ul>
+            <pre id="aiPreviewCode" class="ai-preview-code" hidden></pre>
+            <div class="ai-preview-actions">
+              <button type="button" id="btnAiApply" class="btn-mini btn-primary-mini">应用到画布</button>
+              <button type="button" id="btnAiDiscard" class="btn-mini">丢弃</button>
+              <button type="button" id="btnAiRepair" class="btn-mini" hidden>修正</button>
+            </div>
+          </div>
+          <div class="ai-compose">
+            <textarea id="aiInput" rows="2" placeholder="描述想让小车做什么…" spellcheck="true"></textarea>
+            <button type="button" id="btnAiSend" class="btn-primary btn-ai-send">发送</button>
+          </div>
+        </div>
         <div id="activityStrip" class="activity-strip" hidden aria-live="polite">
           <div class="activity-strip-inner">
             <div class="activity-row">
@@ -103,6 +132,7 @@
           </select>
           <button id="btnSerialToggle" class="btn-mini">打开串口</button>
           <label class="chk"><input type="checkbox" id="serialAutoScroll" checked> 自动滚动</label>
+          <label class="chk" title="打开串口时不复位板子"><input type="checkbox" id="serialNoReset"> 连接不复位</label>
           <button id="btnSerialClear" class="btn-mini">清空</button>
         </div>
         <div id="serialView" class="serial-view"></div>
@@ -118,8 +148,15 @@
         </div>
         <pre id="logView" class="log-view"></pre>
       </section>
+
+      <button type="button" id="btnToggleAi" class="ai-fab" title="AI 助手" aria-expanded="false">
+        <span class="ai-fab-icon" aria-hidden="true">✦</span>
+        <span class="ai-fab-label">AI</span>
+      </button>
     </aside>
   </main>
+
+  <div id="aiPreviewBlockly" class="ai-preview-blockly-host" aria-hidden="true"></div>
 
   <!-- ================= 底栏 ================= -->
   <footer class="statusbar">
@@ -133,13 +170,17 @@
   <script src="../../boards/boards.js"></script>
   <script src="../../profiles/profiles.js"></script>
   <script src="blocks/arduino.js"></script>
-  <script src="blocks/micropython-car.js"></script>
+  <script src="../../blocks/car/blocks-shell.js"></script>
+  <script src="../../blocks/car/blocks-api.js"></script>
   <script src="blocks/wifi.js"></script>
   <script src="blocks/mqtt.js"></script>
   <script src="generators/arduino.js"></script>
   <script src="generators/arduino-wifi.js"></script>
   <script src="generators/arduino-mqtt.js"></script>
-  <script src="generators/micropython-car.js"></script>
+  <script src="../../blocks/car/micropython-car.js"></script>
+  <script src="../../blocks/car/generators-api.js"></script>
+  <script src="../../blocks/car/toolbox-categories.js"></script>
+  <script src="../../blocks/car/toolbox.js"></script>
   <script src="package-loader.js"></script>
   <script src="toolbox.js"></script>
   <script src="examples.js"></script>
@@ -152,6 +193,23 @@
   <script src="vendor/codemirror/addon/selection/active-line.js"></script>
   <script src="editor-codemirror.js"></script>
   <script src="activity-strip.js"></script>
+  <script src="ai/ai-providers.js"></script>
+  <script src="../../blocks/ai/driver-api-manifest.js"></script>
+  <script src="../../blocks/ai/block-registry.js"></script>
+  <script src="../../blocks/ai/api-surface.js"></script>
+  <script src="../../blocks/ai/recipe-glossary.js"></script>
+  <script src="../../blocks/ai/few-shot-workspaces.js"></script>
+  <script src="../../blocks/ai/block-catalog.js"></script>
+  <script src="../../blocks/ai/workspace-sanitize.js"></script>
+  <script src="ai/parse-response.js"></script>
+  <script src="../../blocks/ai/bare-code.js"></script>
+  <script src="ai/prompt.js"></script>
+  <script src="ai/ai-settings.js"></script>
+  <script src="ai/ai-log.js"></script>
+  <script src="ai/ai-client.js"></script>
+  <script src="ai/chat-present.js"></script>
+  <script src="ai/ai-panel.js"></script>
+  <script src="license-ui.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

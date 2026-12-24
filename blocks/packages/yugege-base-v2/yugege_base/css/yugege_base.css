@@ -1,0 +1,37 @@
+/* 🧰 yugege_base v2.0 分类样式 */
+[id^="YG_BASE_"] .blocklyTreeIcon {
+    display: none !important;
+    width: 0 !important;
+    margin: 0 !important;
+}
+
+[id^="YG_BASE_"].blocklyTreeRow {
+    display: flex !important;
+    align-items: center !important;
+    min-height: 36px !important;
+    border-radius: 0 18px 18px 0;
+    cursor: pointer;
+    margin-bottom: 2px;
+}
+
+[id="YG_BASE_CAT_MAIN"].blocklyTreeRow {
+    background: #3f51b5 !important;
+    color: #ffffff !important;
+    min-height: 44px !important;
+    border-left: 5px solid #1a237e !important;
+}
+
+[id="YG_BASE_CAT_MAIN"] .blocklyTreeLabel {
+    font-size: 15px !important;
+    font-weight: bold !important;
+}
+
+[id^="YG_BASE_"]:not([id="YG_BASE_CAT_MAIN"]) .blocklyTreeLabel {
+    font-size: 14px !important;
+    color: #263238 !important;
+}
+
+[id^="YG_BASE_"]:not([id="YG_BASE_CAT_MAIN"]):hover {
+    background-color: #e8eaf6 !important;
+    border-left: 4px solid #3f51b5 !important;
+}

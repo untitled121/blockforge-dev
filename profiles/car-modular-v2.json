@@ -1,0 +1,16 @@
+{
+  "id": "car-modular-v2",
+  "description": "Mixly v2 模块化积木 — 生成代码使用各扩展 yg_* 库（需板载或同步对应 lib）",
+  "minFirmwareVersion": "2.0.0",
+  "onDeviceModules": [],
+  "entryFile": "main.py",
+  "generator": {
+    "headerLines": [
+      "# BlockForge 生成 — 模块化套装（yg_base / yg_diff 等）",
+      "# 请确认板载已有所选扩展的 MicroPython 库，或向伙伴索取 v2 库同步"
+    ],
+    "initCalls": [],
+    "loopWrapper": "while True:"
+  },
+  "notes": "definitions_ 由 yg_* 积木生成器注入 import；不含自动 robot = YugegeRobot()"
+}

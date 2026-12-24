@@ -1,0 +1,12 @@
+{
+    "name": "yugege_maze",
+    "title": "Yugege Maze 迷宫导航",
+    "version": "2.0.0",
+    "description": "Yugege Maze 迷宫导航 v2.0（DRV8837 履带四态驱动 / 一键默认参数 / 连续展开角防卡死转向 / TOF 两段减速停障与净空微退）",
+    "author": "宇哥哥",
+    "board": [
+        "esp32s3",
+        "mixgo_ce",
+        "mixgo_car"
+    ]
+}

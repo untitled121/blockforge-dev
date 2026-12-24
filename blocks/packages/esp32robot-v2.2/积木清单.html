@@ -1,0 +1,2878 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宇哥哥 ESP32S3Robot Mixly 积木块说明文档 (v2.2.0)</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: #24292e;
+      background: #fff;
+    }
+    .sidebar-toc {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 270px;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 20px 16px;
+      background: #fafafa;
+      border-right: 1px solid #e1e4e8;
+      font-size: 13.5px;
+    }
+    .sidebar-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: #000;
+      margin: 0 0 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e1e4e8;
+    }
+    .sidebar-toc a {
+      display: block;
+      padding: 5px 8px;
+      color: #333;
+      text-decoration: none;
+      border-radius: 4px;
+      line-height: 1.4;
+    }
+    .sidebar-toc a:hover {
+      background: #eaecef;
+      color: #0366d6;
+    }
+    .toc-cnt {
+      color: #6a737d;
+      font-size: 12px;
+    }
+    .markdown-body {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 32px 32px 72px;
+    }
+    @media (min-width: 1180px) {
+      .markdown-body {
+        margin-left: 290px;
+        margin-right: auto;
+      }
+    }
+    @media (max-width: 1179px) {
+      .sidebar-toc { display: none; }
+      .markdown-body { padding: 20px 18px 56px; }
+    }
+    h1, h2, h3, h4 {
+      color: #000;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-top: 1.4em;
+      margin-bottom: 0.6em;
+    }
+    h1 {
+      font-size: 2em;
+      margin-top: 0;
+      padding-bottom: 0.3em;
+      border-bottom: 1px solid #eaecef;
+    }
+    h2 {
+      font-size: 1.55em;
+      padding-bottom: 0.28em;
+      border-bottom: 1px solid #eaecef;
+      margin-top: 2em;
+    }
+    h3 {
+      font-size: 1.22em;
+      margin-top: 1.4em;
+    }
+    h4 {
+      font-size: 1em;
+      margin-top: 0.9em;
+      margin-bottom: 0.4em;
+    }
+    p, ul, ol {
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+    ul, ol {
+      padding-left: 1.8em;
+    }
+    li {
+      margin-bottom: 4px;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+      font-size: 0.88em;
+      background: #f3f4f6;
+      color: #111827;
+      padding: 2px 5px;
+      border-radius: 3px;
+    }
+    code.blk-id {
+      font-size: 0.72em;
+      font-weight: 400;
+      color: #586069;
+      background: #f6f8fa;
+      border: 1px solid #e1e4e8;
+      vertical-align: middle;
+      margin-left: 4px;
+    }
+    pre {
+      background: #f6f8fa;
+      border: 1px solid #e1e4e8;
+      border-radius: 4px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      margin: 0 0 14px;
+      line-height: 1.45;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      font-size: 0.88em;
+    }
+    blockquote {
+      margin: 8px 0 14px;
+      padding: 6px 14px;
+      color: #57606a;
+      background: #fff8c5;
+      border-left: 4px solid #d4a72c;
+      border-radius: 0 4px 4px 0;
+    }
+    blockquote p:last-child {
+      margin-bottom: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 18px;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid #d0d7de;
+      padding: 6px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f6f8fa;
+      font-weight: 600;
+      color: #000;
+    }
+    hr {
+      height: 1px;
+      border: 0;
+      background: #e1e4e8;
+      margin: 22px 0;
+    }
+    .subcat-tag {
+      font-size: 0.95em;
+      font-weight: 600;
+      color: #0366d6;
+      background: #f1f8ff;
+      padding: 5px 10px;
+      border-left: 3px solid #0366d6;
+      margin: 18px 0 10px;
+    }
+    .mobile-toc {
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      background: #f6f8fa;
+      border: 1px solid #e1e4e8;
+      border-radius: 4px;
+    }
+    .mobile-toc summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .mobile-toc a {
+      color: #0366d6;
+      text-decoration: none;
+    }
+    @media (min-width: 1180px) {
+      .mobile-toc { display: none; }
+    }
+    @media print {
+      .sidebar-toc, .mobile-toc { display: none; }
+      .markdown-body { margin: 0; padding: 0; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="sidebar-toc" aria-label="文档目录">
+  <div class="sidebar-title">📚 积木说明目录 (12 分类 / 157 块)</div>
+  <a class="toc-top" href="#quickref">0. 实车参数与接线速查</a><a href="#cat-ESP32S3R_01">⚙️ 1.系统与板载交互 <span class="toc-cnt">(30)</span></a><a href="#cat-ESP32S3R_02">🏎️ 2.双轮驱动底盘 <span class="toc-cnt">(11)</span></a><a href="#cat-ESP32S3R_03">🚙 3.四轮普通驱动底盘 <span class="toc-cnt">(6)</span></a><a href="#cat-ESP32S3R_04">🚜 4.麦轮全向底盘 <span class="toc-cnt">(7)</span></a><a href="#cat-ESP32S3R_05">🧩 5.迷宫双轮(DRV8837) <span class="toc-cnt">(15)</span></a><a href="#cat-ESP32S3R_06">🧭 6.姿态与航向陀螺仪 <span class="toc-cnt">(14)</span></a><a href="#cat-ESP32S3R_07">🎨 7.颜色识别传感器 <span class="toc-cnt">(6)</span></a><a href="#cat-ESP32S3R_08">📡 8.无线与遥控联动 <span class="toc-cnt">(13)</span></a><a href="#cat-ESP32S3R_09">🔧 9.独立电机与执行机构 <span class="toc-cnt">(17)</span></a><a href="#cat-ESP32S3R_10">📺 10.OLED交互与动态UI <span class="toc-cnt">(12)</span></a><a href="#cat-ESP32S3R_11">📏 11.TOF050C激光测距 <span class="toc-cnt">(13)</span></a><a href="#cat-ESP32S3R_12">⭕ 12.圆形RGB灯环 <span class="toc-cnt">(13)</span></a>
+</nav>
+
+<main class="markdown-body">
+  <h1>ESP32S3Robot 积木块使用说明文档 (v2.2.0)</h1>
+  <p>本文档覆盖全部 <strong>12</strong> 个模块分类、共 <strong>157</strong> 个 Mixly 积木块的使用说明与生成示例。按 <code>Ctrl+F</code>（Mac 为 <code>Cmd+F</code>）可直接按中文名、英文 ID、引脚或函数名搜索。</p>
+
+  <details class="mobile-toc">
+    <summary>📑 展开分类目录跳转 (12 大分类)</summary>
+    <ul style="margin-top:8px;"><li><a class="toc-top" href="#quickref">0. 实车参数与接线速查</a></li><li><a href="#cat-ESP32S3R_01">⚙️ 1.系统与板载交互 <span class="toc-cnt">(30)</span></a></li><li><a href="#cat-ESP32S3R_02">🏎️ 2.双轮驱动底盘 <span class="toc-cnt">(11)</span></a></li><li><a href="#cat-ESP32S3R_03">🚙 3.四轮普通驱动底盘 <span class="toc-cnt">(6)</span></a></li><li><a href="#cat-ESP32S3R_04">🚜 4.麦轮全向底盘 <span class="toc-cnt">(7)</span></a></li><li><a href="#cat-ESP32S3R_05">🧩 5.迷宫双轮(DRV8837) <span class="toc-cnt">(15)</span></a></li><li><a href="#cat-ESP32S3R_06">🧭 6.姿态与航向陀螺仪 <span class="toc-cnt">(14)</span></a></li><li><a href="#cat-ESP32S3R_07">🎨 7.颜色识别传感器 <span class="toc-cnt">(6)</span></a></li><li><a href="#cat-ESP32S3R_08">📡 8.无线与遥控联动 <span class="toc-cnt">(13)</span></a></li><li><a href="#cat-ESP32S3R_09">🔧 9.独立电机与执行机构 <span class="toc-cnt">(17)</span></a></li><li><a href="#cat-ESP32S3R_10">📺 10.OLED交互与动态UI <span class="toc-cnt">(12)</span></a></li><li><a href="#cat-ESP32S3R_11">📏 11.TOF050C激光测距 <span class="toc-cnt">(13)</span></a></li><li><a href="#cat-ESP32S3R_12">⭕ 12.圆形RGB灯环 <span class="toc-cnt">(13)</span></a></li></ul>
+  </details>
+
+  <h2 id="quickref">0. 实车参数与接线速查</h2>
+  <p><strong>三台实车陀螺仪标度系数档案</strong>（更换传感器或偏差明显时，用第 6 分类的陀螺仪校准块实测替换）：</p>
+  <table>
+    <thead><tr><th>车号与车型</th><th>标定文件</th><th>陀螺仪系数</th><th>MPU 安装朝向</th></tr></thead>
+    <tbody>
+      <tr><td>1号 · 四轮麦轮 (AT8236)</td><td><code>calib.json</code></td><td><code>0.998</code>（单次明细 1.0134 / 早期 pid/ 1.0154）</td><td>正放 (<code>False</code>)</td></tr>
+      <tr><td>2号 · 双轮差速 (AT8236)</td><td><code>calib_diff.json</code></td><td><code>1.0091</code></td><td><strong>倒置 (<code>True</code>)</strong></td></tr>
+      <tr><td>3号 · 迷宫双轮 (DRV8837)</td><td><code>maze_calib.json</code></td><td><code>1.0</code>（待实测）</td><td>正放 (<code>False</code>)</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>I2C 端口、迷宫 5 键与开机安全保护</strong>：</p>
+  <table>
+    <thead><tr><th>项目</th><th>引脚 / 总线</th><th>硬件说明与注意事项</th></tr></thead>
+    <tbody>
+      <tr><td>AT8236 主板 I2C</td><td><code>I2C0: SDA=20, SCL=19</code></td><td>MPU6050 <code>0x68</code>、OLED <code>0x3C</code>、TCS34725 <code>0x29</code></td></tr>
+      <tr><td>迷宫板 DRV8837 I2C</td><td><code>I2C0: SCL=1, SDA=2</code><br><code>I2C1: SCL=8, SDA=9</code></td><td><code>I2C0</code> 接 MPU6050 (<code>0x68</code>)；<code>I2C1</code> 接 TOF050C (<code>0x29</code>)。注意 TCS34725 固定 <code>0x29</code>，共用总线须改 TOF 地址</td></tr>
+      <tr><td>迷宫 5 键 &amp; 驱动</td><td><code>KEY1~5 = IO35~39</code><br><code>L=(5,6), R=(16,17)</code></td><td>迷宫转向沿用原项目 <strong>逆时针左转 <code>+</code> / 顺时针右转 <code>-</code></strong> 与 <code>11</code> 刹车；<code>boot.py</code> 上电清电机、灭灯环防误动</td></tr>
+    </tbody>
+  </table>
+  <hr>
+
+  
+<section>
+  <h2 id="cat-ESP32S3R_01">⚙️ 1.系统与板载交互</h2>
+  <p class="subcat-tag">📂 系统与底盘主初始化</p>
+<h3 id="blk-esp32s3robot_install_drivers">1.1 🚀 【首次使用】一键固化全部底层驱动到开发板 <code class="blk-id">esp32s3robot_install_drivers</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>print(&quot;🚀 宇哥哥 ESP32-S3 全部核心驱动与出厂标定已固化就绪！&quot;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🚀 【首次使用】一键固化全部底层驱动到开发板</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 系统与底盘主初始化</li>
+</ul>
+<h4>描述</h4>
+<p>向生成代码的头部自动注入全套底层驱动依赖与出厂校验提示。 拖到【当开机】区域顶部或先运行 <code>flash_auto.py</code> 刷入硬件。在 Mixly 首次部署新板子时可搭配命令行脚本 <code>upload_drivers.py</code> 使用，确保开发板根目录存在最新 <code>core_drivers/*.py</code> 和 <code>boot.py</code>。（Mixly 提示：新板子或重刷固件后使用：自动将全部 15 个驱动库写入板载 Flash，终身免重复传输）</p>
+<h4>参数</h4><ul><li>无输入参数。</li></ul>
+<h4>注意事项</h4><blockquote><p>正常日常编写程序时只需使用 <code>robot</code> 初始化即可，<code>Mixly</code> 默认已开启 <code>copyLib: false</code> 不会反复覆盖你的标定 JSON 文件。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+import yugege_robot
+import chassis
+import oled_mixin
+import carui
+import ui
+import mpu6050
+import color_mixin
+import color_sensor
+import motor_mixin
+import espnow_mixin
+import rtos_mixin
+import peripherals
+import config
+import line
+import _utils
+import codex_pad_ble
+import tof050c
+import vl6180x
+import tof_mixin
+import ws2812b
+import ring_mixin
+import gyro_calib
+import maze_car
+# 【首次使用】一键固化全部底层驱动与出厂标定到开发板
+try:
+    import uos
+    if &quot;calib.json&quot; not in uos.listdir():
+        robot.configure_mecanum_calib(save=True)
+    if &quot;calib_diff.json&quot; not in uos.listdir():
+        robot.configure_diff_calib(save=True)
+    if &quot;calib_skid.json&quot; not in uos.listdir():
+        robot.configure_skid_calib(save=True)
+    if &quot;maze_calib.json&quot; not in uos.listdir():
+        robot.configure_maze_calib(save=True)
+    if &quot;color_calib.json&quot; not in uos.listdir():
+        robot.setColorWhiteBalance(1.65, 1.0, 1.35, save=True)
+except Exception:
+    pass
+print(&quot;🚀 宇哥哥 ESP32-S3 全部核心驱动与出厂标定已固化就绪！&quot;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_init">1.2 🤖 【主初始化】 车型 驱动芯片 I2C SDA SCL <code class="blk-id">esp32s3robot_init</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.init(chassis_type=&#x27;mecanum&#x27;, driver_chip=&#x27;at8236&#x27;, i2c_id=0, sda=&lt;SDA&gt;, scl=&lt;SCL&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🤖 【主初始化】 车型 [四轮麦克纳姆轮 (4WD) ▾] 驱动芯片 [AT8236 编码器板 ▾] I2C [I2C0 ▾] SDA [SDA:20] SCL [SCL:19]</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 系统与底盘主初始化</li>
+</ul>
+<h4>描述</h4>
+<p>【三段式第一步】全局主初始化：设定车型、电机驱动芯片与主 I2C 总线引脚。 所有程序的第一块核心积木，放在【初始化】最前方。依次选择你的车体架构、电机驱动板类型以及主 I2C 引脚。（Mixly 提示：主初始化：选择车型、电机驱动芯片 (AT8236/DRV8837) 与 I2C 引脚，自动匹配并载入对应标定参数）</p>
+<h4>参数</h4><ul><li>车型：<code>mecanum</code>(四轮麦轮)、<code>skid</code>(四轮普通)、<code>diff</code>(双轮差速)；驱动芯片：<code>at8236</code>(带编码器板) / <code>drv8837</code>(迷宫扩展板)；I2C：<code>I2C0</code> 或 <code>I2C1</code>，AT8236 默认 <code>SDA=20, SCL=19</code>，迷宫板 <code>SDA=2, SCL=1</code>。</li><li><strong>下拉 CHASSIS_TYPE</strong>: 四轮麦克纳姆轮 (4WD)(<code>mecanum</code>) / 四轮普通驱动 (4WD)(<code>skid</code>) / 双轮差速驱动 (2WD)(<code>diff</code>)</li><li><strong>下拉 DRIVER_CHIP</strong>: AT8236 编码器板(<code>at8236</code>) / DRV8837 迷宫扩展板(<code>drv8837</code>)</li><li><strong>下拉 I2C_ID</strong>: I2C0(<code>0</code>) / I2C1(<code>1</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>如果后续还拼搭了底盘接线/几何/JSON 积木，请把主初始化放在它们前面，避免后续配置被默认构造覆盖。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.init(chassis_type=&#x27;mecanum&#x27;, driver_chip=&#x27;at8236&#x27;, i2c_id=0, sda=&lt;SDA&gt;, scl=&lt;SCL&gt;)</code></pre>
+<hr>
+<p class="subcat-tag">📂 接线、电机正反与几何配置</p>
+<h3 id="blk-esp32s3robot_config_chassis_geometry">1.3 📐 【底盘几何】 匹配车型 轮周长(mm) 轮间距(mm) 前后轴距(mm) 每圈脉冲 <code class="blk-id">esp32s3robot_config_chassis_geometry</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.configChassisGeometry(wheel_circumference=&lt;CIRC&gt;, wheel_track=&lt;TRACK&gt;, wheel_base=&lt;BASE&gt;, ticks_per_rev=&lt;TPR&gt;, chassis_type=&#x27;current&#x27;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>📐 【底盘几何】 匹配车型 [当前初始化车型 ▾] 轮周长(mm) [CIRC:300] 轮间距(mm) [TRACK:160] 前后轴距(mm) [BASE:144.5] 每圈脉冲 [TPR:680]</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 接线、电机正反与几何配置</li>
+</ul>
+<h4>描述</h4>
+<p>【三段式第三步】独立设置轮子周长、左右轮距、前后轴距与每圈编码器脉冲数。 当更换了不同直径的轮子或切换不同底盘车架时，放在主初始化之后，让定距直行和闭环原地转弯自动按实测物理尺寸换算。（Mixly 提示：为双轮/四轮/麦轮底盘统一设置轮子周长、左右轮间距、前后轴距及编码器每圈脉冲数）</p>
+<h4>参数</h4><ul><li>匹配车型可选【当前初始化车型】或显式指定；<code>轮周长(mm)</code>=π×轮直径（2WD实测 <code>300</code>，麦轮实测 <code>154</code>）；<code>轮间距(mm)</code>=左右轮中心距（2WD实测 <code>160</code>，麦轮 <code>174</code>）；<code>前后轴距(mm)</code>（仅四驱用，麦轮 <code>144.5</code>）；<code>每圈脉冲</code>=减速比×编码器线数×4倍频（2WD <code>680</code>，麦轮 <code>1060.8</code>）。</li><li><strong>下拉 CHASSIS_TYPE</strong>: 当前初始化车型(<code>current</code>) / 双轮差速 (2WD)(<code>diff</code>) / 四轮普通 (4WD)(<code>skid</code>) / 四轮麦轮 (4WD)(<code>mecanum</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>纯迷宫 DRV8837 小车无编码器，角度转向依赖陀螺仪而非每圈脉冲数。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.configChassisGeometry(wheel_circumference=&lt;CIRC&gt;, wheel_track=&lt;TRACK&gt;, wheel_base=&lt;BASE&gt;, ticks_per_rev=&lt;TPR&gt;, chassis_type=&#x27;current&#x27;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_config_diff_wiring">1.4 🔌 【双轮轮位】 左轮接 右轮接 <code class="blk-id">esp32s3robot_config_diff_wiring</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.configDiffWiring(left_motor=2, right_motor=1)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🔌 【双轮轮位】 左轮接 [M2 (默认) ▾] 右轮接 [M1 (默认) ▾]</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 接线、电机正反与几何配置</li>
+</ul>
+<h4>描述</h4>
+<p>【双轮专配】指定双轮差速底盘的左轮、右轮分别插在扩展板 M1~M4 哪个电机接口。 放在主初始化之后。无需拔插物理杜邦线，直接在下拉框把左轮/右轮绑定到实际接线的端口即可。（Mixly 提示：设置 AT8236 双轮差速底盘左右轮对应的电机端口 (最新实车默认左=M2, 右=M1)）</p>
+<h4>参数</h4><ul><li>双轮 AT8236 实测默认：左轮 <code>M2</code>、右轮 <code>M1</code>；如你反接了接口，可自由选择 <code>M1~M4</code>。</li><li><strong>下拉 LEFT_MOTOR</strong>: M2 (默认)(<code>2</code>) / M1(<code>1</code>) / M3(<code>3</code>) / M4(<code>4</code>)</li><li><strong>下拉 RIGHT_MOTOR</strong>: M1 (默认)(<code>1</code>) / M2(<code>2</code>) / M3(<code>3</code>) / M4(<code>4</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>左轮和右轮不要选同一个接口号，否则左右控制会互相覆盖。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.configDiffWiring(left_motor=2, right_motor=1)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_config_4wd_wiring">1.5 🔌 【四轮轮位】 左前LF 右前RF 左后LR 右后RR <code class="blk-id">esp32s3robot_config_4wd_wiring</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.config4wdWiring(lf=3, rf=4, lr=2, rr=1)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🔌 【四轮轮位】 左前LF [M3 ▾] 右前RF [M4 ▾] 左后LR [M2 ▾] 右后RR [M1 ▾]</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 接线、电机正反与几何配置</li>
+</ul>
+<h4>描述</h4>
+<p>【四轮专配】一次性配置四轮小车左前(LF)、右前(RF)、左后(LR)、右后(RR)与 M1~M4 端口映射。 用于四轮普通车或麦轮车，在主初始化之后放置一块即可完成四轮轮位重映射。（Mixly 提示：自定义四轮麦轮/四驱普通底盘四个轮位实际连接的电机口 M1~M4）</p>
+<h4>参数</h4><ul><li>默认映射：<code>LF=M3</code>、<code>RF=M4</code>、<code>LR=M2</code>、<code>RR=M1</code>。如果装配时电机线插错顺序，直接在下拉框调整即可。</li><li><strong>下拉 LF</strong>: M3(<code>3</code>) / M1(<code>1</code>) / M2(<code>2</code>) / M4(<code>4</code>)</li><li><strong>下拉 RF</strong>: M4(<code>4</code>) / M1(<code>1</code>) / M2(<code>2</code>) / M3(<code>3</code>)</li><li><strong>下拉 LR</strong>: M2(<code>2</code>) / M1(<code>1</code>) / M3(<code>3</code>) / M4(<code>4</code>)</li><li><strong>下拉 RR</strong>: M1(<code>1</code>) / M2(<code>2</code>) / M3(<code>3</code>) / M4(<code>4</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>麦克纳姆轮除轮位外，还需确保四个轮子的辊子呈 X 形对称安装。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.config4wdWiring(lf=3, rf=4, lr=2, rr=1)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_config_drv8837_pins">1.6 🔌 【DRV8837 接线】 左IN1 左IN2 左方向 右IN1 右IN2 右方向 衰减 <code class="blk-id">esp32s3robot_config_drv8837_pins</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.configDrv8837Pins(left_in1=&lt;L_IN1&gt;, left_in2=&lt;L_IN2&gt;, right_in1=&lt;R_IN1&gt;, right_in2=&lt;R_IN2&gt;, left_dir=-1, right_dir=1, slow_decay=True)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🔌 【DRV8837 接线】 左IN1 [L_IN1:5] 左IN2 [L_IN2:6] 左方向 [反转(-1) ▾] 右IN1 [R_IN1:16] 右IN2 [R_IN2:17] 右方向 [正转(1) ▾] 衰减 [慢衰减(推荐) ▾]</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 接线、电机正反与几何配置</li>
+</ul>
+<h4>描述</h4>
+<p>【迷宫扩展板专配】自定义 DRV8837 左右双路 H 桥引脚、基础方向和刹车衰减模式。 当使用非默认引脚的 DRV8837 载板时放在初始化区；标准迷宫板可直接使用 <code>maze_init</code> 默认值。（Mixly 提示：设置迷宫扩展板 DRV8837 左右轮 PWM 引脚、正反转及慢/快衰减模式）</p>
+<h4>参数</h4><ul><li>左轮默认 <code>IN1=5, IN2=6, DIR=-1</code>；右轮默认 <code>IN1=16, IN2=17, DIR=1</code>；衰减模式可选【慢衰减(推荐)】（含 <code>11</code> 短路制动，转弯急停精准）或【快衰减】（滑行）。</li><li><strong>下拉 L_DIR</strong>: 反转(-1)(<code>-1</code>) / 正转(1)(<code>1</code>)</li><li><strong>下拉 R_DIR</strong>: 正转(1)(<code>1</code>) / 反转(-1)(<code>-1</code>)</li><li><strong>下拉 DECAY</strong>: 慢衰减(推荐)(<code>True</code>) / 快衰减(<code>False</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>迷宫专用 <code>5.迷宫双轮(DRV8837)</code> 中的 <code>maze_init</code> 内部已固定 <code>11</code> 刹车转向逻辑，无需再额外拼本块除非改引脚。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.configDrv8837Pins(left_in1=&lt;L_IN1&gt;, left_in2=&lt;L_IN2&gt;, right_in1=&lt;R_IN1&gt;, right_in2=&lt;R_IN2&gt;, left_dir=-1, right_dir=1, slow_decay=True)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_config_2wd_dirs">1.7 🔄 【双轮正反】 左轮电机 左编码器 右轮电机 右编码器 <code class="blk-id">esp32s3robot_config_2wd_dirs</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.configDiffMotorDirs(left_dir=-1, right_dir=1, left_enc_inv=-1, right_enc_inv=-1)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🔄 【双轮正反】 左轮电机 [反转(-1) ▾] 左编码器 [反向(-1) ▾] 右轮电机 [正转(1) ▾] 右编码器 [反向(-1) ▾]</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 接线、电机正反与几何配置</li>
+</ul>
+<h4>描述</h4>
+<p>【双轮专配】一次性校准双轮左/右电机正反转和左/右编码器计数正反方向。 先测试直行：轮子往后转就改对应电机方向为 <code>反转(-1)</code>；再推车前进读编码器，若数值减小就把对应编码器方向改为 <code>反向(-1)</code>。（Mixly 提示：一键配置双轮左右电机的旋转方向与编码器计数正反方向）</p>
+<h4>参数</h4><ul><li>AT8236 双轮实测默认：<code>左电机=-1</code>, <code>左编码器=-1</code>, <code>右电机=1</code>, <code>右编码器=-1</code>。</li><li><strong>下拉 L_DIR</strong>: 反转(-1)(<code>-1</code>) / 正转(1)(<code>1</code>)</li><li><strong>下拉 L_ENC</strong>: 反向(-1)(<code>-1</code>) / 正向(1)(<code>1</code>)</li><li><strong>下拉 R_DIR</strong>: 正转(1)(<code>1</code>) / 反转(-1)(<code>-1</code>)</li><li><strong>下拉 R_ENC</strong>: 反向(-1)(<code>-1</code>) / 正向(1)(<code>1</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>编码器正反必须与前进方向一致（往前推两个编码器计数值都必须增加），否则定距与 PID 闭环会失控。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.configDiffMotorDirs(left_dir=-1, right_dir=1, left_enc_inv=-1, right_enc_inv=-1)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_config_4wd_dirs">1.8 🔄 【四轮正反】 M1轮 编 | M2轮 编 M3轮 编 | M4轮 编 <code class="blk-id">esp32s3robot_config_4wd_dirs</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.configAllMotorDirs(1, -1, -1, 1, e1_inv=1, e2_inv=1, e3_inv=1, e4_inv=1)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🔄 【四轮正反】 M1轮 [正(1) ▾] 编 [正(1) ▾] | M2轮 [反(-1) ▾] 编 [正(1) ▾] M3轮 [反(-1) ▾] 编 [正(1) ▾] | M4轮 [正(1) ▾] 编 [正(1) ▾]</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 接线、电机正反与几何配置</li>
+</ul>
+<h4>描述</h4>
+<p>【四轮专配】一次性设置 M1~M4 四个通道各自的电机转动正反与编码器计数正反。 适合四轮麦轮或四轮普通小车快速调通四路极性，无需连写四块单电机配置。（Mixly 提示：批量设置四路电机 M1~M4 的轮子正反转与各路编码器计数正反）</p>
+<h4>参数</h4><ul><li>默认麦轮实车方向：<code>M1=+1, M2=-1, M3=-1, M4=+1</code>，四路编码器默认 <code>+1</code>。</li><li><strong>下拉 M1_DIR</strong>: 正(1)(<code>1</code>) / 反(-1)(<code>-1</code>)</li><li><strong>下拉 M1_ENC</strong>: 正(1)(<code>1</code>) / 反(-1)(<code>-1</code>)</li><li><strong>下拉 M2_DIR</strong>: 反(-1)(<code>-1</code>) / 正(1)(<code>1</code>)</li><li><strong>下拉 M2_ENC</strong>: 正(1)(<code>1</code>) / 反(-1)(<code>-1</code>)</li><li><strong>下拉 M3_DIR</strong>: 反(-1)(<code>-1</code>) / 正(1)(<code>1</code>)</li><li><strong>下拉 M3_ENC</strong>: 正(1)(<code>1</code>) / 反(-1)(<code>-1</code>)</li><li><strong>下拉 M4_DIR</strong>: 正(1)(<code>1</code>) / 反(-1)(<code>-1</code>)</li><li><strong>下拉 M4_ENC</strong>: 正(1)(<code>1</code>) / 反(-1)(<code>-1</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>调极性时建议把车架空离地，给正速度逐轮确认轮胎是否朝车头方向滚动。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.configAllMotorDirs(1, -1, -1, 1, e1_inv=1, e2_inv=1, e3_inv=1, e4_inv=1)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_config_motor_pins">1.9 ⚙️ 配置单路接线 IN1 IN2 编码器A 编码器B 电机反转 编码器反向 <code class="blk-id">esp32s3robot_config_motor_pins</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.config_motor_pins(1, &lt;IN1&gt;, &lt;IN2&gt;, &lt;ENC_A&gt;, &lt;ENC_B&gt;, invert=False, enc_invert=1)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>⚙️ 配置单路接线 [M1(右后) ▾] IN1 [IN1:10] IN2 [IN2:11] 编码器A [ENC_A:12] 编码器B [ENC_B:13] 电机反转 [否 ▾] 编码器反向 [否 ▾]</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 接线、电机正反与几何配置</li>
+</ul>
+<h4>描述</h4>
+<p>单路重写某一个电机通道 (M1~M4) 的 PWM 引脚、编码器 AB 相引脚及极性。 仅在手工飞线定制主板 GPIO 或临时把外接执行器改到空闲引脚时使用，插在初始化阶段。（Mixly 提示：自定义指定电机的 PWM 引脚、PCNT 编码器引脚以及电机/编码器正反方向）</p>
+<h4>参数</h4><ul><li>端口 <code>M1~M4</code>；<code>IN1/IN2</code> PWM 脚；<code>ENC_A/ENC_B</code> 编码器脚；勾选 <code>电机反转</code> 与 <code>编码器反向</code> 为【是/否】。</li><li><strong>下拉 MOTOR</strong>: M1(右后)(<code>1</code>) / M2(左后)(<code>2</code>) / M3(左前)(<code>3</code>) / M4(右前)(<code>4</code>)</li><li><strong>下拉 INVERT</strong>: 否(<code>False</code>) / 是(<code>True</code>)</li><li><strong>下拉 ENC_INVERT</strong>: 否(<code>False</code>) / 是(<code>True</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>修改引脚后编码器计数会自动重置，避免与按键/I2C/RGB 所占用的 GPIO 冲突。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.config_motor_pins(1, &lt;IN1&gt;, &lt;IN2&gt;, &lt;ENC_A&gt;, &lt;ENC_B&gt;, invert=False, enc_invert=1)</code></pre>
+<hr>
+<p class="subcat-tag">📂 标定 JSON 参数填写与保存</p>
+<h3 id="blk-esp32s3robot_calib_mecanum_json">1.10 📄 【JSON配置】 麦轮标定 (calib.json) 轮周长 轮距 轴距 脉冲/圈 横... <code class="blk-id">esp32s3robot_calib_mecanum_json</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.configure_mecanum_calib(wheel_circ=&lt;CIRC&gt;, wheel_track=&lt;TRACK&gt;, wheel_base=&lt;BASE&gt;, ticks_per_rev=&lt;TPR&gt;, strafe_scale_m=&lt;STRAFE_M&gt;, min_run=&lt;MIN_RUN&gt;, gyro_scale=&lt;GYRO_SCALE&gt;, save=True)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>📄 【JSON配置】 麦轮标定 (calib.json) 轮周长 [CIRC:154] 轮距 [TRACK:174] 轴距 [BASE:144.5] 脉冲/圈 [TPR:1060.8] 横移系数 [STRAFE_M:1.156] 起步PWM [MIN_RUN:90] 陀螺仪系数 [GYRO_SCALE:0.998] 保存文件 [是 ▾]</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 标定 JSON 参数填写与保存</li>
+</ul>
+<h4>描述</h4>
+<p>图形化填写四轮麦轮底盘标定参数，并选择是否永久写入 <code>calib.json</code>。 把旧版手工编辑 <code>calib.json</code> 的全部核心参数集中到这一块积木。出厂微调好后选【保存文件=是】，下次开机免积木也能沿用。（Mixly 提示：填写并可选保存四轮麦轮标定文件 calib.json 的核心物理参数）</p>
+<h4>参数</h4><ul><li>默认实测值：<code>轮周长=154</code>, <code>轮距=174</code>, <code>轴距=144.5</code>, <code>脉冲/圈=1060.8</code>, <code>横移系数=1.156</code>, <code>起步PWM=90</code>, <code>陀螺仪系数=0.998</code>。</li><li><strong>下拉 SAVE</strong>: 是(<code>True</code>) / 否(仅本次生效)(<code>False</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>横移系数用来补偿麦轮左右横移打滑带来的实际位移偏差（实测偏短就把系数调大）。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.configure_mecanum_calib(wheel_circ=&lt;CIRC&gt;, wheel_track=&lt;TRACK&gt;, wheel_base=&lt;BASE&gt;, ticks_per_rev=&lt;TPR&gt;, strafe_scale_m=&lt;STRAFE_M&gt;, min_run=&lt;MIN_RUN&gt;, gyro_scale=&lt;GYRO_SCALE&gt;, save=True)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_calib_diff_json">1.11 📄 【JSON配置】 双轮标定 (calib_diff.json) 轮周长 轮距 脉冲/圈... <code class="blk-id">esp32s3robot_calib_diff_json</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.configure_diff_calib(wheel_circ=&lt;CIRC&gt;, wheel_track=&lt;TRACK&gt;, ticks_per_rev=&lt;TPR&gt;, min_run=&lt;MIN_RUN&gt;, gyro_scale=&lt;GYRO_SCALE&gt;, mpu_upside_down=True, save=True)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>📄 【JSON配置】 双轮标定 (calib_diff.json) 轮周长 [CIRC:300] 轮距 [TRACK:160] 脉冲/圈 [TPR:680] 起步PWM [MIN_RUN:90] 陀螺仪系数 [GYRO_SCALE:1.0091] MPU倒置 [倒置(True) ▾] 保存文件 [是 ▾]</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 标定 JSON 参数填写与保存</li>
+</ul>
+<h4>描述</h4>
+<p>图形化填写双轮差速(AT8236)标定参数及陀螺仪安装方向，可选写入 <code>calib_diff.json</code>。 对应 2 号双轮差速小车真实参数，直接修改括号里数值并运行一次即可写入 <code>calib_diff.json</code>。（Mixly 提示：填写并可选保存双轮差速标定文件 calib_diff.json 的核心参数）</p>
+<h4>参数</h4><ul><li>默认实测值：<code>轮周长=300</code>, <code>轮距=160</code>, <code>脉冲/圈=680</code>, <code>起步PWM=90</code>, <code>陀螺仪系数=1.0091</code>, <code>MPU倒置=True</code>。</li><li><strong>下拉 UPSIDE_DOWN</strong>: 倒置(True)(<code>True</code>) / 正放(False)(<code>False</code>)</li><li><strong>下拉 SAVE</strong>: 是(<code>True</code>) / 否(仅本次生效)(<code>False</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>2 号差速小车的 MPU6050 芯片面朝下倒装，务必保留 <code>MPU倒置=倒置(True)</code> 否则转向正负号相反。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.configure_diff_calib(wheel_circ=&lt;CIRC&gt;, wheel_track=&lt;TRACK&gt;, ticks_per_rev=&lt;TPR&gt;, min_run=&lt;MIN_RUN&gt;, gyro_scale=&lt;GYRO_SCALE&gt;, mpu_upside_down=True, save=True)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_calib_skid_json">1.12 📄 【JSON配置】 四驱普通标定 (calib_skid.json) 轮周长 轮距 轴距... <code class="blk-id">esp32s3robot_calib_skid_json</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.configure_skid_calib(wheel_circ=&lt;CIRC&gt;, wheel_track=&lt;TRACK&gt;, wheel_base=&lt;BASE&gt;, ticks_per_rev=&lt;TPR&gt;, min_run=&lt;MIN_RUN&gt;, gyro_scale=&lt;GYRO_SCALE&gt;, mpu_upside_down=False, save=True)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>📄 【JSON配置】 四驱普通标定 (calib_skid.json) 轮周长 [CIRC:154] 轮距 [TRACK:174] 轴距 [BASE:144.5] 脉冲/圈 [TPR:1060.8] 起步PWM [MIN_RUN:160] 陀螺仪系数 [GYRO_SCALE:1.0] MPU倒置 [正放(False) ▾] 保存文件 [是 ▾]</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 标定 JSON 参数填写与保存</li>
+</ul>
+<h4>描述</h4>
+<p>图形化填写四轮普通底盘标定参数，并可选持久化保存到 <code>calib_skid.json</code>。 使用四轮普通轮胎（非麦轮）做定距或差速转弯时，调节该积木并保存参数。（Mixly 提示：填写并可选保存四轮普通驱动独立标定文件 calib_skid.json）</p>
+<h4>参数</h4><ul><li>默认值：<code>轮周长=154</code>, <code>轮距=174</code>, <code>轴距=144.5</code>, <code>脉冲/圈=1060.8</code>, <code>起步PWM=160</code>, <code>陀螺仪系数=1.0</code>, <code>MPU倒置=False</code>。</li><li><strong>下拉 UPSIDE_DOWN</strong>: 正放(False)(<code>False</code>) / 倒置(True)(<code>True</code>)</li><li><strong>下拉 SAVE</strong>: 是(<code>True</code>) / 否(仅本次生效)(<code>False</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>四轮橡胶轮摩擦阻力更大，若低速原地转不动，可适当加大 <code>起步PWM</code>。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.configure_skid_calib(wheel_circ=&lt;CIRC&gt;, wheel_track=&lt;TRACK&gt;, wheel_base=&lt;BASE&gt;, ticks_per_rev=&lt;TPR&gt;, min_run=&lt;MIN_RUN&gt;, gyro_scale=&lt;GYRO_SCALE&gt;, mpu_upside_down=False, save=True)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_calib_maze_json">1.13 📄 【JSON配置】 DRV8837迷宫板 (maze_calib.json) 轮周长 轮... <code class="blk-id">esp32s3robot_calib_maze_json</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.configure_maze_calib(wheel_circ=&lt;CIRC&gt;, wheel_track=&lt;TRACK&gt;, left_dir=-1, right_dir=1, gyro_scale=&lt;GYRO_SCALE&gt;, mpu_upside_down=False, save=True)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>📄 【JSON配置】 DRV8837迷宫板 (maze_calib.json) 轮周长 [CIRC:200] 轮距 [TRACK:120] 左轮方向 [-1 ▾] 右轮方向 [1 ▾] 陀螺仪系数 [GYRO_SCALE:1.0] MPU倒置 [正放(False) ▾] 保存文件 [是 ▾]</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 标定 JSON 参数填写与保存</li>
+</ul>
+<h4>描述</h4>
+<p>图形化填写 DRV8837 迷宫双轮专用标定参数，并可选写入 <code>maze_calib.json</code>。 用于配置或更新迷宫小车的轮径/轮距、左右方向极性及 3 号车实测陀螺仪系数。（Mixly 提示：填写并可选保存迷宫小车扩展板标定文件 maze_calib.json）</p>
+<h4>参数</h4><ul><li>默认值：<code>轮周长=200</code>, <code>轮距=120</code>, <code>左轮=-1</code>, <code>右轮=1</code>, <code>陀螺仪系数=1.0</code>, <code>MPU倒置=False</code>。</li><li><strong>下拉 L_DIR</strong>: -1(<code>-1</code>) / 1(<code>1</code>)</li><li><strong>下拉 R_DIR</strong>: 1(<code>1</code>) / -1(<code>-1</code>)</li><li><strong>下拉 UPSIDE_DOWN</strong>: 正放(False)(<code>False</code>) / 倒置(True)(<code>True</code>)</li><li><strong>下拉 SAVE</strong>: 是(<code>True</code>) / 否(仅本次生效)(<code>False</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>更换新迷宫车陀螺仪后，建议先用【6.姿态与航向陀螺仪】中的校准调试块测出真实系数，再填入此块保存。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.configure_maze_calib(wheel_circ=&lt;CIRC&gt;, wheel_track=&lt;TRACK&gt;, left_dir=-1, right_dir=1, gyro_scale=&lt;GYRO_SCALE&gt;, mpu_upside_down=False, save=True)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_calib_color_json">1.14 📄 【JSON配置】 颜色白平衡 (color_calib.json) kr kg kb... <code class="blk-id">esp32s3robot_calib_color_json</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.setColorWhiteBalance(&lt;KR&gt;, &lt;KG&gt;, &lt;KB&gt;, save=True)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>📄 【JSON配置】 颜色白平衡 (color_calib.json) kr [KR:1.65] kg [KG:1.0] kb [KB:1.35] 保存文件 [是 ▾]</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 标定 JSON 参数填写与保存</li>
+</ul>
+<h4>描述</h4>
+<p>图形化填写并保存 TCS34725 颜色传感器白平衡增益系数 (<code>color_calib.json</code>)。 在特定赛场灯光下，如果【7.颜色识别传感器】的白平衡效果需要人工微调，可用本块直接指定 <code>kr, kg, kb</code> 三通道增益。（Mixly 提示：手动设置并可选保存 TCS34725 白平衡增益文件 color_calib.json）</p>
+<h4>参数</h4><ul><li>出厂参考：<code>kr=1.65</code>, <code>kg=1.0</code>, <code>kb=1.35</code>；保存开关选【是】即持久化到板载 <code>color_calib.json</code>。</li><li><strong>下拉 SAVE</strong>: 是(<code>True</code>) / 否(仅本次生效)(<code>False</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>也可先运行一次 <code>calibrate_color_white</code> 块对准白色卡片自动校准并存储。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.setColorWhiteBalance(&lt;KR&gt;, &lt;KG&gt;, &lt;KB&gt;, save=True)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_load_calib_file">1.15 📂 加载标定 JSON 文件 <code class="blk-id">esp32s3robot_load_calib_file</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.load_calibration()</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>📂 加载标定 JSON 文件 [当前底盘默认文件 ▾]</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 标定 JSON 参数填写与保存</li>
+</ul>
+<h4>描述</h4>
+<p>在程序中显式重新读取指定的板载 JSON 标定文件覆盖内存运行参数。 如果在程序中途手工切换车型，或测试 A/B 两套标定档，可用本块随时加载对应文件。（Mixly 提示：从板载 Flash 读取指定 JSON 标定文件并立即应用到当前底盘）</p>
+<h4>参数</h4><ul><li>可选：【当前底盘默认文件】、<code>calib.json</code>、<code>calib_diff.json</code>、<code>calib_skid.json</code>、<code>maze_calib.json</code>、<code>color_calib.json</code>。</li><li><strong>下拉 FILE</strong>: 当前底盘默认文件(<code>current</code>) / calib.json (麦轮)(<code>calib.json</code>) / calib_diff.json (双轮AT8236)(<code>calib_diff.json</code>) / calib_skid.json (四驱普通)(<code>calib_skid.json</code>) / maze_calib.json (DRV8837迷宫)(<code>maze_calib.json</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>若开发板上尚不存在该 JSON 文件，加载会使用代码内置出厂默认参数。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.load_calibration()</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_save_calib_file">1.16 💾 保存当前参数到 JSON 文件 <code class="blk-id">esp32s3robot_save_calib_file</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.save_calibration()</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>💾 保存当前参数到 JSON 文件 [当前底盘默认文件 ▾]</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 标定 JSON 参数填写与保存</li>
+</ul>
+<h4>描述</h4>
+<p>把当前内存生效的几何、电机与陀螺仪标定参数立即保存回指定 JSON 文件。 在调试程序里用积木动态修改完轮周长、陀螺仪系数或白平衡后，放本块即可一键存盘，断电不丢失。（Mixly 提示：将当前运行中的轮周长、轮距、正反方向、陀螺仪系数等参数写入指定 JSON 持久化保存）</p>
+<h4>参数</h4><ul><li>目标文件同加载文件下拉列表，推荐选【当前底盘默认文件】由库自动匹配。</li><li><strong>下拉 FILE</strong>: 当前底盘默认文件(<code>current</code>) / calib.json (麦轮)(<code>calib.json</code>) / calib_diff.json (双轮AT8236)(<code>calib_diff.json</code>) / calib_skid.json (四驱普通)(<code>calib_skid.json</code>) / maze_calib.json (DRV8837迷宫)(<code>maze_calib.json</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>避免在高速 <code>while True</code> 死循环内部调用保存文件，以免频繁擦写 ESP32 Flash。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.save_calibration()</code></pre>
+<hr>
+<p class="subcat-tag">📂 运动保护与急停</p>
+<h3 id="blk-esp32s3robot_set_smooth_drive">1.17 ⚙️ 设置底盘平滑加减速 加速度斜率 <code class="blk-id">esp32s3robot_set_smooth_drive</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.set_smooth_drive(True, accel=&lt;ACCEL&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>⚙️ 设置底盘平滑加减速 [开启 ▾] 加速度斜率 [ACCEL:25]</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 运动保护与急停</li>
+</ul>
+<h4>描述</h4>
+<p>开关底盘斜坡平滑加减速功能，抑制急加速翘头与打滑。 在主初始化之后启用；默认斜率可按载重微调。（Mixly 提示：开启后底盘启动与停止均平滑过渡，杜绝车轮打滑与冲击）</p>
+<h4>参数</h4><ul><li><code>ENABLE</code>：【开启】/【关闭】；<code>ACCEL</code>：加速度斜率数值（默认 <code>25</code>，越大加速越猛）。</li><li><strong>下拉 ENABLE</strong>: 开启(<code>True</code>) / 关闭(<code>False</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>需要毫秒级紧急避障或迷宫急停比赛时可关闭平滑加速，直接获得最高响应。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.set_smooth_drive(True, accel=&lt;ACCEL&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_emergency_stop">1.18 🛑 底盘紧急制动 (立即断电抱闸) <code class="blk-id">esp32s3robot_emergency_stop</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.emergency_stop()</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🛑 底盘紧急制动 (立即断电抱闸)</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 运动保护与急停</li>
+</ul>
+<h4>描述</h4>
+<p>全局紧急制动，立即切断全部电机 PWM 输出并抱闸。 放在按键急停中断、碰撞保护、任务结束或菜单触发 <code>STOP ALL</code> 分支内。（Mixly 提示：立即切断所有电机动力并强行刹车，不经过平滑缓停）</p>
+
+<h4>注意事项</h4><blockquote><p>比普通 <code>stop()</code> 更彻底，同时停掉 AT8236 与迷宫扩展板可能挂接的所有输出。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.emergency_stop()</code></pre>
+<hr>
+<p class="subcat-tag">📂 板载按键 (标准KEY1~3 / 迷宫KEY1~5: IO35~39)</p>
+<h3 id="blk-esp32s3robot_config_keys">1.19 ⌨️ 配置按键方案 <code class="blk-id">esp32s3robot_config_keys</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.configKeys(preset=&#x27;maze&#x27;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>⌨️ 配置按键方案 [迷宫 5 键 (KEY1~KEY5 = IO35~39) ▾]</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 板载按键 (标准KEY1~3 / 迷宫KEY1~5: IO35~39)</li>
+</ul>
+<h4>描述</h4>
+<p>切换板载按键映射方案：【标准 3 键 (IO35~37)】或【迷宫 5 键 (IO35~39)】。 放在初始化区；如果不放，标准底盘默认 3 键，迷宫专用积木 <code>maze_init</code> 会自动激活 5 键。（Mixly 提示：迷宫车切换为 5 按键 (IO35/36/37/38/39)，四驱寻迹底盘保持 3 按键 (不占用 IO38/39)）</p>
+<h4>参数</h4><ul><li>可选 <code>迷宫 5 键 (KEY1~KEY5 = IO35~39)</code> 或 <code>标准 3 键 (KEY1~KEY3 = IO35~37)</code>。</li><li><strong>下拉 PRESET</strong>: 迷宫 5 键 (KEY1~KEY5 = IO35~39)(<code>maze</code>) / 标准 3 键 (KEY1~KEY3 = IO35~37)(<code>at8236</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>选择 5 键后，<code>KEY4(IO38)</code> 与 <code>KEY5(IO39)</code> 的单击/双击/长按和按下判断即可同时生效。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.configKeys(preset=&#x27;maze&#x27;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_key_is_event">1.20 板载按键 发生 <code class="blk-id">esp32s3robot_key_is_event</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.key_poll_event(1, &#x27;single&#x27;)</code>（返回值 (Boolean)）</li>
+  <li><strong>积木外观</strong>: <code>板载按键 [KEY1(IO35) ▾] 发生 [单击 ▾]</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 板载按键 (标准KEY1~3 / 迷宫KEY1~5: IO35~39)</li>
+</ul>
+<h4>描述</h4>
+<p>判断指定按键是否触发了【单击】、【双击】或【长按】事件（布尔值块）。 放入 <code>while True</code> 主循环中的【如果...那么...】条件框里，用于编写多模式菜单或一键切换动作。（Mixly 提示：检测指定按键 (KEY1~KEY5) 是否发生了单击、双击或长按状态机事件）</p>
+<h4>参数</h4><ul><li><code>KEY</code>：KEY1(IO35)~KEY5(IO39)；<code>EVENT</code>：单击 / 双击 / 长按。</li><li><strong>下拉 KEY</strong>: KEY1(IO35)(<code>1</code>) / KEY2(IO36)(<code>2</code>) / KEY3(IO37)(<code>3</code>) / KEY4(IO38)(<code>4</code>) / KEY5(IO39)(<code>5</code>)</li><li><strong>下拉 EVENT</strong>: 单击(<code>single</code>) / 双击(<code>double</code>) / 长按(<code>long</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>事件属于状态边沿消费机制，单次循环读取一次后即清除；如果主循环阻塞延时过长（例如 <code>sleep(2)</code>）会漏掉双击判断。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.key_poll_event(1, &#x27;single&#x27;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_key_pressed">1.21 板载按键 被按下? <code class="blk-id">esp32s3robot_key_pressed</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.key_is_pressed(1)</code>（返回值 (Boolean)）</li>
+  <li><strong>积木外观</strong>: <code>板载按键 [KEY1(IO35) ▾] 被按下?</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 板载按键 (标准KEY1~3 / 迷宫KEY1~5: IO35~39)</li>
+</ul>
+<h4>描述</h4>
+<p>实时检测某一个板载按键当前是否处于按住状态（返回 True/False）。 适合做点动测试、按住加速、按住启动等功能。（Mixly 提示：检测指定按键 (KEY1~KEY5 = IO35~39) 当前是否处于按下电平）</p>
+<h4>参数</h4><ul><li><code>KEY</code>：可选 <code>KEY1(IO35)</code> ~ <code>KEY5(IO39)</code>（使用 KEY4/KEY5 前需先启用迷宫 5 键）。</li><li><strong>下拉 KEY</strong>: KEY1(IO35)(<code>1</code>) / KEY2(IO36)(<code>2</code>) / KEY3(IO37)(<code>3</code>) / KEY4(IO38)(<code>4</code>) / KEY5(IO39)(<code>5</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>底层已自带基础硬件消抖电平检测。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.key_is_pressed(1)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_any_key_pressed">1.22 任意板载按键被按下? <code class="blk-id">esp32s3robot_any_key_pressed</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.any_key_pressed()</code>（返回值 (Boolean)）</li>
+  <li><strong>积木外观</strong>: <code>任意板载按键被按下?</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 板载按键 (标准KEY1~3 / 迷宫KEY1~5: IO35~39)</li>
+</ul>
+<h4>描述</h4>
+<p>判断 KEY1~KEY5 中是否任意一个按键正在被按下（返回 True/False）。 常用在等待提示音后快速跳出循环或紧急刹车。（Mixly 提示：检测是否有任意板载按键被按下 (常用于急停保护)）</p>
+
+<h4>注意事项</h4><blockquote><p>若只想等待某按键被按下再继续发车，优先使用下一块【阻塞等待直到按键按下】更省心。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.any_key_pressed()</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_wait_key_press">1.23 等待板载按键 被按下 <code class="blk-id">esp32s3robot_wait_key_press</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.wait_press(1)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>等待板载按键 [KEY1(IO35) ▾] 被按下</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 板载按键 (标准KEY1~3 / 迷宫KEY1~5: IO35~39)</li>
+</ul>
+<h4>描述</h4>
+<p>阻塞等待直到指定按键（或任意键）按下并松开消抖后才往下执行程序。 迷宫/寻迹比赛最常用：放在初始化完成、陀螺仪校准完毕之后，等待裁判/选手按一下发车键再正式启动小车！（Mixly 提示：阻塞程序，直到按下指定按键 (KEY1~KEY5) 后继续执行）</p>
+<h4>参数</h4><ul><li><code>KEY</code>：支持【任意按键】或指定 <code>KEY1~KEY5</code>。</li><li><strong>下拉 KEY</strong>: KEY1(IO35)(<code>1</code>) / KEY2(IO36)(<code>2</code>) / KEY3(IO37)(<code>3</code>) / KEY4(IO38)(<code>4</code>) / KEY5(IO39)(<code>5</code>) / 任意按键(<code>0</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>调用期间小车处于静止等待状态，不会往下走，可搭配蜂鸣器或灯环提示“校准就绪，请按键发车”。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.wait_press(1)</code></pre>
+<hr>
+<p class="subcat-tag">📂 声光与电源</p>
+<h3 id="blk-esp32s3robot_rgb_preset">1.24 💡 板载RGB 设为颜色 <code class="blk-id">esp32s3robot_rgb_preset</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.set_preset(&#x27;red&#x27;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>💡 板载RGB 设为颜色 [红色 ▾]</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 声光与电源</li>
+</ul>
+<h4>描述</h4>
+<p>控制主板内置单颗/板载状态 RGB 灯快速显示常用预设颜色（含熄灭）。 用于直观反映小车当前状态：如校准中亮黄色、校准完成亮绿色、报错闪红色。</p>
+<h4>参数</h4><ul><li><code>COLOR</code>：熄灭 / 红色 / 绿色 / 蓝色 / 黄色 / 青色 / 紫色 / 白色。</li><li><strong>下拉 COLOR</strong>: 红色(<code>red</code>) / 绿色(<code>green</code>) / 蓝色(<code>blue</code>) / 黄色(<code>yellow</code>) / 青色(<code>cyan</code>) / 紫色(<code>purple</code>) / 白色(<code>white</code>) / 关闭(灭)(<code>off</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>本块控制的是主控板载 RGB；若要控制外接 16 颗圆形 RGB 灯环请用【12.圆形RGB灯环】分类。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.set_preset(&#x27;red&#x27;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_set_rgb_color">1.25 💡 板载RGB 自定义 红 绿 蓝 亮度(%) <code class="blk-id">esp32s3robot_set_rgb_color</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.set_rgb_color(&lt;R&gt;, &lt;G&gt;, &lt;B&gt;, &lt;BRIGHTNESS&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>💡 板载RGB 自定义 红 [R:255] 绿 [G:0] 蓝 [B:0] 亮度(%) [BRIGHTNESS:20]</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 声光与电源</li>
+</ul>
+<h4>描述</h4>
+<p>自定义 RGB 三原色值 (0~255) 与亮度 (0~100%) 点亮板载 RGB 状态灯。 需要精确渐变颜色或混合色时替代预设颜色块使用。</p>
+<h4>参数</h4><ul><li><code>R, G, B</code> 范围 <code>0~255</code>；<code>BRIGHTNESS</code> 范围 <code>0~100</code>(%)，默认 <code>30</code>。</li></ul>
+<h4>注意事项</h4><blockquote><p>高亮度 RGB 在夜间测试较刺眼，建议室内保持 20~50%。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.set_rgb_color(&lt;R&gt;, &lt;G&gt;, &lt;B&gt;, &lt;BRIGHTNESS&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_rgb_celebrate">1.26 ✨ 板载RGB 播放欢呼庆祝灯效 <code class="blk-id">esp32s3robot_rgb_celebrate</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.rgb_celebrate()</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>✨ 板载RGB 播放欢呼庆祝灯效</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 声光与电源</li>
+</ul>
+<h4>描述</h4>
+<p>播放内置的板载 RGB 彩虹庆祝闪烁灯效。 放到任务完成、到达迷宫终点或开机自检结束时调用。</p>
+
+<h4>注意事项</h4><blockquote><p>灯效会短暂占用几十毫秒时间，不宜放在高速 PID 控制循环内。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.rgb_celebrate()</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_play_preset_tone">1.27 🔊 蜂鸣器 播放提示音 <code class="blk-id">esp32s3robot_play_preset_tone</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.play_preset_tone(&#x27;success&#x27;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🔊 蜂鸣器 播放提示音 [开机成功音 ▾]</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 声光与电源</li>
+</ul>
+<h4>描述</h4>
+<p>通过板载有源/无源蜂鸣器播放开机、成功、告警或任务完成等提示音效。 拖到初始化完成或识别到目标颜色后，提供清晰听觉反馈。</p>
+<h4>参数</h4><ul><li><code>PRESET</code>：开机就绪 / 成功提示 / 警告错误 / 任务完成 / 滴滴两声。</li><li><strong>下拉 TONE</strong>: 开机成功音(<code>success</code>) / 按键确认音(<code>confirm</code>) / 紧急警报音(<code>alarm</code>) / 欢呼旋律(<code>celebrate</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>播放期间会阻塞几十到数百毫秒完成节拍音符。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.play_preset_tone(&#x27;success&#x27;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_play_tone">1.28 🔊 蜂鸣器 自定义发声 频率(Hz) 时长(ms) 次数 间隔(ms) <code class="blk-id">esp32s3robot_play_tone</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.playTone(&lt;FREQ&gt;, &lt;DURATION&gt;, &lt;COUNT&gt;, &lt;INTERVAL&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🔊 蜂鸣器 自定义发声 频率(Hz) [FREQ:1000] 时长(ms) [DURATION:100] 次数 [COUNT:1] 间隔(ms) [INTERVAL:50]</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 声光与电源</li>
+</ul>
+<h4>描述</h4>
+<p>自定义频率、单音时长、重复次数与间隔播放蜂鸣器声音。 想要编写自定义摩斯密码提示、报警节拍或音乐音阶时使用。</p>
+<h4>参数</h4><ul><li><code>FREQ</code> 频率(Hz，建议 200~4000)；<code>DURATION</code> 单次发声时长(ms)；<code>COUNT</code> 次数；<code>INTERVAL</code> 间隔(ms)。</li></ul>
+<h4>注意事项</h4><blockquote><p>若发声无声音，检查供电电池开关是否打开或蜂鸣器排针跳帽是否正确连接。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.playTone(&lt;FREQ&gt;, &lt;DURATION&gt;, &lt;COUNT&gt;, &lt;INTERVAL&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_get_battery_voltage">1.29 🔋 读取电源动力电池电压 (V) <code class="blk-id">esp32s3robot_get_battery_voltage</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.getBatteryVoltage()</code>（返回值 (Number)）</li>
+  <li><strong>积木外观</strong>: <code>🔋 读取电源动力电池电压 (V)</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 声光与电源</li>
+</ul>
+<h4>描述</h4>
+<p>读取当前锂电池 ADC 采样电压（单位：V，返回浮点数）。 连到变量、OLED 显示文本或比较积木中，监控供电电压是否充足。</p>
+<h4>参数</h4><ul><li>无参数；典型 2S 锂电满电约 <code>8.4V</code>，标称 <code>7.4V</code>。</li></ul>
+<h4>注意事项</h4><blockquote><p>仅插 USB-C 调试线且未接锂电池电源时读数不代表真实动力电压。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.getBatteryVoltage()</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_enable_battery_guard">1.30 🔋 启动低电量自动报警守护 阈值电压(V) <code class="blk-id">esp32s3robot_enable_battery_guard</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.enable_battery_guard(threshold_v=&lt;VOLTAGE&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🔋 启动低电量自动报警守护 阈值电压(V) [VOLTAGE:6.8]</code></li>
+  <li><strong>积木位置</strong>: ⚙️ 1.系统与板载交互 → 声光与电源</li>
+</ul>
+<h4>描述</h4>
+<p>开启电池低电压保护报警，当电量低于阈值时蜂鸣提醒并保护电芯。 建议在所有带动力电池上路运行程序的初始化末段放一块，阈值默认 <code>6.6V</code>（2S 锂电过放安全线）。（Mixly 提示：当电池电压低于设定阈值时自动声光报警并切断动力，防止锂电池过放损坏）</p>
+<h4>参数</h4><ul><li><code>VOLTAGE</code>：保护阈值（V），2S 锂电建议 <code>6.6V~6.8V</code>。</li></ul>
+<h4>注意事项</h4><blockquote><p>电机大电流起步瞬间电池压降可能短暂触及阈值，不建议把阈值设得过高（如 7.8V 以上）。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.enable_battery_guard(threshold_v=&lt;VOLTAGE&gt;)</code></pre>
+<hr>
+
+</section>
+
+<section>
+  <h2 id="cat-ESP32S3R_02">🏎️ 2.双轮驱动底盘</h2>
+  <p class="subcat-tag">📂 直行与定距 (正前负后)</p>
+<h3 id="blk-esp32s3robot_diff_straight">2.1 🏎️ 双轮直行 速度(%) (正前负后) <code class="blk-id">esp32s3robot_diff_straight</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.diffStraight(&lt;SPEED&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🏎️ 双轮直行 速度(%) [SPEED:50] (正前负后)</code></li>
+  <li><strong>积木位置</strong>: 🏎️ 2.双轮驱动底盘 → 直行与定距 (正前负后)</li>
+</ul>
+<h4>描述</h4>
+<p>双轮底盘按指定速度持续直行（正数前进，负数后退）。 需要双轮小车一直往前走直到传感器触发再停车时使用，后续需配 <code>diff_stop</code> 或其他运动块切换动作。</p>
+<h4>参数</h4><ul><li><code>SPEED</code>：速度百分比 <code>-100 ~ 100</code>（实车推荐起步 <code>30 ~ 70</code>）。</li></ul>
+<h4>注意事项</h4><blockquote><p>本块是非阻塞开环指令，发完立刻继续执行下一块积木，因此之后通常需要接延时或循环条件。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.diffStraight(&lt;SPEED&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_diff_straight_dist">2.2 🏎️ 双轮定距行驶 速度(%) 距离(mm) 高精闭环 <code class="blk-id">esp32s3robot_diff_straight_dist</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.diffStraightDistance(&lt;SPEED&gt;, &lt;DISTANCE&gt;, True)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🏎️ 双轮定距行驶 速度(%) [SPEED:50] 距离(mm) [DISTANCE:100] 高精闭环 [开启 ▾]</code></li>
+  <li><strong>积木位置</strong>: 🏎️ 2.双轮驱动底盘 → 直行与定距 (正前负后)</li>
+</ul>
+<h4>描述</h4>
+<p>双轮编码器闭环直行指定距离（cm），到达自动精准停稳。 主初始化选 <code>diff</code> 并确认编码器正反正确后，输入目标距离即可实现精准定距前进/后退。</p>
+<h4>参数</h4><ul><li><code>DIST</code> 距离(cm，正数前进/负数后退)；<code>SPEED</code> 速度(%)；<code>HEADING_LOCK</code> 是否启用陀螺仪锁航向修正跑偏。</li><li><strong>下拉 CLOSED</strong>: 开启(<code>True</code>) / 关闭(<code>False</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>启用陀螺仪锁航向时，须确保 <code>calib_diff.json</code> 的 <code>MPU倒置</code> 与实际板卡安装朝向一致，且车在静止时已完成陀螺仪校零。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.diffStraightDistance(&lt;SPEED&gt;, &lt;DISTANCE&gt;, True)</code></pre>
+<hr>
+<p class="subcat-tag">📂 差速转弯与自转</p>
+<h3 id="blk-esp32s3robot_diff_drive">2.3 🏎️ 双轮差速转弯 左轮速度(%) 右轮速度(%) 航向锁 <code class="blk-id">esp32s3robot_diff_drive</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.diffDrive(&lt;LEFT&gt;, &lt;RIGHT&gt;, False)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🏎️ 双轮差速转弯 左轮速度(%) [LEFT:50] 右轮速度(%) [RIGHT:50] 航向锁 [关闭 ▾]</code></li>
+  <li><strong>积木位置</strong>: 🏎️ 2.双轮驱动底盘 → 差速转弯与自转</li>
+</ul>
+<h4>描述</h4>
+<p>双轮独立设定左、右轮速度(%)实现任意弧度转弯或原地差速旋转。 常用于红外循迹 PID 差速纠偏，把算好的左/右轮速实时喂入本块。</p>
+<h4>参数</h4><ul><li><code>LEFT</code> 左轮速度(<code>-100~100</code>)，<code>RIGHT</code> 右轮速度(<code>-100~100</code>)。</li><li><strong>下拉 LOCK</strong>: 关闭(<code>False</code>) / 开启(<code>True</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>如果输入超出 <code>[-100, 100]</code> 底层会自动限幅；想做 90° 定角度转弯建议用 <code>diff_turn_to</code>。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.diffDrive(&lt;LEFT&gt;, &lt;RIGHT&gt;, False)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_diff_spin">2.4 🏎️ 双轮原地自转 速度(%) 旋转角度(°) 闭环 <code class="blk-id">esp32s3robot_diff_spin</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.diffSpin(&lt;ANGLE&gt;, &lt;SPEED&gt;, True)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🏎️ 双轮原地自转 速度(%) [SPEED:30] 旋转角度(°) [ANGLE:90] 闭环 [开启 ▾]</code></li>
+  <li><strong>积木位置</strong>: 🏎️ 2.双轮驱动底盘 → 差速转弯与自转</li>
+</ul>
+<h4>描述</h4>
+<p>双轮原地旋转指定相对角度（如左转 90° / 右转 90°），阻塞直到转到位。 在直角拐弯、掉头 180° 时使用，选择旋转方向、角度与速度即可。</p>
+<h4>参数</h4><ul><li><code>DIR</code> 左转/右转；<code>ANGLE</code> 角度(°)；<code>SPEED</code> 转速(%)；<code>MODE</code> 可选【闭环陀螺仪(推荐)】或【编码器轮距】。</li><li><strong>下拉 CLOSED</strong>: 开启(<code>True</code>) / 关闭(<code>False</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>闭环陀螺仪模式抗轮胎打滑能力远强于编码器模式，前提是陀螺仪标度系数（如 2 号车 <code>1.0091</code>）准确。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.diffSpin(&lt;ANGLE&gt;, &lt;SPEED&gt;, True)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_diff_spin_continuous">2.5 🏎️ 双轮持续自转 速度(%) 方向 <code class="blk-id">esp32s3robot_diff_spin_continuous</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.diffSpinContinuous(&lt;SPEED&gt;, 1)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🏎️ 双轮持续自转 速度(%) [SPEED:40] 方向 [顺时针(右转) ▾]</code></li>
+  <li><strong>积木位置</strong>: 🏎️ 2.双轮驱动底盘 → 差速转弯与自转</li>
+</ul>
+<h4>描述</h4>
+<p>双轮按固定速度持续原地左转或右转（非阻塞），直到遇到停止指令。 用于原地扫瞄寻找信标/颜色目标，配合循环检测条件触发后调用 <code>diff_stop</code>。</p>
+<h4>参数</h4><ul><li><code>DIR</code> 左转/右转；<code>SPEED</code> 速度百分比(<code>0~100</code>)。</li><li><strong>下拉 DIR</strong>: 顺时针(右转)(<code>1</code>) / 逆时针(左转)(<code>-1</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>属于持续输出指令，找到目标后别忘了调用停车块。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.diffSpinContinuous(&lt;SPEED&gt;, 1)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_diff_stop">2.6 🏎️ 双轮停止行驶 <code class="blk-id">esp32s3robot_diff_stop</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.diffStop()</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🏎️ 双轮停止行驶</code></li>
+  <li><strong>积木位置</strong>: 🏎️ 2.双轮驱动底盘 → 差速转弯与自转</li>
+</ul>
+<h4>描述</h4>
+<p>双轮底盘立即执行默认抱闸停车（等价于短接刹车）。 每次运动任务完成或异常中断时调用，防止惯性继续前滑。</p>
+
+<h4>注意事项</h4><blockquote><p>与 <code>diff_stop_mode(brake)</code> 作用相同，但更简洁。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.diffStop()</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_diff_stop_mode">2.7 🏎️ 设置双轮停止模式为 <code class="blk-id">esp32s3robot_diff_stop_mode</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.setStopMode(&#x27;brake&#x27;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🏎️ 设置双轮停止模式为 [刹车制动 (Brake) ▾]</code></li>
+  <li><strong>积木位置</strong>: 🏎️ 2.双轮驱动底盘 → 差速转弯与自转</li>
+</ul>
+<h4>描述</h4>
+<p>按选定模式停车：【抱闸刹车】(立刻锁死轮子) 或【滑行停止】(自然减速)。 高精定位必须选【抱闸刹车】；若地面很滑不想甩尾，可尝试选【滑行停止】。（Mixly 提示：同时适配 AT8236 与 DRV8837：设置停止时是抱闸刹车还是高阻滑行）</p>
+<h4>参数</h4><ul><li><code>MODE</code>：<code>brake</code>(抱闸刹车) 或 <code>coast</code>(滑行停止)。</li><li><strong>下拉 MODE</strong>: 刹车制动 (Brake)(<code>brake</code>) / 自由滑行 (Coast)(<code>coast</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>滑行模式下小车靠惯性会额外溜出数厘米。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.setStopMode(&#x27;brake&#x27;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_diff_drive_heading">2.8 🏎️ 双轮锁定航向直行 速度(%) 目标航向角(°) <code class="blk-id">esp32s3robot_diff_drive_heading</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.drive_heading(&lt;SPEED&gt;, target_deg=&lt;ANGLE&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🏎️ 双轮锁定航向直行 速度(%) [SPEED:50] 目标航向角(°) [ANGLE:0]</code></li>
+  <li><strong>积木位置</strong>: 🏎️ 2.双轮驱动底盘 → 差速转弯与自转</li>
+</ul>
+<h4>描述</h4>
+<p>双轮按指定速度朝【绝对目标航向角】闭环直行（需在循环中持续调用）。 把本块放到 <code>while</code> 循环内周期执行，底层实时读取 MPU6050 航向误差自动微调左右轮差速，即使地面不平也不走偏。（Mixly 提示：单步航向闭环纠偏直行（适合主循环迷宫/巡航调用，同时适配 AT8236 与 DRV8837））</p>
+<h4>参数</h4><ul><li><code>SPEED</code> 基准速度(<code>-100~100</code>)；<code>ANGLE</code> 目标绝对偏航角(°)。</li></ul>
+<h4>注意事项</h4><blockquote><p>单次调用只修正一帧差速！必须放进带短延时的循环里连续跑才会持续纠偏，停止后需手工调用 <code>diff_stop</code>。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.drive_heading(&lt;SPEED&gt;, target_deg=&lt;ANGLE&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_diff_turn_to">2.9 🏎️ 双轮闭环转向到绝对角度(°) 速度(%) 容差(°) <code class="blk-id">esp32s3robot_diff_turn_to</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.turn_to(&lt;ANGLE&gt;, speed_pct=&lt;SPEED&gt;, tol_deg=&lt;TOL&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🏎️ 双轮闭环转向到绝对角度(°) [ANGLE:90] 速度(%) [SPEED:35] 容差(°) [TOL:1.5]</code></li>
+  <li><strong>积木位置</strong>: 🏎️ 2.双轮驱动底盘 → 差速转弯与自转</li>
+</ul>
+<h4>描述</h4>
+<p>双轮原地闭环精准转向指定的【绝对偏航角度】(°)。 适合基于全场坐标方向（0°北、90°西、180°南、-90°东）做绝对朝向切换，避免多次相对转弯误差累积。（Mixly 提示：通过 MPU6050 闭环旋转到指定绝对航向角度并刹车定位）</p>
+<h4>参数</h4><ul><li><code>ANGLE</code> 目标绝对角(°)；<code>SPEED</code> 最大转速(%)；<code>TOL</code> 到位容差(°，默认 <code>1.5°</code>)。</li></ul>
+<h4>注意事项</h4><blockquote><p>受限于双轮轮胎摩擦力，若容差设太小(如 <code>0.2°</code>)可能导致车在终点轻微震荡直至超时。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.turn_to(&lt;ANGLE&gt;, speed_pct=&lt;SPEED&gt;, tol_deg=&lt;TOL&gt;)</code></pre>
+<hr>
+<p class="subcat-tag">📂 校准与几何参数</p>
+<h3 id="blk-esp32s3robot_set_deadzone_comp">2.10 🛠️ 双轮死区动力补偿 左轮 右轮 <code class="blk-id">esp32s3robot_set_deadzone_comp</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.setDeadzoneComp(&lt;LEFT&gt;, &lt;RIGHT&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🛠️ 双轮死区动力补偿 左轮 [LEFT:0] 右轮 [RIGHT:0]</code></li>
+  <li><strong>积木位置</strong>: 🏎️ 2.双轮驱动底盘 → 校准与几何参数</li>
+</ul>
+<h4>描述</h4>
+<p>单独补偿双轮左/右轮的最低起步死区 PWM，改善左右直线微偏或低速不转问题。 若发现两轮同给定 PWM 时一个轮先转另一个轮慢半拍，可在初始化后适当提高滞后轮的死区值（例如 <code>10~40</code>）。</p>
+<h4>参数</h4><ul><li><code>LEFT</code> 左轮死区补偿，<code>RIGHT</code> 右轮死区补偿（一般填 <code>0~80</code>）。</li></ul>
+<h4>注意事项</h4><blockquote><p>如果设置了太高的死区值会导致原本想要微弱转向时速度突然窜出。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.setDeadzoneComp(&lt;LEFT&gt;, &lt;RIGHT&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_init_chassis">2.11 🛠️ 双轮底盘几何配置 轮距(mm) 轮面周长(mm) <code class="blk-id">esp32s3robot_init_chassis</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.configChassisGeometry(wheel_circumference=&lt;CIRC&gt;, wheel_track=&lt;TRACK&gt;, chassis_type=&#x27;diff&#x27;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🛠️ 双轮底盘几何配置 轮距(mm) [TRACK:160] 轮面周长(mm) [CIRC:300]</code></li>
+  <li><strong>积木位置</strong>: 🏎️ 2.双轮驱动底盘 → 校准与几何参数</li>
+</ul>
+<h4>描述</h4>
+<p>【快捷兼容块】快速设定双轮底盘轮周长与轮距（等价于几何块中的双轮部分）。 仅用双轮车且不换四驱芯片时可直接用本块快速填好轮周长和轮距。</p>
+<h4>参数</h4><ul><li><code>CIRC</code> 轮周长(mm，默认 <code>300.0</code>)；<code>TRACK</code> 轮间距(mm，默认 <code>160.0</code>)。</li></ul>
+<h4>注意事项</h4><blockquote><p>推荐使用 <code>1.系统与板载交互</code> 里的【底盘几何】统一块，参数更完整（含每圈脉冲数）。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.configChassisGeometry(wheel_circumference=&lt;CIRC&gt;, wheel_track=&lt;TRACK&gt;, chassis_type=&#x27;diff&#x27;)</code></pre>
+<hr>
+
+</section>
+
+<section>
+  <h2 id="cat-ESP32S3R_03">🚙 3.四轮普通驱动底盘</h2>
+  <p class="subcat-tag">📂 直行与定距 (正前负后)</p>
+<h3 id="blk-esp32s3robot_skid_straight">3.1 🚙 四驱直行 速度(%) (正前负后) <code class="blk-id">esp32s3robot_skid_straight</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.skidStraight(&lt;SPEED&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🚙 四驱直行 速度(%) [SPEED:50] (正前负后)</code></li>
+  <li><strong>积木位置</strong>: 🚙 3.四轮普通驱动底盘 → 直行与定距 (正前负后)</li>
+</ul>
+<h4>描述</h4>
+<p>四轮普通轮胎底盘持续直行（正前负后，非阻塞）。 四轮同速同向输出，适合普通橡胶轮四驱车的直行与倒车控制。</p>
+<h4>参数</h4><ul><li><code>SPEED</code> 速度百分比 <code>-100~100</code>。</li></ul>
+<h4>注意事项</h4><blockquote><p>启动前主初始化请选【四轮普通驱动 (4WD)】。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.skidStraight(&lt;SPEED&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_skid_straight_dist">3.2 🚙 四驱定距行驶 速度(%) 距离(mm) 高精闭环 <code class="blk-id">esp32s3robot_skid_straight_dist</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.skidStraightDistance(&lt;SPEED&gt;, &lt;DISTANCE&gt;, True)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🚙 四驱定距行驶 速度(%) [SPEED:50] 距离(mm) [DISTANCE:100] 高精闭环 [开启 ▾]</code></li>
+  <li><strong>积木位置</strong>: 🚙 3.四轮普通驱动底盘 → 直行与定距 (正前负后)</li>
+</ul>
+<h4>描述</h4>
+<p>四轮普通底盘编码器闭环直行指定厘米距离（cm），可锁定航向走直线。 需先校准四轮正反极性与 <code>calib_skid.json</code> 周长/脉冲参数，即可精准走完规定距离。</p>
+<h4>参数</h4><ul><li><code>DIST</code> 距离(cm)；<code>SPEED</code> 速度(%)；<code>HEADING_LOCK</code> 是否开启航向锁直。</li><li><strong>下拉 CLOSED</strong>: 开启(<code>True</code>) / 关闭(<code>False</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>四驱重车在光滑瓷砖上急刹可能有轻微滑移，速度别设过快。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.skidStraightDistance(&lt;SPEED&gt;, &lt;DISTANCE&gt;, True)</code></pre>
+<hr>
+<p class="subcat-tag">📂 差速滑移转向与自转</p>
+<h3 id="blk-esp32s3robot_skid_drive">3.3 🚙 四驱差速转弯 左侧速度(%) 右侧速度(%) 航向锁 <code class="blk-id">esp32s3robot_skid_drive</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.skidDrive(&lt;LEFT&gt;, &lt;RIGHT&gt;, False)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🚙 四驱差速转弯 左侧速度(%) [LEFT:50] 右侧速度(%) [RIGHT:50] 航向锁 [关闭 ▾]</code></li>
+  <li><strong>积木位置</strong>: 🚙 3.四轮普通驱动底盘 → 差速滑移转向与自转</li>
+</ul>
+<h4>描述</h4>
+<p>四轮左侧(LF+LR)与右侧(RF+RR)分别设速，实现坦克式差速转向。 类似履带坦克控制原理：左慢右快向左转，左正右负原地自转。</p>
+<h4>参数</h4><ul><li><code>LEFT</code> 左侧整体速度(<code>-100~100</code>)，<code>RIGHT</code> 右侧整体速度(<code>-100~100</code>)。</li><li><strong>下拉 LOCK</strong>: 关闭(<code>False</code>) / 开启(<code>True</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>与差速双轮写法对称，但四轮差速旋转阻力较大，小角度转向请留足差速差值。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.skidDrive(&lt;LEFT&gt;, &lt;RIGHT&gt;, False)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_skid_spin">3.4 🚙 四驱原地自转 速度(%) 旋转角度(°) 闭环 <code class="blk-id">esp32s3robot_skid_spin</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.skidSpin(&lt;ANGLE&gt;, &lt;SPEED&gt;, True)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🚙 四驱原地自转 速度(%) [SPEED:30] 旋转角度(°) [ANGLE:90] 闭环 [开启 ▾]</code></li>
+  <li><strong>积木位置</strong>: 🚙 3.四轮普通驱动底盘 → 差速滑移转向与自转</li>
+</ul>
+<h4>描述</h4>
+<p>四轮普通底盘闭环原地滑移自转指定角度(°)。 借助陀螺仪闭环控制四轮原地划圆转向（注意四轮橡胶胎横向摩擦力较大，转弯时建议速度 ≥45%）。</p>
+<h4>参数</h4><ul><li><code>DIR</code> 左转/右转；<code>ANGLE</code> 相对角度(°)；<code>SPEED</code> 转速(%)。</li><li><strong>下拉 CLOSED</strong>: 开启(<code>True</code>) / 关闭(<code>False</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>若原地搓胎打滑卡住，检查 <code>calib_skid.json</code> 中 <code>起步PWM</code> 是否偏低（默认 160）。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.skidSpin(&lt;ANGLE&gt;, &lt;SPEED&gt;, True)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_skid_spin_continuous">3.5 🚙 四驱持续自转 速度(%) 方向 <code class="blk-id">esp32s3robot_skid_spin_continuous</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.skidSpinContinuous(&lt;SPEED&gt;, 1)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🚙 四驱持续自转 速度(%) [SPEED:40] 方向 [顺时针(右转) ▾]</code></li>
+  <li><strong>积木位置</strong>: 🚙 3.四轮普通驱动底盘 → 差速滑移转向与自转</li>
+</ul>
+<h4>描述</h4>
+<p>四轮普通底盘持续原地自转（非阻塞）。 用于原地持续巡视直到外部传感器触发后再停止。</p>
+<h4>参数</h4><ul><li><code>DIR</code> 左转/右转；<code>SPEED</code> 速度(%)。</li><li><strong>下拉 DIR</strong>: 顺时针(右转)(<code>1</code>) / 逆时针(左转)(<code>-1</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>别忘了退出条件后补一块 <code>skid_stop</code>。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.skidSpinContinuous(&lt;SPEED&gt;, 1)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_skid_stop">3.6 🚙 四驱全部停止 <code class="blk-id">esp32s3robot_skid_stop</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.skidStop()</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🚙 四驱全部停止</code></li>
+  <li><strong>积木位置</strong>: 🚙 3.四轮普通驱动底盘 → 差速滑移转向与自转</li>
+</ul>
+<h4>描述</h4>
+<p>四轮普通底盘四轮同时急停抱闸。 一切四轮普通车动作结束或触发急停后调用。</p>
+
+<h4>注意事项</h4><blockquote><p>不会关闭灯光，只针对四路驱动电机。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.skidStop()</code></pre>
+<hr>
+
+</section>
+
+<section>
+  <h2 id="cat-ESP32S3R_04">🚜 4.麦轮全向底盘</h2>
+  <p class="subcat-tag">📂 8 向全向平移与定距</p>
+<h3 id="blk-esp32s3robot_mecanum_move">4.1 🚜 麦轮平移 方向 速度(%) 航向死锁 <code class="blk-id">esp32s3robot_mecanum_move</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.mecanumMove(&#x27;前进&#x27;, &lt;SPEED&gt;, True)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🚜 麦轮平移 方向 [前进 ▾] 速度(%) [SPEED:50] 航向死锁 [开启 ▾]</code></li>
+  <li><strong>积木位置</strong>: 🚜 4.麦轮全向底盘 → 8 向全向平移与定距</li>
+</ul>
+<h4>描述</h4>
+<p>麦轮底盘 8 个方向全向平移（前后、左右横移、45°四向斜移，非阻塞）。 发挥麦克纳姆轮全向特性，无需先转车头直接横向平移或斜向切入场地。</p>
+<h4>参数</h4><ul><li><code>DIR</code> 8 方向下拉选项；<code>SPEED</code> 速度(%)；<code>HEADING_LOCK</code> 可选保持车头朝向绝对角度不变的【航向锁定】模式。</li><li><strong>下拉 DIR</strong>: 前进(<code>前进</code>) / 后退(<code>后退</code>) / 左平移(<code>左平移</code>) / 右平移(<code>右平移</code>) / 左前(<code>左前</code>) / 右前(<code>右前</code>) / 左后(<code>左后</code>) / 右后(<code>右后</code>)</li><li><strong>下拉 CLOSED</strong>: 开启(<code>True</code>) / 关闭(<code>False</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>横移方向若反而斜着走，说明四只麦轮辊子方向未按 X 型装对，或个别轮子 <code>M1~M4</code> 正反接反。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.mecanumMove(&#x27;前进&#x27;, &lt;SPEED&gt;, True)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_mecanum_move_dist">4.2 🚜 麦轮全向定距 方向 速度(%) 距离(mm) 高精闭环 <code class="blk-id">esp32s3robot_mecanum_move_dist</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.mecanumMoveDistance(&#x27;前进&#x27;, &lt;SPEED&gt;, &lt;DISTANCE&gt;, True)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🚜 麦轮全向定距 方向 [前进 ▾] 速度(%) [SPEED:50] 距离(mm) [DISTANCE:100] 高精闭环 [开启 ▾]</code></li>
+  <li><strong>积木位置</strong>: 🚜 4.麦轮全向底盘 → 8 向全向平移与定距</li>
+</ul>
+<h4>描述</h4>
+<p>麦轮底盘全向精准定距移动（含前后定距与左右横移定距，单位 cm）。 选定前后或左右横移，填写厘米距离与速度，小车结合编码器与横移补偿系数 <code>strafe_multiplier</code> 自动走到位停车。</p>
+<h4>参数</h4><ul><li><code>DIR</code> 方向（前/后/左横移/右横移）；<code>DIST</code> 距离(cm)；<code>SPEED</code> 速度(%)；<code>HEADING_LOCK</code> 锁航向纠正横移时车头自转。</li><li><strong>下拉 DIR</strong>: 前进(<code>前进</code>) / 后退(<code>后退</code>) / 左平移(<code>左平移</code>) / 右平移(<code>右平移</code>) / 左前(<code>左前</code>) / 右前(<code>右前</code>) / 左后(<code>左后</code>) / 右后(<code>右后</code>)</li><li><strong>下拉 CLOSED</strong>: 开启(<code>True</code>) / 关闭(<code>False</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>不同地面摩擦下横移实际距离略短于前移距离，可通过调整 <code>calib.json</code> 中【横移系数(默认1.156)】校准。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.mecanumMoveDistance(&#x27;前进&#x27;, &lt;SPEED&gt;, &lt;DISTANCE&gt;, True)</code></pre>
+<hr>
+<p class="subcat-tag">📂 自转与停止</p>
+<h3 id="blk-esp32s3robot_mecanum_spin">4.3 🚜 麦轮原地自转 速度(%) 旋转角度(°) 闭环 <code class="blk-id">esp32s3robot_mecanum_spin</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.mecanumSpin(&lt;ANGLE&gt;, &lt;SPEED&gt;, True)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🚜 麦轮原地自转 速度(%) [SPEED:30] 旋转角度(°) [ANGLE:90] 闭环 [开启 ▾]</code></li>
+  <li><strong>积木位置</strong>: 🚜 4.麦轮全向底盘 → 自转与停止</li>
+</ul>
+<h4>描述</h4>
+<p>麦轮底盘原地精准转过指定相对角度(°)，支持陀螺仪闭环或编码器模式。 用于将麦轮车头转向目标朝向，再衔接平移或前进行驶。</p>
+<h4>参数</h4><ul><li><code>DIR</code> 左转/右转；<code>ANGLE</code> 角度(°)；<code>SPEED</code> 转速(%)；<code>MODE</code> 闭环陀螺仪/编码器里程。</li><li><strong>下拉 CLOSED</strong>: 开启(<code>True</code>) / 关闭(<code>False</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>推荐一律选【闭环陀螺仪】，精度高且不惧辊子微小侧滑。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.mecanumSpin(&lt;ANGLE&gt;, &lt;SPEED&gt;, True)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_mecanum_spin_continuous">4.4 🚜 麦轮持续自转 速度(%) 方向 <code class="blk-id">esp32s3robot_mecanum_spin_continuous</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.mecanumSpinContinuous(&lt;SPEED&gt;, 1)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🚜 麦轮持续自转 速度(%) [SPEED:40] 方向 [顺时针(右转) ▾]</code></li>
+  <li><strong>积木位置</strong>: 🚜 4.麦轮全向底盘 → 自转与停止</li>
+</ul>
+<h4>描述</h4>
+<p>麦轮底盘持续原地自转（非阻塞）。 按固定速度一直原地自转直到碰到结束条件。</p>
+<h4>参数</h4><ul><li><code>DIR</code> 左转/右转；<code>SPEED</code> 转速(%)。</li><li><strong>下拉 DIR</strong>: 顺时针(右转)(<code>1</code>) / 逆时针(左转)(<code>-1</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>需要匹配 <code>mecanum_all_stop</code> 停止。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.mecanumSpinContinuous(&lt;SPEED&gt;, 1)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_mecanum_all_stop">4.5 🚜 麦轮全部停止 <code class="blk-id">esp32s3robot_mecanum_all_stop</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.mecanumAllStop()</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🚜 麦轮全部停止</code></li>
+  <li><strong>积木位置</strong>: 🚜 4.麦轮全向底盘 → 自转与停止</li>
+</ul>
+<h4>描述</h4>
+<p>麦轮底盘四轮全向紧急抱闸停止。 移动完毕后停止全部四个麦轮电机。</p>
+
+<h4>注意事项</h4><blockquote><p>麦轮辊子本身带滚动自由度，斜坡停车时建议避免倾斜过大。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.mecanumAllStop()</code></pre>
+<hr>
+<p class="subcat-tag">📂 高级全向矢量控制</p>
+<h3 id="blk-esp32s3robot_mecanum_vector_move">4.6 🚜 麦轮全向矢量运动 前后(%) 左右(%) 自转角速度(%) <code class="blk-id">esp32s3robot_mecanum_vector_move</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.mecanumVectorMove(&lt;VY&gt;, &lt;VX&gt;, &lt;VW&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🚜 麦轮全向矢量运动 前后(%) [VY:0] 左右(%) [VX:0] 自转角速度(%) [VW:0]</code></li>
+  <li><strong>积木位置</strong>: 🚜 4.麦轮全向底盘 → 高级全向矢量控制</li>
+</ul>
+<h4>描述</h4>
+<p>麦轮三自由度矢量叠加控制（同时前后移动 <code>Vy</code> + 左右横移 <code>Vx</code> + 自转 <code>Vw</code>）。 极适合蓝牙摇杆手柄或复杂斜向弧线运动，把摇杆模拟量与旋转速度直接映射到三轴输入。</p>
+<h4>参数</h4><ul><li><code>VY</code> 前(+)/后(-)；<code>VX</code> 右(+)/左(-)；<code>VW</code> 原地顺时针/逆时针自转分量，均支持 <code>-100~100</code>。</li></ul>
+<h4>注意事项</h4><blockquote><p>正交叠加后某单轮总占比若超 <code>100%</code>，底层会自动按比例等比归一化，避免运动畸变。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.mecanumVectorMove(&lt;VY&gt;, &lt;VX&gt;, &lt;VW&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_mecanum_set_accel">4.7 🚜 设置麦轮平稳加速度 <code class="blk-id">esp32s3robot_mecanum_set_accel</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.setMecanumAccel(&lt;ACCEL&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🚜 设置麦轮平稳加速度 [ACCEL:8]</code></li>
+  <li><strong>积木位置</strong>: 🚜 4.麦轮全向底盘 → 高级全向矢量控制</li>
+</ul>
+<h4>描述</h4>
+<p>调整麦轮全向速度切换时的平滑加减速步长。 在横移切换为直行等高速切向变向时降低顿挫感与车体晃动。</p>
+<h4>参数</h4><ul><li><code>ACCEL</code> 加速度步进值（默认 <code>15</code>）。</li></ul>
+<h4>注意事项</h4><blockquote><p>若遥控手柄感觉“跟手慢”，可以把步长设大到 <code>30~50</code>。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.setMecanumAccel(&lt;ACCEL&gt;)</code></pre>
+<hr>
+
+</section>
+
+<section>
+  <h2 id="cat-ESP32S3R_05">🧩 5.迷宫双轮(DRV8837)</h2>
+  <p class="subcat-tag">📂 迷宫双轮初始化与陀螺仪 (I2C0: SCL=1, SDA=2)</p>
+<h3 id="blk-esp32s3robot_maze_init">5.1 🧩 初始化迷宫双轮 (DRV8837) 左IN1 左IN2 左向 右IN1 右IN2 右向... <code class="blk-id">esp32s3robot_maze_init</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.maze_init(left_in1=&lt;L_IN1&gt;, left_in2=&lt;L_IN2&gt;, right_in1=&lt;R_IN1&gt;, right_in2=&lt;R_IN2&gt;, left_dir=-1, right_dir=1, slow_decay=True, i2c_id=0, sda=&lt;SDA&gt;, scl=&lt;SCL&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🧩 初始化迷宫双轮 (DRV8837) 左IN1 [L_IN1:5] 左IN2 [L_IN2:6] 左向 [反(-1) ▾] 右IN1 [R_IN1:16] 右IN2 [R_IN2:17] 右向 [正(1) ▾] I2C [I2C0 ▾] SDA [SDA:2] SCL [SCL:1] 衰减 [慢衰减(推荐) ▾]</code></li>
+  <li><strong>积木位置</strong>: 🧩 5.迷宫双轮(DRV8837) → 迷宫双轮初始化与陀螺仪 (I2C0: SCL=1, SDA=2)</li>
+</ul>
+<h4>描述</h4>
+<p>【迷宫独立首块】一键初始化 DRV8837 左右双轮、MPU6050 陀螺仪、迷宫 I2C0(1/2) 与 5 路按键。 使用迷宫专车时，无需额外拼 <code>1.系统</code> 里的繁琐引脚块，直接在程序最顶部放本块即可完成原项目全套底层绑定！（Mixly 提示：专用初始化 DRV8837 迷宫双轮底盘 + MPU6050 (默认 SCL=1, SDA=2) + KEY1~5 (IO35~39)）</p>
+<h4>参数</h4><ul><li>左轮 <code>IN1=5, IN2=6, dir=-1</code>；右轮 <code>IN1=16, IN2=17, dir=1</code>；I2C 固定/可选 <code>I2C0 SCL=1, SDA=2</code>；自动启用 <code>KEY1~KEY5 (IO35~39)</code> 与加载 <code>maze_calib.json</code>。</li><li><strong>下拉 L_DIR</strong>: 反(-1)(<code>-1</code>) / 正(1)(<code>1</code>)</li><li><strong>下拉 R_DIR</strong>: 正(1)(<code>1</code>) / 反(-1)(<code>-1</code>)</li><li><strong>下拉 I2C_ID</strong>: I2C0(<code>0</code>) / I2C1(<code>1</code>)</li><li><strong>下拉 DECAY</strong>: 慢衰减(推荐)(<code>True</code>) / 快衰减(<code>False</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>本分类完整保留原迷宫项目的 PD 减速 + 提前制动 + <code>11</code> 短路急刹逻辑，且角度约定为 <strong>逆时针左转 <code>+</code> / 顺时针右转 <code>-</code></strong>。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.maze_init(left_in1=&lt;L_IN1&gt;, left_in2=&lt;L_IN2&gt;, right_in1=&lt;R_IN1&gt;, right_in2=&lt;R_IN2&gt;, left_dir=-1, right_dir=1, slow_decay=True, i2c_id=0, sda=&lt;SDA&gt;, scl=&lt;SCL&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_maze_calib_gyro">5.2 🧩 迷宫双轮 静止校准陀螺仪并归零 <code class="blk-id">esp32s3robot_maze_calib_gyro</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.maze_calibrate_gyro()</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🧩 迷宫双轮 静止校准陀螺仪并归零</code></li>
+  <li><strong>积木位置</strong>: 🧩 5.迷宫双轮(DRV8837) → 迷宫双轮初始化与陀螺仪 (I2C0: SCL=1, SDA=2)</li>
+</ul>
+<h4>描述</h4>
+<p>静止校准迷宫双轮 MPU6050 零偏（消除静止漂移），须在发车前保持车体完全静止。 紧跟在 <code>maze_init</code> 之后运行。建议闪烁或鸣叫提示选手手不要碰车，待本块运行结束再开始等待发车键。（Mixly 提示：保持迷宫小车静止约 0.5 秒校准陀螺仪零偏，并将航向重置为 0°）</p>
+<h4>参数</h4><ul><li>无参数；内部采样本卡数十~上百帧均值并扣除静止角速度零偏。</li></ul>
+<h4>注意事项</h4><blockquote><p>校准过程约 1~2 秒绝对不可碰车或晃动桌面！</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.maze_calibrate_gyro()</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_maze_reset_yaw">5.3 🧩 迷宫双轮 重置航向角为 ° <code class="blk-id">esp32s3robot_maze_reset_yaw</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.maze_reset_yaw(&lt;ANGLE&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🧩 迷宫双轮 重置航向角为 [ANGLE:0] °</code></li>
+  <li><strong>积木位置</strong>: 🧩 5.迷宫双轮(DRV8837) → 迷宫双轮初始化与陀螺仪 (I2C0: SCL=1, SDA=2)</li>
+</ul>
+<h4>描述</h4>
+<p>重置迷宫小车内部偏航角累计基准为指定初始角度（通常为 <code>0°</code>）。 迷宫出发点摆正车头后执行 <code>resetYaw(0)</code>，此后整个迷宫地图中 <code>90°</code> 为正左、<code>180°</code> 为掉头、<code>-90°</code> 为正右。</p>
+<h4>参数</h4><ul><li><code>ANGLE</code> 目标重置角(°)，默认 <code>0</code>。</li></ul>
+<h4>注意事项</h4><blockquote><p>不同于 <code>calib_gyro</code> 零偏采样，本块瞬间清零角度基准不耗时。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.maze_reset_yaw(&lt;ANGLE&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_maze_get_yaw">5.4 🧩 迷宫双轮 读取航向角 (度, 逆时针+) <code class="blk-id">esp32s3robot_maze_get_yaw</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.maze_get_yaw()</code>（返回值 (Number)）</li>
+  <li><strong>积木外观</strong>: <code>🧩 迷宫双轮 读取航向角 (度, 逆时针+)</code></li>
+  <li><strong>积木位置</strong>: 🧩 5.迷宫双轮(DRV8837) → 迷宫双轮初始化与陀螺仪 (I2C0: SCL=1, SDA=2)</li>
+</ul>
+<h4>描述</h4>
+<p>获取迷宫小车当前的连续累计/积分偏航角（数值输出块，逆时针 <code>+</code> / 顺时针 <code>-</code>）。 用于配合串口打印、OLED 显示调试转弯误差或判断朝向区间。</p>
+<h4>参数</h4><ul><li>无输入参数，返回浮点数角度。</li></ul>
+<h4>注意事项</h4><blockquote><p>符合右手/数学逆时针坐标系：左转为正(+)，右转为负(-)。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.maze_get_yaw()</code></pre>
+<hr>
+<p class="subcat-tag">📂 原项目迷宫闭环转向与直行 (逆时针+, 顺时针-)</p>
+<h3 id="blk-esp32s3robot_maze_turn_to">5.5 🧩 迷宫双轮 转至绝对角度 ° 最大速度% 最小启动% 容差° <code class="blk-id">esp32s3robot_maze_turn_to</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.maze_turn_to(&lt;ANGLE&gt;, max_pct=&lt;MAX_PCT&gt;, min_pct=&lt;MIN_PCT&gt;, tol_deg=&lt;TOL&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🧩 迷宫双轮 转至绝对角度 [ANGLE:90] ° 最大速度% [MAX_PCT:100] 最小启动% [MIN_PCT:62] 容差° [TOL:0.5]</code></li>
+  <li><strong>积木位置</strong>: 🧩 5.迷宫双轮(DRV8837) → 原项目迷宫闭环转向与直行 (逆时针+, 顺时针-)</li>
+</ul>
+<h4>描述</h4>
+<p>【原项目核心转向】以 PD 减速 + 防静摩擦卡死踢出 + 动态大角度超时 + <code>11</code> 短路制动刹停转到【绝对目标角度】。 例如当前站在迷宫格子中心准备面朝“西”(<code>90°</code>)或面朝“北”(<code>0°</code>)，直接填目标绝对角度即可一键精确刹停转到位！（Mixly 提示：迷宫 PD 减速 + 防静摩擦卡死踢出 + 动态大角度超时 + 11 H桥刹车转至绝对角 (逆时针+, 顺时针-)）</p>
+<h4>参数</h4><ul><li><code>ANGLE</code> 目标绝对角度（左90°填<code>90</code>，掉头填<code>180</code>，右90°填<code>-90</code>）；<code>MAX_PCT</code> 最高速度百分比(默认<code>100</code>)；<code>MIN_PCT</code> 最低启动占空比(<code>62</code>)；<code>TOL</code> 到位容差(默认<code>0.5°</code>)。</li></ul>
+<h4>注意事项</h4><blockquote><p>与旧 <code>diff_turn_to</code> 的最大区别：带静摩擦卡死踢出与 DRV8837 原生 <code>11</code> 双高阻尼抱死刹车，大角度 <code>180°</code> 自动给足超时，极快收尾几乎无回弹！</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.maze_turn_to(&lt;ANGLE&gt;, max_pct=&lt;MAX_PCT&gt;, min_pct=&lt;MIN_PCT&gt;, tol_deg=&lt;TOL&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_maze_turn_strict">5.6 🧩 迷宫双轮 严格转向到 ° 容差° <code class="blk-id">esp32s3robot_maze_turn_strict</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.maze_turn_strict(&lt;ANGLE&gt;, tol_deg=&lt;TOL&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🧩 迷宫双轮 严格转向到 [ANGLE:90] ° 容差° [TOL:0.5]</code></li>
+  <li><strong>积木位置</strong>: 🧩 5.迷宫双轮(DRV8837) → 原项目迷宫闭环转向与直行 (逆时针+, 顺时针-)</li>
+</ul>
+<h4>描述</h4>
+<p>【迷宫严格转向】以指定容差转向绝对目标角，若首次偶发未完全收敛则自动放宽至 <code>&gt;=1.0°</code> 补调一次。 迷宫路口右转/左转/掉头需要极高把握转正时使用，省去自己在积木里多写一次重试判断。（Mixly 提示：先按设定容差转向，若偶发未完全收敛则自动放宽至 &gt;=1.0° 补调一次）</p>
+<h4>参数</h4><ul><li><code>ANGLE</code> 目标绝对角度(°)；<code>TOL</code> 首次容差(默认 <code>0.5°</code>)。</li></ul>
+<h4>注意事项</h4><blockquote><p>方向依然严格遵守逆时针左转 <code>+</code> / 顺时针右转 <code>-</code>。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.maze_turn_strict(&lt;ANGLE&gt;, tol_deg=&lt;TOL&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_maze_turn_by">5.7 🧩 迷宫双轮 相对转向 角度 ° 最大速度% 最小启动% 容差° <code class="blk-id">esp32s3robot_maze_turn_by</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.maze_turn_by(abs(&lt;ANGLE&gt;), max_pct=&lt;MAX_PCT&gt;, min_pct=&lt;MIN_PCT&gt;, tol_deg=&lt;TOL&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🧩 迷宫双轮 相对转向 [逆时针左转 (+) ▾] 角度 [ANGLE:90] ° 最大速度% [MAX_PCT:100] 最小启动% [MIN_PCT:62] 容差° [TOL:0.5]</code></li>
+  <li><strong>积木位置</strong>: 🧩 5.迷宫双轮(DRV8837) → 原项目迷宫闭环转向与直行 (逆时针+, 顺时针-)</li>
+</ul>
+<h4>描述</h4>
+<p>在当前朝向基础上原地相对旋转【变化角度】(逆时针左转 <code>+</code>，顺时针右转 <code>-</code>)。 适合传统“左手定则/右手定则”逐格决策逻辑：比如遇墙相对左转 <code>+90°</code>、死胡同相对掉头 <code>+180°</code>、右转 <code>-90°</code>。（Mixly 提示：在当前航向基础上相对转向指定角度，带静摩擦踢出与 11 H桥刹车）</p>
+<h4>参数</h4><ul><li><code>DELTA</code> 变化角度(+90 左 / -90 右)；<code>MAX_PCT=100</code>, <code>MIN_PCT=62</code>, <code>TOL=0.5</code>。</li><li><strong>下拉 DIR</strong>: 逆时针左转 (+)(<code>1</code>) / 顺时针右转 (-)(<code>-1</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>正负方向切记：<strong>+ 为逆时针左转，- 为顺时针右转</strong>！带静摩擦卡死保护与动态大角度超时。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.maze_turn_by(abs(&lt;ANGLE&gt;), max_pct=&lt;MAX_PCT&gt;, min_pct=&lt;MIN_PCT&gt;, tol_deg=&lt;TOL&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_maze_snap_cardinal">5.8 🧩 对齐正交主方向(0/90/180/-90°) ° <code class="blk-id">esp32s3robot_maze_snap_cardinal</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.maze_snap_cardinal()</code>（返回值 (Number)）</li>
+  <li><strong>积木外观</strong>: <code>🧩 对齐正交主方向(0/90/180/-90°) [基于当前偏航角 ▾] [ANGLE:0] °</code></li>
+  <li><strong>积木位置</strong>: 🧩 5.迷宫双轮(DRV8837) → 原项目迷宫闭环转向与直行 (逆时针+, 顺时针-)</li>
+</ul>
+<h4>描述</h4>
+<p>将给定角度或当前偏航角就近吸附对齐到最接近的正交主方向 (<code>0° / 90° / 180° / -90°</code>)。 在迷宫中每次转弯决定下一格新朝向时，先把 <code>cur_heading ± 90°</code> 喂给本块吸附到正交方向再转向，可彻底避免多轮转弯小误差累加。（Mixly 提示：将偏航角吸附到最接近的迷宫正交方向 (0° / 90° / 180° / -90°)，抑制累计跑偏）</p>
+<h4>参数</h4><ul><li><code>SOURCE</code>：【基于当前偏航角】或【基于输入角度】；<code>ANGLE</code> 输入角度(选指定角度时生效)。</li><li><strong>下拉 SOURCE</strong>: 基于当前偏航角(<code>current</code>) / 基于输入角度(<code>custom</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>返回标准归一化浮点角度 (<code>0.0 / 90.0 / 180.0 / -90.0</code>)。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.maze_snap_cardinal()</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_maze_drive_heading">5.9 🧩 迷宫双轮 单步航向锁直行 速度(%) 目标角 ° <code class="blk-id">esp32s3robot_maze_drive_heading</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.maze_drive_heading(&lt;SPEED&gt;, target_deg=None)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🧩 迷宫双轮 单步航向锁直行 速度(%) [SPEED:100] 目标角 [沿用当前锁定目标 ▾] [TARGET:0] °</code></li>
+  <li><strong>积木位置</strong>: 🧩 5.迷宫双轮(DRV8837) → 原项目迷宫闭环转向与直行 (逆时针+, 顺时针-)</li>
+</ul>
+<h4>描述</h4>
+<p>在循环内调用，使迷宫双轮以指定速度紧咬目标航向角稳定纠偏走直线。 搭配 TOF 前距检测循环一起使用：只要前方无墙就循环调用本块，哪怕迷宫板摩擦力不均也能笔直穿格不擦墙。（Mixly 提示：放进循环里高频调用的单步航向锁直行纠偏 (默认 Kp=1.5, 最大纠偏=25%)）</p>
+<h4>参数</h4><ul><li><code>SPEED</code> 直行速度(<code>-100~100</code>)；<code>ANGLE</code> 目标锁定角(°)；<code>KP</code> 航向比例纠偏系数(默认 <code>1.5</code>)。</li><li><strong>下拉 MODE</strong>: 沿用当前锁定目标(<code>current</code>) / 使用指定角度(<code>custom</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>本块只执行一次纠偏刷新并返回误差！务必写在带小延时的 <code>while</code> 循环里持续执行，走完一格记得调用 <code>maze_stop</code>。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.maze_drive_heading(&lt;SPEED&gt;, target_deg=None)</code></pre>
+<hr>
+<p class="subcat-tag">📂 迷宫 TOF 对中停靠、稳态测距与 5 按键 (IO35~39)</p>
+<h3 id="blk-esp32s3robot_maze_approach_wall">5.10 🧩 迷宫 TOF 闭环对中停靠 距前墙 mm 速度% 容差mm <code class="blk-id">esp32s3robot_maze_approach_wall</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.maze_approach_wall(target_mm=&lt;TARGET_MM&gt;, approach_pct=&lt;SPEED&gt;, tol_mm=&lt;TOL_MM&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🧩 迷宫 TOF 闭环对中停靠 距前墙 [TARGET_MM:55] mm 速度% [SPEED:58] 容差mm [TOL_MM:4]</code></li>
+  <li><strong>积木位置</strong>: 🧩 5.迷宫双轮(DRV8837) → 迷宫 TOF 对中停靠、稳态测距与 5 按键 (IO35~39)</li>
+</ul>
+<h4>描述</h4>
+<p>【两段式 TOF 闭环对中停靠】检测到前方墙体后，以慢速结合陀螺仪航向锁定前后微调，稳稳停在格子正中心。 例如 <code>180mm</code> 通道配 <code>95mm</code> 车长（TOF 距旋转中心 <code>35mm</code>），把 <code>TARGET_MM</code> 设为 <code>55</code> mm、速度 <code>58%</code>，小车接近前墙后调用本块自动精准停中心再左右探测！（Mixly 提示：两段式 TOF 慢速前后微调，稳稳停在格子正中 (如 180mm 格配 TOF=55mm)，按 KEY5 可急停）</p>
+<h4>参数</h4><ul><li><code>TARGET_MM</code> 期望距前墙距离(mm，默认 <code>55</code>)；<code>SPEED</code> 慢速微调百分比(默认 <code>58</code>)；<code>TOL_MM</code> 停靠容差(默认 <code>4</code>)。</li></ul>
+<h4>注意事项</h4><blockquote><p>若主控还未初始化 TOF，本块会自动在 <code>I2C1 (SDA=9, SCL=8)</code> 初始化 TOF050C；行驶期间按 <code>KEY5 (IO39)</code> 可立即急停中止。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.maze_approach_wall(target_mm=&lt;TARGET_MM&gt;, approach_pct=&lt;SPEED&gt;, tol_mm=&lt;TOL_MM&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_maze_read_tof_stable">5.11 🧩 迷宫 TOF 静止多帧中值测距(mm) 采样 次 <code class="blk-id">esp32s3robot_maze_read_tof_stable</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.maze_read_tof_stable(samples=&lt;SAMPLES&gt;)</code>（返回值 (Number)）</li>
+  <li><strong>积木外观</strong>: <code>🧩 迷宫 TOF 静止多帧中值测距(mm) 采样 [SAMPLES:3] 次</code></li>
+  <li><strong>积木位置</strong>: 🧩 5.迷宫双轮(DRV8837) → 迷宫 TOF 对中停靠、稳态测距与 5 按键 (IO35~39)</li>
+</ul>
+<h4>描述</h4>
+<p>【迷宫稳态测距】静止多帧采样 TOF050C 并取中值滤波(mm)，超出量程/无遮挡时安全返回 <code>999</code>。 在格子中心转向右侧或左侧停稳后，用本块读出稳定侧向距离（<code>&gt; 150 mm</code> 即判定通道畅通）。（Mixly 提示：连续采样取中值滤波，超出量程/无遮挡时安全返回 999 (表示通道畅通)）</p>
+<h4>参数</h4><ul><li><code>SAMPLES</code> 采样中值帧数(默认 <code>3</code> 次)。</li></ul>
+<h4>注意事项</h4><blockquote><p>已内置状态过滤：TOF 状态码 <code>7/8/12/13/14/15</code>（超量程/前方空旷）自动换算为 <code>999</code>，可直接做 <code>dist &gt; 150</code> 判断！</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.maze_read_tof_stable(samples=&lt;SAMPLES&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_maze_move">5.12 🧩 迷宫双轮 速度(%) <code class="blk-id">esp32s3robot_maze_move</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.maze_move(&#x27;forward&#x27;, &lt;SPEED&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🧩 迷宫双轮 [前进 ▾] 速度(%) [SPEED:40]</code></li>
+  <li><strong>积木位置</strong>: 🧩 5.迷宫双轮(DRV8837) → 迷宫 TOF 对中停靠、稳态测距与 5 按键 (IO35~39)</li>
+</ul>
+<h4>描述</h4>
+<p>迷宫双轮开环基础动作（前进、后退、原地左转、原地右转），不依赖陀螺仪闭环。 在不需要陀螺仪或做纯硬件电机极性测试、手动退离墙壁脱困时使用。</p>
+<h4>参数</h4><ul><li><code>DIR</code> 前进/后退/左转/右转；<code>SPEED</code> 占空比速度(<code>0~100</code>)。</li><li><strong>下拉 ACTION</strong>: 前进(<code>forward</code>) / 后退(<code>backward</code>) / 原地左转(<code>left</code>) / 原地右转(<code>right</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>开环发出后会一直运动下去，需配合时间或传感器触发停下来。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.maze_move(&#x27;forward&#x27;, &lt;SPEED&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_maze_drive">5.13 🧩 迷宫双轮 差速 左轮(%) 右轮(%) <code class="blk-id">esp32s3robot_maze_drive</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.maze_drive(&lt;LEFT&gt;, &lt;RIGHT&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🧩 迷宫双轮 差速 左轮(%) [LEFT:50] 右轮(%) [RIGHT:50]</code></li>
+  <li><strong>积木位置</strong>: 🧩 5.迷宫双轮(DRV8837) → 迷宫 TOF 对中停靠、稳态测距与 5 按键 (IO35~39)</li>
+</ul>
+<h4>描述</h4>
+<p>迷宫 DRV8837 独立左右轮占空比开环控制（支持双侧差速弧线跑法）。 适合做基于 TOF 左右测距贴墙沿墙走（PID 贴墙纠偏）时实时调节左右轮各自出力。</p>
+<h4>参数</h4><ul><li><code>LEFT</code> 左轮速度(<code>-100~100</code>)；<code>RIGHT</code> 右轮速度(<code>-100~100</code>)。</li></ul>
+<h4>注意事项</h4><blockquote><p>负数即对应单侧轮反转。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.maze_drive(&lt;LEFT&gt;, &lt;RIGHT&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_maze_stop">5.14 🧩 迷宫双轮 停止方式 <code class="blk-id">esp32s3robot_maze_stop</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.maze_stop(brake=True)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🧩 迷宫双轮 停止方式 [立即刹车 (11 Brake) ▾]</code></li>
+  <li><strong>积木位置</strong>: 🧩 5.迷宫双轮(DRV8837) → 迷宫 TOF 对中停靠、稳态测距与 5 按键 (IO35~39)</li>
+</ul>
+<h4>描述</h4>
+<p>迷宫双轮专用停车块：可选【11 短路急刹(推荐)】或【00 滑行停止】。 每次出格前或遇到墙壁刹停时调用。</p>
+<h4>参数</h4><ul><li><code>MODE</code>：<code>brake</code>(DRV8837 11 双高刹车) 或 <code>coast</code>(00 自然滑行)。</li><li><strong>下拉 BRAKE</strong>: 立即刹车 (11 Brake)(<code>True</code>) / 自由滑行 (00 Coast)(<code>False</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>迷宫贴墙停稳建议一律使用默认【短路刹车】模式，停得干脆利落。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.maze_stop(brake=True)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_maze_key_pressed">5.15 🧩 迷宫按键 被按下? <code class="blk-id">esp32s3robot_maze_key_pressed</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.key_is_pressed(1)</code>（返回值 (Boolean)）</li>
+  <li><strong>积木外观</strong>: <code>🧩 迷宫按键 [KEY1 (IO35) ▾] 被按下?</code></li>
+  <li><strong>积木位置</strong>: 🧩 5.迷宫双轮(DRV8837) → 迷宫 TOF 对中停靠、稳态测距与 5 按键 (IO35~39)</li>
+</ul>
+<h4>描述</h4>
+<p>迷宫专版快速检测 <code>KEY1~KEY5 (IO35~39)</code> 是否按下（布尔值块）。 可直接选 <code>KEY1(IO35)</code> ~ <code>KEY5(IO39)</code> 做多模式赛前切换：如 KEY1 探索模式、KEY2 冲刺模式、KEY3 校准陀螺仪等。</p>
+<h4>参数</h4><ul><li><code>KEY</code>：<code>KEY1(IO35)</code> 到 <code>KEY5(IO39)</code>。</li><li><strong>下拉 KEY</strong>: KEY1 (IO35)(<code>1</code>) / KEY2 (IO36)(<code>2</code>) / KEY3 (IO37)(<code>3</code>) / KEY4 (IO38)(<code>4</code>) / KEY5 (IO39)(<code>5</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>无需再额外拼 <code>1.系统</code> 中的配置按键方案块，<code>maze_init</code> 已为你配置就绪。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.key_is_pressed(1)</code></pre>
+<hr>
+
+</section>
+
+<section>
+  <h2 id="cat-ESP32S3R_06">🧭 6.姿态与航向陀螺仪</h2>
+  <p class="subcat-tag">📂 初始化与零偏校准</p>
+<h3 id="blk-esp32s3robot_init_mpu6050">6.1 🧭 初始化 MPU6050 陀螺仪 SDA SCL <code class="blk-id">esp32s3robot_init_mpu6050</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.initMPU6050(sda=&lt;SDA&gt;, scl=&lt;SCL&gt;, i2c_id=0)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🧭 初始化 MPU6050 陀螺仪 [I2C0 ▾] SDA [SDA:20] SCL [SCL:19]</code></li>
+  <li><strong>积木位置</strong>: 🧭 6.姿态与航向陀螺仪 → 初始化与零偏校准</li>
+</ul>
+<h4>描述</h4>
+<p>显式初始化 MPU6050 六轴陀螺仪姿态传感器。 标准主初始化 <code>esp32s3robot_init</code> 会自动处理或按需懒加载 MPU6050，如果更改了挂载的 I2C 端口或需要确保硬件上线再往下走，可显式放此块。（Mixly 提示：初始化六轴姿态传感器 MPU6050 并指定 I2C 总线与引脚）</p>
+<h4>参数</h4><ul><li><code>I2C_ID</code> 选择 I2C0 / I2C1；<code>SDA</code> 与 <code>SCL</code> 引脚号（AT8236 默认 <code>20, 19</code>，迷宫板 <code>2, 1</code>）。</li><li><strong>下拉 I2C_ID</strong>: I2C0(<code>0</code>) / I2C1(<code>1</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>I2C 线松动会打印提示错误，上电后请确认排线插紧。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.initMPU6050(sda=&lt;SDA&gt;, scl=&lt;SCL&gt;, i2c_id=0)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_update_mpu6050">6.2 🧭 更新 MPU6050 姿态数据 <code class="blk-id">esp32s3robot_update_mpu6050</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.updateMPU6050()</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🧭 更新 MPU6050 姿态数据</code></li>
+  <li><strong>积木位置</strong>: 🧭 6.姿态与航向陀螺仪 → 初始化与零偏校准</li>
+</ul>
+<h4>描述</h4>
+<p>主动刷新一次 MPU6050 积分角度与姿态倾角计算（非阻塞高频采样块）。 当你自己手写循环读偏航角（而不是使用库内阻塞转弯函数）时，每次循环体内最好先调用一次本块确保角度实时积分无遗漏。</p>
+
+<h4>注意事项</h4><blockquote><p>内部通过 <code>ticks_us()</code> 精确求积分时间步长 <code>dt</code>，不建议单次循环延时超过 50ms。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.updateMPU6050()</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_calibrate_mpu6050">6.3 🧭 校准 MPU6050 陀螺仪零偏 (请保持小车静止) <code class="blk-id">esp32s3robot_calibrate_mpu6050</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.calibrateMPU6050()</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🧭 校准 MPU6050 陀螺仪零偏 (请保持小车静止)</code></li>
+  <li><strong>积木位置</strong>: 🧭 6.姿态与航向陀螺仪 → 初始化与零偏校准</li>
+</ul>
+<h4>描述</h4>
+<p>让 MPU6050 在静止平放状态下采集零偏，解决陀螺仪静置慢漂。 开机发车前必须执行一次，期间严禁搬动或震动车体。</p>
+
+<h4>注意事项</h4><blockquote><p>如果板载陀螺仪刚经历强烈震动还没停稳就开始校准，会导致之后车不动也会以为自己在转。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.calibrateMPU6050()</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_set_mpu6050_upside_down">6.4 🧭 设置 MPU6050 倒置安装 <code class="blk-id">esp32s3robot_set_mpu6050_upside_down</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.setMPU6050UpsideDown(False)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🧭 设置 MPU6050 倒置安装 [正常朝上 ▾]</code></li>
+  <li><strong>积木位置</strong>: 🧭 6.姿态与航向陀螺仪 → 初始化与零偏校准</li>
+</ul>
+<h4>描述</h4>
+<p>设置 MPU6050 模块是正面朝上 (<code>False</code>) 还是倒装面朝下 (<code>True</code>)。 2 号两轮差速车主板倒装，务必选【倒置(True)】；如果自己重新粘传感器，根据丝印朝向设置即可。</p>
+<h4>参数</h4><ul><li><code>UPSIDE</code>：<code>True</code>(倒置朝下) / <code>False</code>(正向朝上)。</li><li><strong>下拉 MODE</strong>: 正常朝上(<code>False</code>) / 倒置安装(<code>True</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>设反会导致小车原本想顺时针纠正跑偏，结果反方向狂打方向盘越跑越歪！</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.setMPU6050UpsideDown(False)</code></pre>
+<hr>
+<p class="subcat-tag">📂 🔧 出厂调试 / 更换陀螺仪系数校准</p>
+<h3 id="blk-esp32s3robot_set_gyro_scale">6.5 🧭 设置陀螺仪比例系数 (Scale Factor) 保存 <code class="blk-id">esp32s3robot_set_gyro_scale</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.setGyroScaleFactor(&lt;FACTOR&gt;, save=False)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🧭 设置陀螺仪比例系数 (Scale Factor) [FACTOR:1.0091] 保存 [仅本次生效 ▾]</code></li>
+  <li><strong>积木位置</strong>: 🧭 6.姿态与航向陀螺仪 → 🔧 出厂调试 / 更换陀螺仪系数校准</li>
+</ul>
+<h4>描述</h4>
+<p>直接手动设置陀螺仪偏航角标度系数 (<code>gyro_scale_factor</code>) 并可选保存至标定文件。 已知该车的精确陀螺仪系数（例如 1 号麦轮 <code>0.998</code>，2 号两轮差速 <code>1.0091</code>，3 号迷宫待实测），直接填上去即可生效。（Mixly 提示：设置不同车子/不同陀螺仪对应的物理标度系数，可选持久化保存到 JSON）</p>
+<h4>参数</h4><ul><li><code>SCALE</code> 系数浮点值（默认 <code>0.998</code>）；<code>SAVE</code> 是否保存到当前底盘 JSON。</li><li><strong>下拉 SAVE_TARGET</strong>: 仅本次生效(<code>none</code>) / 保存到当前底盘JSON(<code>current</code>) / calib_diff.json(<code>calib_diff.json</code>) / calib.json(<code>calib.json</code>) / calib_skid.json(<code>calib_skid.json</code>) / maze_calib.json(<code>maze_calib.json</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>不要混淆三台车的系数！详见手册顶部【三台实车陀螺仪系数档案】。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.setGyroScaleFactor(&lt;FACTOR&gt;, save=False)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_get_gyro_scale">6.6 🧭 获取当前陀螺仪比例系数 <code class="blk-id">esp32s3robot_get_gyro_scale</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.getGyroScaleFactor()</code>（返回值 (Number)）</li>
+  <li><strong>积木外观</strong>: <code>🧭 获取当前陀螺仪比例系数</code></li>
+  <li><strong>积木位置</strong>: 🧭 6.姿态与航向陀螺仪 → 🔧 出厂调试 / 更换陀螺仪系数校准</li>
+</ul>
+<h4>描述</h4>
+<p>读取当前底盘内存中正在使用的陀螺仪标度系数（返回浮点数）。 搭配串口打印或 OLED 显示调试验证当前加载的是不是目标车辆的系数。</p>
+
+<h4>注意事项</h4><blockquote><p>若刚换新 JSON 文件，请先调用加载文件块再读取。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.getGyroScaleFactor()</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_calib_gyro_interactive">6.7 🔧 【调试校准】 交互式陀螺仪校准 · 绑定小车/驱动轮 模式 轮数(0=多轮) I2C... <code class="blk-id">esp32s3robot_calib_gyro_interactive</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.calibrateGyroScaleInteractive(mode=&#x27;full&#x27;, rounds=&lt;ROUNDS&gt;, save=True)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🔧 【调试校准】 交互式陀螺仪校准 · 绑定小车/驱动轮 [跟随前置初始化 (前方已Init) ▾] 模式 [全矩阵 (±90/±180/±360°) ▾] 轮数(0=多轮) [ROUNDS:1] I2C [自动匹配车型(AT:20/19·迷宫:2/1) ▾] SDA [SDA:20] SCL [SCL:19] 按键 [自动匹配车型(AT:35/37·迷宫:38/39) ▾] 确认IO [OK_PIN:35] 取消IO [CANCEL_PIN:37] 保存至 [自动匹配当前车型JSON ▾]</code></li>
+  <li><strong>积木位置</strong>: 🧭 6.姿态与航向陀螺仪 → 🔧 出厂调试 / 更换陀螺仪系数校准</li>
+</ul>
+<h4>描述</h4>
+<p>【出厂调试神器 · 支持单独拖出】先绑定小车底盘/驱动轮、I2C 与按键，按迷宫 OLS 多轮双向方案自动转轮采集并保存 6 位系数。 可直接单独拖到空白工作区使用：在【绑定小车/驱动轮】选定车型（如 <code>双轮差速 AT8236</code> / <code>迷宫双轮 DRV8837</code> / <code>四轮麦轮</code> / <code>四轮普通</code>），<code>I2C</code> 和 <code>按键</code> 默认自动匹配该车型，也可切换自定义引脚；若前方已拼了主初始化和自定义轮位块则保持【跟随前置初始化】。小车粗转前 15° 先 <code>11</code> 短刹再 <code>00</code> 松轮，人手贴尺对齐按确认记录，自动以 OLS 回归写入对应 JSON 及 <code>*_gyro_runs.json</code>。（Mixly 提示：可单独拖出直接转轮校准：绑定车型/驱动轮后自动匹配轮位、I2C 与确认取消按键，按迷宫 OLS 6位小数拟合并累计存档到 *_gyro_runs.json）</p>
+<h4>参数</h4><ul><li><code>CHASSIS</code> 绑定车型/驱动轮；<code>MODE</code> 全矩阵(6步/轮) 或 快速整圈(2步/轮)；<code>ROUNDS</code> 固定轮数（填 <code>0</code> 则每轮询问是否继续，按取消/<code>s</code> 保存退出）；<code>I2C_ID / SDA / SCL</code> 默认随车型自动匹配；<code>KEY_MODE / OK_PIN / CANCEL_PIN</code>（AT8236 自动用 <code>35/37</code>，迷宫自动用 <code>38/39</code>）；<code>TARGET_FILE</code> 目标标定 JSON。</li><li><strong>下拉 CHASSIS</strong>: 跟随前置初始化 (前方已Init)(<code>current</code>) / 双轮差速 AT8236 (左M2右M1)(<code>diff</code>) / 迷宫双轮 DRV8837 (IO5-6/16-17)(<code>maze</code>) / 四轮麦轮 AT8236 (M1~M4)(<code>mecanum</code>) / 四轮普通 AT8236 (M1~M4)(<code>skid</code>)</li><li><strong>下拉 MODE</strong>: 全矩阵 (±90/±180/±360°)(<code>full</code>) / 快速整圈 (±360°)(<code>quick</code>)</li><li><strong>下拉 I2C_ID</strong>: 自动匹配车型(AT:20/19·迷宫:2/1)(<code>auto</code>) / 自定义 I2C0(<code>0</code>) / 自定义 I2C1(<code>1</code>)</li><li><strong>下拉 KEY_MODE</strong>: 自动匹配车型(AT:35/37·迷宫:38/39)(<code>auto</code>) / 自定义确认/取消IO(<code>custom</code>)</li><li><strong>下拉 TARGET_FILE</strong>: 自动匹配当前车型JSON(<code>current</code>) / calib_diff.json(<code>calib_diff.json</code>) / calib.json(<code>calib.json</code>) / calib_skid.json(<code>calib_skid.json</code>) / maze_calib.json(<code>maze_calib.json</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>建议平放静止完成零偏采样；若在前置块改过自定义轮位/引脚，请保持 <code>CHASSIS=跟随前置初始化</code> 以免重置接线。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.calibrateGyroScaleInteractive(mode=&#x27;full&#x27;, rounds=&lt;ROUNDS&gt;, save=True)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_calib_gyro_calc">6.8 🔧 【调试校准】 按实测角度换算陀螺仪系数 目标角(°) 实测角(°) 保存到 <code class="blk-id">esp32s3robot_calib_gyro_calc</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.calibrateGyroScaleFromAngle(&lt;TARGET&gt;, &lt;MEASURED&gt;, save=True)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🔧 【调试校准】 按实测角度换算陀螺仪系数 目标角(°) [TARGET:360] 实测角(°) [MEASURED:356.8] 保存到 [当前底盘默认JSON ▾]</code></li>
+  <li><strong>积木位置</strong>: 🧭 6.姿态与航向陀螺仪 → 🔧 出厂调试 / 更换陀螺仪系数校准</li>
+</ul>
+<h4>描述</h4>
+<p>【快捷公式换算】按已知物理目标角与实测角计算 6 位陀螺仪比例系数，并可指定保存到哪辆车的 JSON 文件。 无需先初始化轮子即可单独运行：填入 <code>目标角</code> 与 <code>实测角</code> 后，在 <code>保存到</code> 下拉框直接选择对应车辆的档案（如 <code>calib_diff.json</code> / <code>maze_calib.json</code> / <code>calib.json</code> / <code>calib_skid.json</code>）或选【当前底盘默认JSON】即可写盘并更新系数。（Mixly 提示：根据实际物理转角与陀螺仪实测角计算 6 位标度系数并直接保存到所选车型的 JSON 标定文件）</p>
+<h4>参数</h4><ul><li><code>TARGET</code> 物理真实转角(°)；<code>MEASURED</code> 传感器读数或实测转角(°)；<code>SAVE_TARGET</code> 目标 JSON 档案（支持 4 种车型 JSON 或仅本次生效）。</li><li><strong>下拉 SAVE_TARGET</strong>: 当前底盘默认JSON(<code>current</code>) / calib_diff.json (AT8236双轮)(<code>calib_diff.json</code>) / calib.json (AT8236麦轮)(<code>calib.json</code>) / calib_skid.json (AT8236四轮)(<code>calib_skid.json</code>) / maze_calib.json (DRV8837迷宫)(<code>maze_calib.json</code>) / 仅本次生效不保存(<code>none</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>计算公式为 <code>factor = round(|目标角| / |实测角|, 6)</code>，仅更新对应 JSON 中的 <code>gyro_scale_factor</code> 字段，不会覆盖轮径与引脚设置。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.calibrateGyroScaleFromAngle(&lt;TARGET&gt;, &lt;MEASURED&gt;, save=True)</code></pre>
+<hr>
+<p class="subcat-tag">📂 偏航角与姿态数据读取</p>
+<h3 id="blk-esp32s3robot_get_mpu6050_yaw">6.9 🧭 读取航向偏航角 (Yaw Z) <code class="blk-id">esp32s3robot_get_mpu6050_yaw</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.get_mpu6050_yaw(&#x27;raw&#x27;)</code>（返回值 (Number)）</li>
+  <li><strong>积木外观</strong>: <code>🧭 读取航向偏航角 (Yaw Z) [-180° ~ 180° ▾]</code></li>
+  <li><strong>积木位置</strong>: 🧭 6.姿态与航向陀螺仪 → 偏航角与姿态数据读取</li>
+</ul>
+<h4>描述</h4>
+<p>读取 MPU6050 的 Z 轴偏航角 (Yaw)，支持选择连续累计角或归一化(-180~180°)。 用来配合转向或走直线判断条件；调用前若未调用闭环移动块，记得循环内调用 <code>update_mpu6050</code>。</p>
+<h4>参数</h4><ul><li><code>MODE</code>：【连续累计角度】（转两圈=720°）或【归一化角度 (-180~180°)】。</li><li><strong>下拉 FORMAT</strong>: -180° ~ 180°(<code>raw</code>) / 0° ~ 360°(<code>360</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>如果做跨越 180°/±180° 分界线转弯判断，用连续累计或专门差值绕回函数更不容易跳变出错。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.get_mpu6050_yaw(&#x27;raw&#x27;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_get_mpu6050_data">6.10 🧭 读取姿态数据 <code class="blk-id">esp32s3robot_get_mpu6050_data</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.getAngleX()</code>（返回值 (Number)）</li>
+  <li><strong>积木外观</strong>: <code>🧭 读取姿态数据 [X轴横滚角 (Roll) ▾]</code></li>
+  <li><strong>积木位置</strong>: 🧭 6.姿态与航向陀螺仪 → 偏航角与姿态数据读取</li>
+</ul>
+<h4>描述</h4>
+<p>读取 MPU6050 俯仰角 (Pitch)、横滚角 (Roll)、Z轴角速度、加速度 XYZ 或芯片温度。 用于检测爬坡斜度、防侧翻感知或调试加速度传感原始物理量。</p>
+<h4>参数</h4><ul><li><code>TYPE</code> 下拉框选 <code>pitch</code>、<code>roll</code>、<code>gz</code>、<code>ax/ay/az</code>、<code>temp</code>。</li><li><strong>下拉 TYPE</strong>: X轴横滚角 (Roll)(<code>getAngleX</code>) / Y轴俯仰角 (Pitch)(<code>getAngleY</code>) / Z轴航向角 (Yaw)(<code>getAngleZ</code>) / X轴角速度 (GyroX)(<code>getGyroX</code>) / Y轴角速度 (GyroY)(<code>getGyroY</code>) / Z轴角速度 (GyroZ)(<code>getGyroZ</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>静态下俯仰角/横滚角精度最佳，车体急剧加速时合加速度会带来暂态小幅倾斜扰动。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.getAngleX()</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_is_car_tilted">6.11 ⚠️ 车身是否发生倾倒翻车? (倾角&gt;45°) <code class="blk-id">esp32s3robot_is_car_tilted</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.is_car_tilted()</code>（返回值 (Boolean)）</li>
+  <li><strong>积木外观</strong>: <code>⚠️ 车身是否发生倾倒翻车? (倾角&gt;45°)</code></li>
+  <li><strong>积木位置</strong>: 🧭 6.姿态与航向陀螺仪 → 偏航角与姿态数据读取</li>
+</ul>
+<h4>描述</h4>
+<p>安全检测：判断小车是否被手拿起、严重爬坡或发生翻车倾斜（返回 True/False）。 可放在主循环安全哨兵中：一旦检测到被拿起/翻车 (<code>True</code>) 就立刻急停电机保护齿轮！</p>
+<h4>参数</h4><ul><li>无参数（内部倾角阈值判断）。</li></ul>
+<h4>注意事项</h4><blockquote><p>过颠簸减速带可能瞬间触发，比赛激烈路段不建议直接无过滤触发急停。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.is_car_tilted()</code></pre>
+<hr>
+<p class="subcat-tag">📂 航向闭环与控制</p>
+<h3 id="blk-esp32s3robot_reset_yaw">6.12 🧭 重置航向偏航角 (Yaw) 为 ° <code class="blk-id">esp32s3robot_reset_yaw</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.resetYaw(&lt;ANGLE&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🧭 重置航向偏航角 (Yaw) 为 [ANGLE:0] °</code></li>
+  <li><strong>积木位置</strong>: 🧭 6.姿态与航向陀螺仪 → 航向闭环与控制</li>
+</ul>
+<h4>描述</h4>
+<p>将通用底盘 MPU6050 偏航角重置为指定基准角度（通常为 <code>0</code>°）。 比赛起点摆正车头后执行一次即可重新定零，不耗时无需停车很久。（Mixly 提示：将当前车头朝向设为指定基准偏航角 (默认 0°)）</p>
+<h4>参数</h4><ul><li><code>ANGLE</code> 目标偏航基准角（默认 <code>0</code>）。</li></ul>
+<h4>注意事项</h4><blockquote><p>若使用的是【5.迷宫双轮(DRV8837)】分类积木，请搭配同分类的 <code>maze_reset_yaw</code> 块确保两者偏置同步。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.resetYaw(&lt;ANGLE&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_spin_to_angle">6.13 🧭 闭环自转到目标绝对角度 角度(°) 速度(%) <code class="blk-id">esp32s3robot_spin_to_angle</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.spin_to_angle(&lt;ANGLE&gt;, speed_pwm=&lt;SPEED&gt; * 10)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🧭 闭环自转到目标绝对角度 角度(°) [ANGLE:90] 速度(%) [SPEED:40]</code></li>
+  <li><strong>积木位置</strong>: 🧭 6.姿态与航向陀螺仪 → 航向闭环与控制</li>
+</ul>
+<h4>描述</h4>
+<p>【兼容全局控角】命令通用底盘闭环原地自转至指定绝对偏航角度。 适合基于当前底盘全局旋转到目标方向（双轮推荐优先用 <code>diff_turn_to</code>，迷宫用 <code>maze_turn_to</code>）。（Mixly 提示：陀螺仪高精度定角自转，到达目标角度自动反接制动刹停）</p>
+<h4>参数</h4><ul><li><code>ANGLE</code> 目标角度(°)；<code>SPEED</code> 转速百分比(<code>10~100</code>，块内自动映射 PWM)。</li></ul>
+<h4>注意事项</h4><blockquote><p>如果车速设太低(<code>如15%</code>)导致轮胎被地毯吸住转不动，请适当加大速度到 <code>35~50%</code>。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.spin_to_angle(&lt;ANGLE&gt;, speed_pwm=&lt;SPEED&gt; * 10)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_drive_straight_heading">6.14 🧭 锁定当前航向直线巡航 速度(%) <code class="blk-id">esp32s3robot_drive_straight_heading</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.drive_straight_heading(&lt;SPEED&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🧭 锁定当前航向直线巡航 速度(%) [SPEED:40]</code></li>
+  <li><strong>积木位置</strong>: 🧭 6.姿态与航向陀螺仪 → 航向闭环与控制</li>
+</ul>
+<h4>描述</h4>
+<p>在循环内调用：自动锁紧当前直行方向对抗偏斜（通用简化版走直线块）。 放在 <code>while</code> 循环里，小车上电前把车头摆对你要前进的方向（当前记为 <code>0°</code>），然后直接以恒定速度持续闭环直走！（Mixly 提示：陀螺仪航向死锁抗偏直线巡航）</p>
+<h4>参数</h4><ul><li><code>SPEED</code> 直行速度(<code>-100~100</code>)。</li></ul>
+<h4>注意事项</h4><blockquote><p>如需指定除 <code>0°</code> 外的任意目标绝对航向直行，使用 <code>diff_drive_heading</code> 或 <code>maze_drive_heading</code>。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.drive_straight_heading(&lt;SPEED&gt;)</code></pre>
+<hr>
+
+</section>
+
+<section>
+  <h2 id="cat-ESP32S3R_07">🎨 7.颜色识别传感器</h2>
+  <p class="subcat-tag">📂 传感器初始化与校准</p>
+<h3 id="blk-esp32s3robot_init_color_sensor">7.1 🎨 初始化颜色传感器 (TCS34725) SDA SCL <code class="blk-id">esp32s3robot_init_color_sensor</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.initColorSensor(sda=&lt;SDA&gt;, scl=&lt;SCL&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🎨 初始化颜色传感器 (TCS34725) SDA [SDA:20] SCL [SCL:19]</code></li>
+  <li><strong>积木位置</strong>: 🎨 7.颜色识别传感器 → 传感器初始化与校准</li>
+</ul>
+<h4>描述</h4>
+<p>初始化 TCS34725 真彩色光感传感器并打开补光白光 LED。 插在初始化区；如与板载 I2C0 并用请保持 <code>SDA=20, SCL=19</code>，注意其默认 I2C 地址为 <code>0x29</code>。（Mixly 提示：初始化 TCS34725 颜色传感器，自动载入白平衡校准文件）</p>
+<h4>参数</h4><ul><li><code>SDA</code>、<code>SCL</code> 引脚号。</li></ul>
+<h4>注意事项</h4><blockquote><p>【重要冲突避坑】TCS34725 固定地址 <code>0x29</code> 与未改地址的 TOF050C (<code>0x29</code>) 完全撞号！如共接一条总线，必须先用 <code>tof_change_addr</code> 修改 TOF 地址，或把 TOF 放到另一组 <code>I2C1</code>！</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.initColorSensor(sda=&lt;SDA&gt;, scl=&lt;SCL&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_calibrate_color_white">7.2 🎨 启动白平衡校准 (请将探头正对白纸) <code class="blk-id">esp32s3robot_calibrate_color_white</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.calibrate_color_white()</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🎨 启动白平衡校准 (请将探头正对白纸)</code></li>
+  <li><strong>积木位置</strong>: 🎨 7.颜色识别传感器 → 传感器初始化与校准</li>
+</ul>
+<h4>描述</h4>
+<p>对准纯白参考卡片采集自动白平衡三通道校正因子并保存至 <code>color_calib.json</code>。 在比赛现场换新场地灯光后运行一次：将小车底盘对准白色 A4 纸或纯白地面约 1~2cm 高，执行本块等提示完成即完成现场光适应！（Mixly 提示：对白纸进行采样校正，自动计算增益并保存到配置文件）</p>
+
+<h4>注意事项</h4><blockquote><p>白平衡期间请确保传感器底部补光灯稳定照明且周围不要大面积手指遮挡投影。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.calibrate_color_white()</code></pre>
+<hr>
+<p class="subcat-tag">📂 颜色检测与条件判断</p>
+<h3 id="blk-esp32s3robot_is_color">7.3 🎨 识别到颜色是 ? <code class="blk-id">esp32s3robot_is_color</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.is_color(&#x27;红色&#x27;)</code>（返回值 (Boolean)）</li>
+  <li><strong>积木外观</strong>: <code>🎨 识别到颜色是 [红色 ▾] ?</code></li>
+  <li><strong>积木位置</strong>: 🎨 7.颜色识别传感器 → 颜色检测与条件判断</li>
+</ul>
+<h4>描述</h4>
+<p>在主循环快速判断当前传感器识别到的色块是否匹配预设颜色（布尔值块）。 直接放到【如果...那么...】积木里，用于遇到红线停车、遇到绿标加速、看到蓝色左转等色标任务。（Mixly 提示：检测当前传感器探测到的颜色是否匹配指定色彩）</p>
+<h4>参数</h4><ul><li><code>COLOR</code>：红色 / 绿色 / 蓝色 / 黄色 / 白色 / 黑色 / 无明显色。</li><li><strong>下拉 COLOR</strong>: 红色(<code>红色</code>) / 绿色(<code>绿色</code>) / 蓝色(<code>蓝色</code>) / 黄色(<code>黄色</code>) / 白色(<code>白色</code>) / 黑色/暗态(<code>黑色</code>) / 橙色(<code>橙色</code>) / 紫色(<code>紫色</code>) / 青色(<code>青色</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>传感器离地距离建议保持 1.5~2.5cm 恒定高度，距离忽远忽近会影响清晰色差比。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.is_color(&#x27;红色&#x27;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_get_color_name">7.4 🎨 获取当前识别颜色名称 (语言: ) <code class="blk-id">esp32s3robot_get_color_name</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.get_color_name(lang=&#x27;cn&#x27;)</code>（返回值 (String)）</li>
+  <li><strong>积木外观</strong>: <code>🎨 获取当前识别颜色名称 (语言: [中文 ▾] )</code></li>
+  <li><strong>积木位置</strong>: 🎨 7.颜色识别传感器 → 颜色检测与条件判断</li>
+</ul>
+<h4>描述</h4>
+<p>获取当前识别到的主要颜色名称字符串（或英文短码）。 搭配串口打印、OLED 仪表盘或文本比较使用。（Mixly 提示：返回当前识别到的色彩名称字符串 (例如 &#x27;红色&#x27; 或 &#x27;Red&#x27;)）</p>
+<h4>参数</h4><ul><li><code>LANG</code>：【中文名】如 <code>&#x27;红色&#x27;</code>，或【英文名】如 <code>&#x27;RED&#x27;</code>。</li><li><strong>下拉 LANG</strong>: 中文(<code>cn</code>) / 英文(<code>en</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>在非纯色过渡边界上可能返回 <code>&#x27;NONE&#x27;</code> 或 <code>&#x27;BLACK&#x27;</code>，建议搭配连续两次采样防误判。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.get_color_name(lang=&#x27;cn&#x27;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_get_color_param">7.5 🎨 获取颜色参数 <code class="blk-id">esp32s3robot_get_color_param</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.get_color_param(&#x27;h&#x27;)</code>（返回值 (Number)）</li>
+  <li><strong>积木外观</strong>: <code>🎨 获取颜色参数 [色相 (H: 0~360°) ▾]</code></li>
+  <li><strong>积木位置</strong>: 🎨 7.颜色识别传感器 → 颜色检测与条件判断</li>
+</ul>
+<h4>描述</h4>
+<p>获取 TCS34725 底层原始数值：色相 Hue、饱和度、明度、色温、光照度或 RGB/C 通道 raw 值。 当标准 6 种内置颜色阈值无法区分相近色卡（如橙色与红色）时，用本块读出【色相 H (0~360°)】做高精度自定区间判别！（Mixly 提示：读取色彩空间的各物理分量数值）</p>
+<h4>参数</h4><ul><li><code>PARAM</code>：Hue / Saturation / Value / Lux / ColorTemp / R / G / B / Clear。</li><li><strong>下拉 PARAM</strong>: 色相 (H: 0~360°)(<code>h</code>) / 饱和度 (S: 0~1.0)(<code>s</code>) / 明度 (V: 0~1.0)(<code>v</code>) / 红色分量 (R: 0~255)(<code>r</code>) / 绿色分量 (G: 0~255)(<code>g</code>) / 蓝色分量 (B: 0~255)(<code>b</code>) / 环境光强度 (Clear)(<code>c</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>判断鲜艳颜色最稳的是看 <strong>Hue 色相角</strong>，不受环境轻微明暗波动干扰。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.get_color_param(&#x27;h&#x27;)</code></pre>
+<hr>
+<p class="subcat-tag">📂 声光联动</p>
+<h3 id="blk-esp32s3robot_sync_color_to_rgb">7.6 🎨 将识别到的颜色同步显示到车身 RGB 灯 亮度(%) <code class="blk-id">esp32s3robot_sync_color_to_rgb</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.sync_color_to_rgb(brightness=&lt;BRIGHTNESS&gt; / 100.0)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🎨 将识别到的颜色同步显示到车身 RGB 灯 亮度(%) [BRIGHTNESS:20]</code></li>
+  <li><strong>积木位置</strong>: 🎨 7.颜色识别传感器 → 声光联动</li>
+</ul>
+<h4>描述</h4>
+<p>一行积木让主板板载 RGB 状态灯实时跟随地面识别出的颜色同步变色！ 放在 <code>while True</code> 演示或调试循环内，小车压过什么色块就瞬间变什么颜色的炫酷车灯。（Mixly 提示：识别到什么颜色，车身板载 WS2812 RGB 氛围灯就同步点亮什么颜色）</p>
+<h4>参数</h4><ul><li><code>BRIGHTNESS</code> 同步点亮亮度百分比(<code>0~100</code>)。</li></ul>
+<h4>注意事项</h4><blockquote><p>若只想点亮外接圆形 RGB 灯环，可先 <code>get_color_param</code> 拿到 RGB 再喂入 <code>ring_fill_rgb</code>。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.sync_color_to_rgb(brightness=&lt;BRIGHTNESS&gt; / 100.0)</code></pre>
+<hr>
+
+</section>
+
+<section>
+  <h2 id="cat-ESP32S3R_08">📡 8.无线与遥控联动</h2>
+  <p class="subcat-tag">📂 🎮 蓝牙手柄实时遥控底盘 (一键联动)</p>
+<h3 id="blk-esp32s3robot_teleop_pad_update">8.1 🎮 【手柄遥控底盘】 将手柄摇杆实时映射到 最高限速(%) <code class="blk-id">esp32s3robot_teleop_pad_update</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.teleop_pad_update(ble, &quot;mecanum&quot;, &lt;MAX_SPEED&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🎮 【手柄遥控底盘】 将手柄摇杆实时映射到 [四轮麦轮全向底盘 ▾] 最高限速(%) [MAX_SPEED:60]</code></li>
+  <li><strong>积木位置</strong>: 📡 8.无线与遥控联动 → 🎮 蓝牙手柄实时遥控底盘 (一键联动)</li>
+</ul>
+<h4>描述</h4>
+<p>【一键遥控】每帧循环自动读取蓝牙游戏手柄摇杆与十字键并驱动对应底盘（麦轮/差速/四驱）。 配合 <code>ble_stick_init</code> 连接成功之后，在 <code>while True</code> 里只需放这 1 块即可用摇杆全向飙车，支持按键微调加速和急停！（Mixly 提示：放于主循环中：摇杆自动全向平移与自转，按键联动）</p>
+<h4>参数</h4><ul><li><code>MAX_SPEED</code> 最高遥控限速(%)；<code>ENABLE_KEYS</code> 是否启用十字键辅助点动微调。</li><li><strong>下拉 CHASSIS_TYPE</strong>: 四轮麦轮全向底盘(<code>mecanum</code>) / 四轮普通驱动底盘(<code>skid</code>) / 双轮差速驱动底盘(<code>diff</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>请保持循环无 <code>time.sleep(1)</code> 级长阻塞（延时建议 <code>10~20ms</code>），保证摇杆零延迟跟手且断连会自动刹车！</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+import codex_pad_ble
+ble = codex_pad_ble.CodexPadBLE()
+robot.teleop_pad_update(ble, &quot;mecanum&quot;, &lt;MAX_SPEED&gt;)</code></pre>
+<hr>
+<p class="subcat-tag">📂 🎮 蓝牙手柄独立输入</p>
+<h3 id="blk-esp32s3robot_ble_stick_init">8.2 🎮 初始化连接蓝牙手柄 MAC <code class="blk-id">esp32s3robot_ble_stick_init</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>print(&quot;[BLE] connected:&quot;, ble.wait_connect(12000))</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🎮 初始化连接蓝牙手柄 MAC [MAC:16:00:00:00:03:86]</code></li>
+  <li><strong>积木位置</strong>: 📡 8.无线与遥控联动 → 🎮 蓝牙手柄独立输入</li>
+</ul>
+<h4>描述</h4>
+<p>以设备广播名称初始化 BLE 蓝牙手柄接收服务并等待手机端/手柄连接（最多等 12 秒）。 放在【初始化】末段，手机小程序或支持手柄端搜索你起的名字连接后程序才往下跑。</p>
+<h4>参数</h4><ul><li><code>NAME</code> BLE 广播设备名（建议英文或数字如 <code>YGG-Car-01</code>，避免部分安卓系统搜索中文乱码）。</li></ul>
+<h4>注意事项</h4><blockquote><p>蓝牙开启会占用一定内存，不建议使用蓝牙时不要随意拖动本块以免延长等待时间。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+import codex_pad_ble
+ble = codex_pad_ble.CodexPadBLE()
+print(&quot;[BLE] init...&quot;)
+ble.init()
+print(&quot;[BLE] connecting:&quot;, &lt;MAC&gt;)
+ble.connect(&lt;MAC&gt;, 5000)
+print(&quot;[BLE] connected:&quot;, ble.wait_connect(12000))</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_ble_stick_connect_by_buttons">8.3 🎮 蓝牙手柄 按键组合广播配对连接 <code class="blk-id">esp32s3robot_ble_stick_connect_by_buttons</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>print(&quot;[BLE] connected:&quot;, ble.wait_connect(12000))</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🎮 蓝牙手柄 按键组合广播配对连接</code></li>
+  <li><strong>积木位置</strong>: 📡 8.无线与遥控联动 → 🎮 蓝牙手柄独立输入</li>
+</ul>
+<h4>描述</h4>
+<p>通过板载实体按键（KEY1/KEY2/KEY3）决定角色或后缀名启动并等待蓝牙手柄配对。 多台车在同一教室同时开机比赛时非常实用：甲组按 KEY1 广播 <code>Car-A</code>，乙组按 KEY2 广播 <code>Car-B</code>，彻底避免互连撞车！</p>
+<h4>参数</h4><ul><li><code>PREFIX</code> 广播名前缀；可按 KEY1~3 动态后缀或快速连接。</li></ul>
+<h4>注意事项</h4><blockquote><p>上电时提醒各组选定一个独立按键编号。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+import codex_pad_ble
+ble = codex_pad_ble.CodexPadBLE()
+print(&quot;[BLE] init...&quot;)
+ble.init()
+print(&quot;[BLE] scanning by button mask...&quot;)
+ble.scan_and_connect([&#x27;START&#x27;, &#x27;A&#x27;])
+print(&quot;[BLE] connected:&quot;, ble.wait_connect(12000))</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_ble_stick_is_connected">8.4 🎮 蓝牙手柄是否已连接? <code class="blk-id">esp32s3robot_ble_stick_is_connected</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>ble.is_connected()</code>（返回值 (Boolean)）</li>
+  <li><strong>积木外观</strong>: <code>🎮 蓝牙手柄是否已连接?</code></li>
+  <li><strong>积木位置</strong>: 📡 8.无线与遥控联动 → 🎮 蓝牙手柄独立输入</li>
+</ul>
+<h4>描述</h4>
+<p>判断蓝牙遥控手柄当前是否依然保持有效在线连接（返回 True/False）。 可用来做断线失控保护：比如 <code>如果 NOT(手柄已连接) 那么 急停并闪红灯</code>。</p>
+
+<h4>注意事项</h4><blockquote><p>若手柄超距断联，务必确保主循环立即执行刹车以免小车狂奔撞墙。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+import codex_pad_ble
+ble = codex_pad_ble.CodexPadBLE()
+ble.is_connected()</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_ble_stick_button">8.5 🎮 手柄按键 被按下? <code class="blk-id">esp32s3robot_ble_stick_button</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>ble.button_state(&quot;A&quot;)</code>（返回值 (Boolean)）</li>
+  <li><strong>积木外观</strong>: <code>🎮 手柄按键 [A ▾] 被按下?</code></li>
+  <li><strong>积木位置</strong>: 📡 8.无线与遥控联动 → 🎮 蓝牙手柄独立输入</li>
+</ul>
+<h4>描述</h4>
+<p>读取蓝牙手柄某个按键状态（支持瞬间刚按下触发，或持续按住状态判断）。 用来自己映射手柄的功能键：如按 A 键触发发射/抓手，按 B 键响喇叭或开启巡逻模式。</p>
+<h4>参数</h4><ul><li><code>BTN</code> 键位 (A/B/X/Y/L1/R1/UP/DOWN/LEFT/RIGHT/SELECT/START)；<code>MODE</code>【按下瞬间】或【持续按住】。</li><li><strong>下拉 BUTTON</strong>: A(<code>A</code>) / B(<code>B</code>) / X(<code>X</code>) / Y(<code>Y</code>) / L1(<code>L1</code>) / R1(<code>R1</code>) / L2(<code>L2</code>) / R2(<code>R2</code>) / SELECT(<code>SELECT</code>) / START(<code>START</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>【按下瞬间】适合做触发式开关，【持续按住】适合按住才动作。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+import codex_pad_ble
+ble = codex_pad_ble.CodexPadBLE()
+ble.button_state(&quot;A&quot;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_ble_stick_analog">8.6 🎮 读取手柄摇杆 <code class="blk-id">esp32s3robot_ble_stick_analog</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>ble.axis_value(&quot;LX&quot;)</code>（返回值 (Number)）</li>
+  <li><strong>积木外观</strong>: <code>🎮 读取手柄摇杆 [左摇杆X (左右) ▾]</code></li>
+  <li><strong>积木位置</strong>: 📡 8.无线与遥控联动 → 🎮 蓝牙手柄独立输入</li>
+</ul>
+<h4>描述</h4>
+<p>读取蓝牙手柄左/右摇杆 X/Y 轴百分比模拟量（<code>-100 ~ +100</code>）或电位器/电池量。 不想要一键遥控时，可自己读出摇杆 <code>LX, LY, RX, RY</code> 去乘系数、做死区过滤再分别喂给 <code>mecanum_vector_move</code> 或舵机。</p>
+<h4>参数</h4><ul><li><code>AXIS</code> 左摇杆 X/Y、右摇杆 X/Y 等通道选择。</li><li><strong>下拉 AXIS</strong>: 左摇杆X (左右)(<code>LX</code>) / 左摇杆Y (前后)(<code>LY</code>) / 右摇杆X (自转)(<code>RX</code>) / 右摇杆Y(<code>RY</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>硬件摇杆物理回中可能有 ±3~5 的微小零飘，建议代码判断绝对值 <code>&lt; 8</code> 时按 <code>0</code> 处置。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+import codex_pad_ble
+ble = codex_pad_ble.CodexPadBLE()
+ble.axis_value(&quot;LX&quot;)</code></pre>
+<hr>
+<p class="subcat-tag">📂 📡 ESP-NOW 点对点通信</p>
+<h3 id="blk-esp32s3robot_espnow_init">8.7 📡 ESP-NOW 点对点初始化 配对MAC 通道 <code class="blk-id">esp32s3robot_espnow_init</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.espnowInit(&lt;MAC&gt;, &lt;CHANNEL&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>📡 ESP-NOW 点对点初始化 配对MAC [MAC:FF:FF:FF:FF:FF:FF] 通道 [CHANNEL:1]</code></li>
+  <li><strong>积木位置</strong>: 📡 8.无线与遥控联动 → 📡 ESP-NOW 点对点通信</li>
+</ul>
+<h4>描述</h4>
+<p>初始化 ESP-NOW 点对点极速低延迟无线收发器，绑定对端设备的 MAC 地址。 做“主机遥感发射端 + 车端接收机”或两车编队主从通信时，两边各自填对方板子的 WiFi MAC 地址即可。</p>
+<h4>参数</h4><ul><li><code>MAC</code> 对端 12 位十六进制 MAC 字符串（带冒号如 <code>FF:FF:FF:FF:FF:FF</code> 或实际 MAC）；<code>CHANNEL</code> 无线信道 (<code>1~13</code>，两端必须一致！)。</li></ul>
+<h4>注意事项</h4><blockquote><p>ESP-NOW 通信双方必须位于完全相同的信道上；如不方便查目标 MAC 可改用下面的【一对多广播】块。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.espnowInit(&lt;MAC&gt;, &lt;CHANNEL&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_espnow_send_string">8.8 📡 ESP-NOW 发送数据 <code class="blk-id">esp32s3robot_espnow_send_string</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.espnowSend(&lt;DATA&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>📡 ESP-NOW 发送数据 [DATA:hello]</code></li>
+  <li><strong>积木位置</strong>: 📡 8.无线与遥控联动 → 📡 ESP-NOW 点对点通信</li>
+</ul>
+<h4>描述</h4>
+<p>通过 ESP-NOW 单播发送文本指令或结构化字符串到已配对的接收板。 放需要发送时刻，例如发送 <code>&#x27;GO&#x27;</code>、<code>&#x27;STOP&#x27;</code> 或 <code>&#x27;SPD:60&#x27;</code>。</p>
+<h4>参数</h4><ul><li><code>DATA</code> 要发送的字符串（单包不超过 250 字节）。</li></ul>
+<h4>注意事项</h4><blockquote><p>发送失败不抛异常但建议关键任务加确认回复或重发机制。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.espnowSend(&lt;DATA&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_espnow_available">8.9 📡 ESP-NOW 是否收到新数据? <code class="blk-id">esp32s3robot_espnow_available</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.espnowAvailable()</code>（返回值 (Boolean)）</li>
+  <li><strong>积木外观</strong>: <code>📡 ESP-NOW 是否收到新数据?</code></li>
+  <li><strong>积木位置</strong>: 📡 8.无线与遥控联动 → 📡 ESP-NOW 点对点通信</li>
+</ul>
+<h4>描述</h4>
+<p>检查 ESP-NOW 接收队列中是否有尚未读取的新消息到达（返回 True/False）。 在主循环配合【如果 收到消息 那么 读取消息内容】使用，非阻塞零卡顿。</p>
+
+<h4>注意事项</h4><blockquote><p>建议连续处理缓冲区，防止指令积压。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.espnowAvailable()</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_espnow_read">8.10 📡 ESP-NOW 读取收到的字符串数据 <code class="blk-id">esp32s3robot_espnow_read</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.espnowGetReceivedData()</code>（返回值 (String)）</li>
+  <li><strong>积木外观</strong>: <code>📡 ESP-NOW 读取收到的字符串数据</code></li>
+  <li><strong>积木位置</strong>: 📡 8.无线与遥控联动 → 📡 ESP-NOW 点对点通信</li>
+</ul>
+<h4>描述</h4>
+<p>取出最新到达的一条 ESP-NOW 字符串消息（若无新消息返回空字符串 <code>&quot;&quot;</code>）。 收到消息后可用字符串比较做 <code>如果 消息 == &#x27;GO&#x27; 那么 ...</code> 分发控制小车。</p>
+
+<h4>注意事项</h4><blockquote><p>一次读取会从缓冲取出该消息。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.espnowGetReceivedData()</code></pre>
+<hr>
+<p class="subcat-tag">📂 📡 ESP-NOW 一对多广播</p>
+<h3 id="blk-esp32s3robot_espnow_broadcast_master_init">8.11 📡 ESP-NOW 广播主机初始化 通道 <code class="blk-id">esp32s3robot_espnow_broadcast_master_init</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.espnowInitBroadcastMaster(&lt;CHANNEL&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>📡 ESP-NOW 广播主机初始化 通道 [CHANNEL:6]</code></li>
+  <li><strong>积木位置</strong>: 📡 8.无线与遥控联动 → 📡 ESP-NOW 一对多广播</li>
+</ul>
+<h4>描述</h4>
+<p>把本机初始化为 ESP-NOW 【群发主机(广播端)】，免查 MAC 对多辆从车同时发指令。 适合教师演示一控十编队同步起跑！无需关心各从车的真实 MAC 地址。</p>
+<h4>参数</h4><ul><li><code>CHANNEL</code> 无线信道（默认 <code>1</code>，主机与所有从机务必设同一个信道号）。</li></ul>
+<h4>注意事项</h4><blockquote><p>同教室多个老师分开带队时，错开使用信道 1、6、11 可防互相串台。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.espnowInitBroadcastMaster(&lt;CHANNEL&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_espnow_broadcast_send">8.12 📡 ESP-NOW 广播发送数据 <code class="blk-id">esp32s3robot_espnow_broadcast_send</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.espnowSendBroadcast(&lt;DATA&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>📡 ESP-NOW 广播发送数据 [DATA:broadcast]</code></li>
+  <li><strong>积木位置</strong>: 📡 8.无线与遥控联动 → 📡 ESP-NOW 一对多广播</li>
+</ul>
+<h4>描述</h4>
+<p>向同一信道内的全部 ESP-NOW 监听从机同步广播发送一条指令字符串。 主机按下 KEY1 时调用本块广播 <code>&#x27;START&#x27;</code>，场内 5 台车同时整齐启动！</p>
+<h4>参数</h4><ul><li><code>DATA</code> 广播内容字符串。</li></ul>
+<h4>注意事项</h4><blockquote><p>广播模式下底层 WiFi 不等待对方 ACK 确认，需要极其关键同步建议连发 2 帧或间隔 5ms 发一次。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.espnowSendBroadcast(&lt;DATA&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_espnow_broadcast_slave_init">8.13 📡 ESP-NOW 广播从机初始化 通道 <code class="blk-id">esp32s3robot_espnow_broadcast_slave_init</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.espnowInitBroadcastSlave(&lt;CHANNEL&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>📡 ESP-NOW 广播从机初始化 通道 [CHANNEL:6]</code></li>
+  <li><strong>积木位置</strong>: 📡 8.无线与遥控联动 → 📡 ESP-NOW 一对多广播</li>
+</ul>
+<h4>描述</h4>
+<p>把本车初始化为 ESP-NOW 【从机接收端】，收听所有来自广播主机的同信道消息。 放在从机程序初始化位置，随后即可直接使用 <code>espnow_available</code> 和 <code>espnow_read</code> 接指令。</p>
+<h4>参数</h4><ul><li><code>CHANNEL</code> 必须与主机设定信道完全相同。</li></ul>
+<h4>注意事项</h4><blockquote><p>注意 ESP-NOW 与普通连接路由器 WiFi 同时工作会受限于单射频信道锁定。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.espnowInitBroadcastSlave(&lt;CHANNEL&gt;)</code></pre>
+<hr>
+
+</section>
+
+<section>
+  <h2 id="cat-ESP32S3R_09">🔧 9.独立电机与执行机构</h2>
+  <p class="subcat-tag">📂 单路/双路电机开环与闭环控制</p>
+<h3 id="blk-esp32s3robot_motor_run_open">9.1 ⚡ 电机 速度(%) (正前负后) <code class="blk-id">esp32s3robot_motor_run_open</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.motorRunPct(1, &lt;SPEED&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>⚡ 电机 [M1 ▾] 速度(%) [SPEED:50] (正前负后)</code></li>
+  <li><strong>积木位置</strong>: 🔧 9.独立电机与执行机构 → 单路/双路电机开环与闭环控制</li>
+</ul>
+<h4>描述</h4>
+<p>单路/独立开环驱动指定通道电机 (M1~M4) 按 PWM 或百分比持续旋转。 用来控制非车轮的独立机构（如抬升机械臂、滚刷吸尘器、弹射电机）或做单轮空转测试。（Mixly 提示：控制单个电机按百分比动力运转 (-100% ~ 100%)，支持外接机械臂或风扇）</p>
+<h4>参数</h4><ul><li><code>MOTOR</code> 通道 <code>M1~M4</code>；<code>SPEED</code> 占空比速度(<code>-100~100</code>)。</li><li><strong>下拉 id</strong>: M1(<code>1</code>) / M2(<code>2</code>) / M3(<code>3</code>) / M4(<code>4</code>) / MD1(直流1)(<code>5</code>) / MD2(直流2)(<code>6</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>发完会持续运转直到调用 <code>motor_stop_open</code>。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.motorRunPct(1, &lt;SPEED&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_motor_run_pid">9.2 ⚡ 电机 闭环恒速(%) <code class="blk-id">esp32s3robot_motor_run_pid</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.motorRunSpeedPID(1, &lt;SPEED&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>⚡ 电机 [M1 ▾] 闭环恒速(%) [SPEED:50]</code></li>
+  <li><strong>积木位置</strong>: 🔧 9.独立电机与执行机构 → 单路/双路电机开环与闭环控制</li>
+</ul>
+<h4>描述</h4>
+<p>单路电机编码器闭环定速控制（按目标速度 RPM 或脉冲速度自动稳速抵抗负载阻力）。 带重物抬升或需要极其稳定单轮转速且接了编码器反馈的通道，调用本块在循环维持恒定速度。（Mixly 提示：后台 100Hz 编码器 PID 闭环恒速运转）</p>
+<h4>参数</h4><ul><li><code>MOTOR</code> 通道 <code>M1~M4</code>；<code>RPM</code> 目标闭环速度。</li><li><strong>下拉 id</strong>: M1(<code>1</code>) / M2(<code>2</code>) / M3(<code>3</code>) / M4(<code>4</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>使用前必须确定该路电机编码器线已接入主板且极性正向。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.motorRunSpeedPID(1, &lt;SPEED&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_motor_run_dist_open">9.3 ⚡ 电机 速度(%) 运行距离(mm) <code class="blk-id">esp32s3robot_motor_run_dist_open</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.motorRunDistance(1, &lt;SPEED&gt;, &lt;DISTANCE&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>⚡ 电机 [M1 ▾] 速度(%) [SPEED:50] 运行距离(mm) [DISTANCE:100]</code></li>
+  <li><strong>积木位置</strong>: 🔧 9.独立电机与执行机构 → 单路/双路电机开环与闭环控制</li>
+</ul>
+<h4>描述</h4>
+<p>命令单路指定电机转动规定毫秒时长或距离脉冲后自动停止。 做“正转滚刷 500 毫秒吐球”等定时定量开环机构动作极其好用。</p>
+<h4>参数</h4><ul><li><code>MOTOR</code> 通道 <code>M1~M4</code>；<code>SPEED</code> 速度；<code>TIME_OR_DIST</code> 对应参数值。</li><li><strong>下拉 id</strong>: M1(<code>1</code>) / M2(<code>2</code>) / M3(<code>3</code>) / M4(<code>4</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>不阻塞还是阻塞视具体底层行为而定，机构限位处请注意别卡死堵转烧电机。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.motorRunDistance(1, &lt;SPEED&gt;, &lt;DISTANCE&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_motor_stop_open">9.4 ⚡ 停止电机 <code class="blk-id">esp32s3robot_motor_stop_open</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.motorStop(1)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>⚡ 停止电机 [M1 ▾]</code></li>
+  <li><strong>积木位置</strong>: 🔧 9.独立电机与执行机构 → 单路/双路电机开环与闭环控制</li>
+</ul>
+<h4>描述</h4>
+<p>单独停止某一路指定电机 (M1~M4) 输出。 在保持底盘轮子还在前进的同时，仅关闭吸球刷等辅助通道。</p>
+<h4>参数</h4><ul><li><code>MOTOR</code>：<code>M1~M4</code>。</li><li><strong>下拉 id</strong>: M1(<code>1</code>) / M2(<code>2</code>) / M3(<code>3</code>) / M4(<code>4</code>) / MD1(<code>5</code>) / MD2(<code>6</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>比 <code>all_stop</code> 更精细，互不干扰其他通道。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.motorStop(1)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_all_stop_open">9.5 ⚡ 停止全部电机动力 <code class="blk-id">esp32s3robot_all_stop_open</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.allStop()</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>⚡ 停止全部电机动力</code></li>
+  <li><strong>积木位置</strong>: 🔧 9.独立电机与执行机构 → 单路/双路电机开环与闭环控制</li>
+</ul>
+<h4>描述</h4>
+<p>一键关闭主控全部 M1~M4 电机通道。 独立调试四路机构后的总安全停机指令。</p>
+
+<h4>注意事项</h4><blockquote><p>注意迷宫扩展板使用的是独立 <code>maze_stop</code>，总急停请用 <code>emergency_stop</code>。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.allStop()</code></pre>
+<hr>
+<p class="subcat-tag">📂 编码器与电机硬件配置</p>
+<h3 id="blk-esp32s3robot_get_encoder_count">9.6 ⚡ 获取电机 编码器计数值 <code class="blk-id">esp32s3robot_get_encoder_count</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.getEncoderCount(1)</code>（返回值 (Number)）</li>
+  <li><strong>积木外观</strong>: <code>⚡ 获取电机 [M1 ▾] 编码器计数值</code></li>
+  <li><strong>积木位置</strong>: 🔧 9.独立电机与执行机构 → 编码器与电机硬件配置</li>
+</ul>
+<h4>描述</h4>
+<p>读取指定电机通道 <code>M1~M4</code> 自上次清零以来的实时编码器累计脉冲数（整数返回值）。 用来测试每圈脉冲数 (TPR)：先清零 -&gt; 用手匀速掰轮胎转刚好 10 圈 -&gt; 读出来除以 10 就是你这个轮子最准的实测 <code>TPR</code>！</p>
+<h4>参数</h4><ul><li><code>MOTOR</code>：<code>M1~M4</code>。</li><li><strong>下拉 id</strong>: M1(<code>1</code>) / M2(<code>2</code>) / M3(<code>3</code>) / M4(<code>4</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>往车头前滚轮子，数值应该变大；如果变小请在 <code>1.系统</code> 里反转对应编码器方向。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.getEncoderCount(1)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_clear_encoder_count">9.7 ⚡ 清零电机 编码器计数 <code class="blk-id">esp32s3robot_clear_encoder_count</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.clearEncoderCount(1)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>⚡ 清零电机 [M1 ▾] 编码器计数</code></li>
+  <li><strong>积木位置</strong>: 🔧 9.独立电机与执行机构 → 编码器与电机硬件配置</li>
+</ul>
+<h4>描述</h4>
+<p>立即将指定电机通道或全部通道的编码器累计计数值清零复位。 做每一段路程统计前先清零，读取更直观不易整数溢出。</p>
+<h4>参数</h4><ul><li><code>MOTOR</code>：单通道 <code>M1~M4</code> 或全部。</li><li><strong>下拉 id</strong>: M1(<code>1</code>) / M2(<code>2</code>) / M3(<code>3</code>) / M4(<code>4</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>清零瞬间不会打断电机当前运动输出。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.clearEncoderCount(1)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_init_motor">9.8 ⚙️ 配置电机参数 方向 对极(PPR) 减速比 倒置编码 <code class="blk-id">esp32s3robot_init_motor</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.initMotor(1, 1, &lt;PPR&gt;, &lt;RATIO&gt;, False)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>⚙️ 配置电机参数 [M1 ▾] 方向 [正转 ▾] 对极(PPR) [PPR:13] 减速比 [RATIO:20.4] 倒置编码 (INVERT_ENCODER=FALSE)</code></li>
+  <li><strong>积木位置</strong>: 🔧 9.独立电机与执行机构 → 编码器与电机硬件配置</li>
+</ul>
+<h4>描述</h4>
+<p>显式初始化单个默认电机通道（兼容旧例程）。 新版请统一使用 <code>1.系统</code> 内的【主初始化】+【轮位/正反】三段式积木，仅旧工程迁移保留本块。</p>
+<h4>参数</h4><ul><li><code>MOTOR</code>：<code>M1~M4</code>。</li><li><strong>下拉 id</strong>: M1(<code>1</code>) / M2(<code>2</code>) / M3(<code>3</code>) / M4(<code>4</code>)</li><li><strong>下拉 DIR</strong>: 正转(<code>1</code>) / 反转(<code>-1</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>不建议新项目重复与新三段式积木混用同一通道。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.initMotor(1, 1, &lt;PPR&gt;, &lt;RATIO&gt;, False)</code></pre>
+<hr>
+<p class="subcat-tag">📂 FreeRTOS 多任务与同步</p>
+<h3 id="blk-esp32s3robot_freertos_create_task">9.9 🔄 FreeRTOS 创建任务 优先级 核心 执行 <code class="blk-id">esp32s3robot_freertos_create_task</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.taskStart(task1_fn, name=&quot;task1&quot;, priority=1, core=1)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🔄 FreeRTOS 创建任务 (NAME=task1) 优先级 [1 (普通) ▾] 核心 [核心1 ▾] 执行 { DO }</code></li>
+  <li><strong>积木位置</strong>: 🔧 9.独立电机与执行机构 → FreeRTOS 多任务与同步</li>
+</ul>
+<h4>描述</h4>
+<p>创建一个在后台并发运行的轻量多任务协程线程（例如后台专职跑传感器与 RGB 灯效）。 拖到主初始化后，把你想后台持续不断闪烁灯环、检测按钮急停的代码嵌套在里面，与前台寻迹走迷宫互不抢时间！</p>
+<h4>参数</h4><ul><li><code>TASK_NAME</code> 任务英文标识；<code>STACK</code> 分配栈大小（MicroPython 线程建议 <code>4096</code> 或由底层包装管理）；内部语句槽放入带 <code>delay</code> 的 <code>while True</code>。</li><li><strong>下拉 PRIORITY</strong>: 1 (普通)(<code>1</code>) / 2 (较高)(<code>2</code>) / 3 (紧急)(<code>3</code>)</li><li><strong>下拉 CORE</strong>: 核心1(<code>1</code>) / 核心0(<code>0</code>) / 任意核心(<code>any</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>后台死循环内部【绝对】必须放一块【多任务毫秒延时】(<code>10~50ms</code>) 让出 CPU！同时多线程操作同一外设如 I2C/OLED 请配合下方互斥锁保护！</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+def task1_fn():
+    # &lt;DO&gt;
+robot.taskStart(task1_fn, name=&quot;task1&quot;, priority=1, core=1)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_freertos_delete_task">9.10 🔄 FreeRTOS 删除当前任务 <code class="blk-id">esp32s3robot_freertos_delete_task</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.taskStopCurrent()</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🔄 FreeRTOS 删除当前任务</code></li>
+  <li><strong>积木位置</strong>: 🔧 9.独立电机与执行机构 → FreeRTOS 多任务与同步</li>
+</ul>
+<h4>描述</h4>
+<p>结束并退出当前所在的后台多任务线程。 仅在多任务内部某条件满足需要彻底自我终止该子线程时调用。</p>
+
+<h4>注意事项</h4><blockquote><p>主线程不要随意调用退自身导致主逻辑提前退出。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.taskStopCurrent()</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_freertos_delay">9.11 🔄 FreeRTOS 任务延时(ms) <code class="blk-id">esp32s3robot_freertos_delay</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>time.sleep_ms(&lt;Time&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🔄 FreeRTOS 任务延时(ms) [Time:100]</code></li>
+  <li><strong>积木位置</strong>: 🔧 9.独立电机与执行机构 → FreeRTOS 多任务与同步</li>
+</ul>
+<h4>描述</h4>
+<p>毫秒级多任务协同延时（释放当前线程 CPU 时间片给其他并发线程）。 所有后台多任务里的循环末尾必放一块 <code>10~50 ms</code>，替代硬等阻塞。</p>
+<h4>参数</h4><ul><li><code>Time</code> 延时毫秒数（<code>ms</code>）。</li></ul>
+<h4>注意事项</h4><blockquote><p>在单线程常规程序里等价于精准 <code>time.sleep_ms()</code>。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>import time
+time.sleep_ms(&lt;Time&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_freertos_get_tick">9.12 🔄 FreeRTOS 获取系统滴嗒 (ms) <code class="blk-id">esp32s3robot_freertos_get_tick</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>time.ticks_ms()</code>（返回值 (Number)）</li>
+  <li><strong>积木外观</strong>: <code>🔄 FreeRTOS 获取系统滴嗒 (ms)</code></li>
+  <li><strong>积木位置</strong>: 🔧 9.独立电机与执行机构 → FreeRTOS 多任务与同步</li>
+</ul>
+<h4>描述</h4>
+<p>获取 ESP32 上电运行至今的系统毫秒节拍时间戳 (<code>time.ticks_ms()</code>, 返回整数)。 用于无阻塞计时器与超时判断：记录起始点 <code>t0 = tick</code>，在循环里用 <code>ticks_diff</code> 或减法判断过去了多久而不耽误传感器采样！</p>
+
+<h4>注意事项</h4><blockquote><p>系统时间戳会周期性回卷，长时间跑请结合差值比较。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>import time
+time.ticks_ms()</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_freertos_create_mutex">9.13 🔄 FreeRTOS 创建互斥锁 <code class="blk-id">esp32s3robot_freertos_create_mutex</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.mutexCreate(&#x27;mutex1&#x27;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🔄 FreeRTOS 创建互斥锁 (NAME=mutex1)</code></li>
+  <li><strong>积木位置</strong>: 🔧 9.独立电机与执行机构 → FreeRTOS 多任务与同步</li>
+</ul>
+<h4>描述</h4>
+<p>创建一个多任务【互斥锁(Mutex)】资源，保护 I2C 总线/UART/共享变量不被两线程同时写坏。 在初始化区给 I2C 总线创建一个叫 <code>i2c_lock</code> 的互斥锁，两个都要读传感器的线程先拿锁再通信、用完立刻还锁。</p>
+<h4>参数</h4><ul><li><code>NAME</code> 锁名称（合法英文变量名）。</li></ul>
+<h4>注意事项</h4><blockquote><p>有借(<code>take</code>)必须保证有还(<code>give</code>)，哪怕条件分支跳出也别忘了解锁，否则会引发死锁卡死！</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.mutexCreate(&#x27;mutex1&#x27;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_freertos_take_mutex">9.14 🔄 FreeRTOS 获取互斥锁 <code class="blk-id">esp32s3robot_freertos_take_mutex</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.mutexTake(&#x27;mutex1&#x27;)</code>（返回值 (Boolean)）</li>
+  <li><strong>积木外观</strong>: <code>🔄 FreeRTOS 获取互斥锁 (NAME=mutex1)</code></li>
+  <li><strong>积木位置</strong>: 🔧 9.独立电机与执行机构 → FreeRTOS 多任务与同步</li>
+</ul>
+<h4>描述</h4>
+<p>申请并锁定一个已创建的互斥锁（若被其他线程占着则排队等待释放）。 紧邻共享 I2C 读写（如同一条 I2C 上的 MPU6050 与 OLED）之前调用。</p>
+<h4>参数</h4><ul><li><code>NAME</code> 创建时填写的互斥锁名称。</li></ul>
+<h4>注意事项</h4><blockquote><p>持锁期间尽快完成操作，切勿在加锁内部放长达几秒的延时阻塞。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.mutexTake(&#x27;mutex1&#x27;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_freertos_give_mutex">9.15 🔄 FreeRTOS 释放互斥锁 <code class="blk-id">esp32s3robot_freertos_give_mutex</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.mutexGive(&#x27;mutex1&#x27;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🔄 FreeRTOS 释放互斥锁 (NAME=mutex1)</code></li>
+  <li><strong>积木位置</strong>: 🔧 9.独立电机与执行机构 → FreeRTOS 多任务与同步</li>
+</ul>
+<h4>描述</h4>
+<p>释放互斥锁，让排队等待的其他线程立即获得访问权。 共享传感器读取或 OLED 刷屏代码一结束立刻跟在最后放一块本解锁积木。</p>
+<h4>参数</h4><ul><li><code>NAME</code> 同加锁锁名称。</li></ul>
+<h4>注意事项</h4><blockquote><p>拿锁与放锁必须成对出现。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.mutexGive(&#x27;mutex1&#x27;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_freertos_create_timer">9.16 🔄 FreeRTOS 创建定时器 周期(ms) 自动重载 执行回调 <code class="blk-id">esp32s3robot_freertos_create_timer</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.timerCreate(&quot;timer1&quot;, 1000, True, timer1_cb)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🔄 FreeRTOS 创建定时器 (NAME=timer1) 周期(ms) (PERIOD=1000) 自动重载 (AUTO_RELOAD=TRUE) 执行回调 { DO }</code></li>
+  <li><strong>积木位置</strong>: 🔧 9.独立电机与执行机构 → FreeRTOS 多任务与同步</li>
+</ul>
+<h4>描述</h4>
+<p>定义一个周期触发的软件定时器回调任务（如每隔 200ms 读一次电压并刷新屏幕）。 放入定时要执行的小段轻量代码，配合下一个控制块一键启停。</p>
+<h4>参数</h4><ul><li><code>TIMER_NAME</code> 定时器变量名；<code>PERIOD</code> 周期(ms)；<code>MODE</code> 周期重复 / 单次触发；内容语句槽放执行代码。</li></ul>
+<h4>注意事项</h4><blockquote><p>定时器回调内不宜执行太重、太久堵塞运动闭环的代码。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+def timer1_cb(tm):
+    # &lt;DO&gt;
+robot.timerCreate(&quot;timer1&quot;, 1000, True, timer1_cb)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_freertos_timer_control">9.17 🔄 FreeRTOS 定时器 <code class="blk-id">esp32s3robot_freertos_timer_control</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.timerControl(&#x27;timer1&#x27;, &#x27;start&#x27;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🔄 FreeRTOS 定时器 (NAME=timer1) [启动 ▾]</code></li>
+  <li><strong>积木位置</strong>: 🔧 9.独立电机与执行机构 → FreeRTOS 多任务与同步</li>
+</ul>
+<h4>描述</h4>
+<p>启动或停止之前定义的软件定时器。 发车时启动，停车待机后关闭以节约系统定时器中断资源。</p>
+<h4>参数</h4><ul><li><code>TIMER_NAME</code> 对应定时器名；<code>ACTION</code> 启动 / 停止。</li><li><strong>下拉 ACTION</strong>: 启动(<code>start</code>) / 停止(<code>stop</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>未创建的名称直接操作会报错。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.timerControl(&#x27;timer1&#x27;, &#x27;start&#x27;)</code></pre>
+<hr>
+
+</section>
+
+<section>
+  <h2 id="cat-ESP32S3R_10">📺 10.OLED交互与动态UI</h2>
+  <p class="subcat-tag">📂 🖥️ 屏幕初始化与按键配置</p>
+<h3 id="blk-esp32s3robot_init_oled">10.1 📺 【初始化】 启动 OLED 动态 UI 系统 SDA SCL 左按键 确认键 右按键 <code class="blk-id">esp32s3robot_init_oled</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.init_oled(sda=&lt;SDA&gt;, scl=&lt;SCL&gt;, key_pins=(&lt;KEY_LEFT&gt;, &lt;KEY_OK&gt;, &lt;KEY_RIGHT&gt;))</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>📺 【初始化】 启动 OLED 动态 UI 系统 SDA [SDA:20] SCL [SCL:19] 左按键 [KEY_LEFT:35] 确认键 [KEY_OK:36] 右按键 [KEY_RIGHT:37]</code></li>
+  <li><strong>积木位置</strong>: 📺 10.OLED交互与动态UI → 🖥️ 屏幕初始化与按键配置</li>
+</ul>
+<h4>描述</h4>
+<p>初始化 0.96 寸 SSD1306 OLED 屏幕并自动加载四合一车载动态仪表盘与菜单。 放到【初始化】内（默认接 AT8236 主板 I2C0 <code>SDA=20, SCL=19</code>，地址 <code>0x3C</code>），开机即展示电压、航向、模式、目标色与交互菜单。（Mixly 提示：启动 SSD1306 (128x64) 动态 UI 引擎（后台多线程运行），支持 6 大核心功能卡片与外部三按键）</p>
+<h4>参数</h4><ul><li><code>I2C_ID</code>, <code>SDA=20</code>, <code>SCL=19</code>, <code>ADDR=0x3C</code>。</li></ul>
+<h4>注意事项</h4><blockquote><p>如果小车未插 OLED 屏幕模块强行初始化可能导致 I2C 搜索超时报错；不带屏幕的车勿拖入本块。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.init_oled(sda=&lt;SDA&gt;, scl=&lt;SCL&gt;, key_pins=(&lt;KEY_LEFT&gt;, &lt;KEY_OK&gt;, &lt;KEY_RIGHT&gt;))</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_config_oled_keys">10.2 🎮 配置 OLED 外部按键引脚 左键(35) 确认键(36) 右键(37) 触发电平 <code class="blk-id">esp32s3robot_config_oled_keys</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.config_oled_keys(pin_left=&lt;PIN_LEFT&gt;, pin_ok=&lt;PIN_OK&gt;, pin_right=&lt;PIN_RIGHT&gt;, active_level=0)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🎮 配置 OLED 外部按键引脚 左键(35) [PIN_LEFT:35] 确认键(36) [PIN_OK:36] 右键(37) [PIN_RIGHT:37] 触发电平 [低电平有效 (默认) ▾]</code></li>
+  <li><strong>积木位置</strong>: 📺 10.OLED交互与动态UI → 🖥️ 屏幕初始化与按键配置</li>
+</ul>
+<h4>描述</h4>
+<p>绑定控制 OLED 屏幕菜单上下翻页/确认交互的三个按键 GPIO 或 KEY 编号。 在 <code>init_oled</code> 之后微调，支持使用主板默认按键快速切换屏幕首页/菜单项与启停任务。（Mixly 提示：自定义连接到 ESP32-S3 的三个实体按键 GPIO 及其按下有效电平）</p>
+<h4>参数</h4><ul><li>翻页/加减/确认键绑定参数。</li><li><strong>下拉 ACTIVE_LEVEL</strong>: 低电平有效 (默认)(<code>0</code>) / 高电平有效(<code>1</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>在迷宫 5 键模式下注意避开已被比赛专用功能占用的按键编号。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.config_oled_keys(pin_left=&lt;PIN_LEFT&gt;, pin_ok=&lt;PIN_OK&gt;, pin_right=&lt;PIN_RIGHT&gt;, active_level=0)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_oled_key">10.3 🎮 OLED 软件注入按键 <code class="blk-id">esp32s3robot_oled_key</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.oled_key(&#x27;ok&#x27;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🎮 OLED 软件注入按键 [确认 / 进入详情 (OK) ▾]</code></li>
+  <li><strong>积木位置</strong>: 📺 10.OLED交互与动态UI → 🖥️ 屏幕初始化与按键配置</li>
+</ul>
+<h4>描述</h4>
+<p>触发模拟或向 OLED UI 引擎传入一次按钮输入事件（上一项/下一项/确认/长按返回）。 若你改用 BLE 手柄按键或外部自接传感器去遥控车载屏幕翻页，把事件喂给本块就能直接联动 UI 菜单！（Mixly 提示：通过代码、摇杆、蓝牙或无线消息模拟 OLED 屏幕按键输入）</p>
+<h4>参数</h4><ul><li><code>KEY</code> 或事件指令类型。</li><li><strong>下拉 KEY</strong>: 确认 / 进入详情 (OK)(<code>ok</code>) / 向左翻页 / 减值 (LEFT)(<code>left</code>) / 向右翻页 / 加值 (RIGHT)(<code>right</code>) / 长按确认 (OK_LONG)(<code>ok_long</code>) / 返回主菜单 / 急停 (LEFT_LONG)(<code>left_long</code>) / 退出详情 / 返回 (ESC)(<code>esc</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>常规主板按键已经在 <code>init_oled</code> / <code>config_oled_keys</code> 自动接管时无需手动重复喂入。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.oled_key(&#x27;ok&#x27;)</code></pre>
+<hr>
+<p class="subcat-tag">📂 🔄 仪表盘数据同步</p>
+<h3 id="blk-esp32s3robot_sync_oled_auto">10.4 🔄 自动同步小车实际车况到 OLED 仪表盘 (车速/偏航/颜色/电量) <code class="blk-id">esp32s3robot_sync_oled_auto</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.sync_oled()</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🔄 自动同步小车实际车况到 OLED 仪表盘 (车速/偏航/颜色/电量)</code></li>
+  <li><strong>积木位置</strong>: 📺 10.OLED交互与动态UI → 🔄 仪表盘数据同步</li>
+</ul>
+<h4>描述</h4>
+<p>一键自动收集底盘速度、当前偏航角、电池电压与识别色实时刷入 OLED 仪表盘并刷新按键菜单。 最省事：放在 <code>while True</code> 循环结尾加 <code>sync_oled_auto</code>，即可边跑车边看动态实时仪表板兼响应按钮切模式！（Mixly 提示：自动从小车已初始化的电机、MPU6050、颜色传感器与电池读取真实数据并刷新到 OLED 屏幕）</p>
+
+<h4>注意事项</h4><blockquote><p>刷新 128×64 I2C OLED 大约耗时 15~25ms，在要求极高帧率的纯陀螺仪高速循环里推荐每隔几帧或停稳时刷新一次。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.sync_oled()</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_sync_oled_manual">10.5 📊 手动更新 OLED 仪表盘 运行状态 速度(%) 偏航角(°) 颜色 <code class="blk-id">esp32s3robot_sync_oled_manual</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.sync_oled(running=True, speed=&lt;SPEED&gt;, yaw=&lt;YAW&gt;, color=&lt;COLOR&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>📊 手动更新 OLED 仪表盘 运行状态 [运行 ▾] 速度(%) [SPEED:50] 偏航角(°) [YAW:0] 颜色 [COLOR:RED]</code></li>
+  <li><strong>积木位置</strong>: 📺 10.OLED交互与动态UI → 🔄 仪表盘数据同步</li>
+</ul>
+<h4>描述</h4>
+<p>手动向 OLED 仪表盘传入自定义的运行状态、速度数值、角度文本和颜色标签并刷新绘制。 当你自己做运动算法不想依赖自动状态读取，或用迷宫车扩展模式自定义显示数字时使用。（Mixly 提示：手动向 OLED 仪表盘填入指定状态、速度、航向角与颜色数据）</p>
+<h4>参数</h4><ul><li><code>RUNNING</code> 运行/停止；<code>SPEED</code> 速度(%)；<code>YAW</code> 偏航角(°)；<code>COLOR</code> 颜色字符串。</li><li><strong>下拉 RUNNING</strong>: 运行(<code>True</code>) / 停止(<code>False</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>同样包含 I2C 刷屏写显存操作，切忌放微秒级高频死循环。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.sync_oled(running=True, speed=&lt;SPEED&gt;, yaw=&lt;YAW&gt;, color=&lt;COLOR&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_oled_rezero_yaw">10.6 🧭 OLED 偏航角零点重置 (以当前航向为0°) <code class="blk-id">esp32s3robot_oled_rezero_yaw</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.oled_rezero_yaw()</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🧭 OLED 偏航角零点重置 (以当前航向为0°)</code></li>
+  <li><strong>积木位置</strong>: 📺 10.OLED交互与动态UI → 🔄 仪表盘数据同步</li>
+</ul>
+<h4>描述</h4>
+<p>清零 OLED 仪表盘上记录的偏航参考基准角（重置屏幕指示为 0°）。 当你在交互菜单上按下重校准零点或切换发车位置时，同步刷新屏幕角度显示。（Mixly 提示：将当前 MPU6050 角度记录为起点零点，屏幕 YAW 显示为 +0.0°）</p>
+
+<h4>注意事项</h4><blockquote><p>仅针对屏幕偏移参照时不影响外部独立传感器变量除非底层协同清零。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.oled_rezero_yaw()</code></pre>
+<hr>
+<p class="subcat-tag">📂 🎮 用户菜单交互与任务触发</p>
+<h3 id="blk-esp32s3robot_is_oled_user_action">10.7 🎯 OLED 界面是否触发用户任务 <code class="blk-id">esp32s3robot_is_oled_user_action</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.is_oled_user_action(&#x27;LINE_TRACK&#x27;)</code>（返回值 (Boolean)）</li>
+  <li><strong>积木外观</strong>: <code>🎯 OLED 界面是否触发用户任务 [寻迹任务 (LINE TRACK) ▾]</code></li>
+  <li><strong>积木位置</strong>: 📺 10.OLED交互与动态UI → 🎮 用户菜单交互与任务触发</li>
+</ul>
+<h4>描述</h4>
+<p>检查用户在车载 OLED 交互菜单中是否刚刚点选触发了某一项预设比赛任务（返回 True/False）。 通过一块屏幕就能免烧写代码跑四套模式：如果触发【寻迹任务】就跑寻迹循环，如果触发【全部停止】就刹车待机！（Mixly 提示：判断学生是否在 OLED 的 USER 菜单中点击执行了该项任务）</p>
+<h4>参数</h4><ul><li><code>ACTION</code>：【寻迹任务 (LINE TRACK)】、【颜色追踪 (COLOR TRACK)】、【迷宫地图 (MAZE MAP)】、【全部停止 (STOP ALL)】。</li><li><strong>下拉 ACTION</strong>: 寻迹任务 (LINE TRACK)(<code>LINE_TRACK</code>) / 颜色追踪任务 (COLOR TRACK)(<code>COLOR_TRACK</code>) / 迷宫地图任务 (MAZE MAP)(<code>MAZE_MAP</code>) / 全部停止 (STOP ALL)(<code>STOP_ALL</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>处理完或确认进入任务后，建议配合 <code>clear_oled_user_action</code> 避免一直重复重启任务。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.is_oled_user_action(&#x27;LINE_TRACK&#x27;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_get_oled_user_action">10.8 🎯 获取 OLED 界面当前触发的任务名称 <code class="blk-id">esp32s3robot_get_oled_user_action</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.get_oled_user_action()</code>（返回值 (String)）</li>
+  <li><strong>积木外观</strong>: <code>🎯 获取 OLED 界面当前触发的任务名称</code></li>
+  <li><strong>积木位置</strong>: 📺 10.OLED交互与动态UI → 🎮 用户菜单交互与任务触发</li>
+</ul>
+<h4>描述</h4>
+<p>直接读取用户在 OLED 菜单确认选中的最新任务名称字符串。 如果习惯用 <code>if 变量 == ... else if ...</code> 语句统一调度多分支，先取出结果存变量最清晰。（Mixly 提示：返回当前被点击的任务名称，若未触发则为空字符串）</p>
+
+<h4>注意事项</h4><blockquote><p>未触发任何菜单项时返回空字符串或无任务标识。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.get_oled_user_action()</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_clear_oled_user_action">10.9 🧹 清除 OLED 界面任务触发标志 <code class="blk-id">esp32s3robot_clear_oled_user_action</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.clear_oled_user_action()</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>🧹 清除 OLED 界面任务触发标志</code></li>
+  <li><strong>积木位置</strong>: 📺 10.OLED交互与动态UI → 🎮 用户菜单交互与任务触发</li>
+</ul>
+<h4>描述</h4>
+<p>清除当前待处理的 OLED 用户菜单触发事件标志，等待用户下一次按键选单。 在任务开始或点击 STOP 停止刹车完成后立刻清标志，防止循环一直认为还按着触发按钮。（Mixly 提示：执行完任务后清除触发标志，等待下一次点击）</p>
+
+<h4>注意事项</h4><blockquote><p>不清除的话 <code>is_oled_user_action</code> 可能会一直保持上一次菜单选择。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.clear_oled_user_action()</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_get_oled_drive_param">10.10 ⚙️ 读取 OLED 行驶设置 <code class="blk-id">esp32s3robot_get_oled_drive_param</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.get_oled_drive_mode()</code>（返回值 (Any)）</li>
+  <li><strong>积木外观</strong>: <code>⚙️ 读取 OLED 行驶设置 [行驶模式 (OPEN / CLOSED) ▾]</code></li>
+  <li><strong>积木位置</strong>: 📺 10.OLED交互与动态UI → 🎮 用户菜单交互与任务触发</li>
+</ul>
+<h4>描述</h4>
+<p>读取用户在 OLED 设置子菜单中现场手调的行驶模式(OPEN/CLOSED)、设定速度(10~100%)或航向锁定开关。 超级实用！在赛场无需带电脑改积木里的速度数值，直接在车顶 OLED 菜单调好速度后，程序用本块拿过来直接当小车发车速度！（Mixly 提示：获取用户在 OLED 屏幕 DRIVE 菜单中选定的行驶参数）</p>
+<h4>参数</h4><ul><li><code>PARAM</code>：行驶模式 / 设定速度 / 航向锁定开关。</li><li><strong>下拉 PARAM</strong>: 行驶模式 (OPEN / CLOSED)(<code>mode</code>) / 设定速度 (10 ~ 100%)(<code>speed</code>) / 航向锁定 (True / False)(<code>lock_yaw</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>返回值类型根据参数项可能是文本、数字或布尔值。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.get_oled_drive_mode()</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_get_oled_color_target">10.11 🎨 读取 OLED 界面设定的目标识别颜色 <code class="blk-id">esp32s3robot_get_oled_color_target</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.get_oled_color_target()</code>（返回值 (String)）</li>
+  <li><strong>积木外观</strong>: <code>🎨 读取 OLED 界面设定的目标识别颜色</code></li>
+  <li><strong>积木位置</strong>: 📺 10.OLED交互与动态UI → 🎮 用户菜单交互与任务触发</li>
+</ul>
+<h4>描述</h4>
+<p>读取用户在 OLED 菜单里选定的“目标识别颜色”（如 RED / GREEN / BLUE）。 与【7.颜色识别传感器】结合，做“现场指定什么颜色小车就去追踪或识别什么颜色”。（Mixly 提示：获取用户在 OLED 屏幕 COLOR 菜单中设定的目标颜色 (RED/GREEN/BLUE...)）</p>
+<h4>参数</h4><ul><li>无参数，返回颜色标准英文字符串。</li></ul>
+<h4>注意事项</h4><blockquote><p>可直接与 <code>get_color_name(英文)</code> 的返回进行相等判断。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.get_oled_color_target()</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_set_oled_custom_line">10.12 📝 设置 OLED 自定义展示文本 第 行 内容 <code class="blk-id">esp32s3robot_set_oled_custom_line</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.set_oled_custom_line(1, &lt;TEXT&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>📝 设置 OLED 自定义展示文本 第 [1 ▾] 行 内容 [TEXT:Mixly Robot]</code></li>
+  <li><strong>积木位置</strong>: 📺 10.OLED交互与动态UI → 🎮 用户菜单交互与任务触发</li>
+</ul>
+<h4>描述</h4>
+<p>向 OLED 动态 UI 预留的自定义信息第 1/2/3 行写入提示文本（例如展示 TOF 测距值或迷宫坐标）。 配合文本拼接块把 <code>TOF=124mm</code> 等实时数值印在屏幕上（记得下帧调用 <code>sync_oled</code> 生效绘制）。（Mixly 提示：设置 OLED 屏幕 USER 页面预留的自定义文本行（比赛展示/计分使用））</p>
+<h4>参数</h4><ul><li><code>LINE</code> 行号 <code>1 / 2 / 3</code>；<code>TEXT</code> 建议短英文/数字字符串（标准 SSD1306 内置点阵字库只含 ASCII 字符）。</li><li><strong>下拉 LINE</strong>: 1(<code>1</code>) / 2(<code>2</code>) / 3(<code>3</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>自带 SSD1306 驱动极省内存不支持庞大中文字库，请传入 ASCII 英文、数字或符号如 <code>Dist: 120mm</code>。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.set_oled_custom_line(1, &lt;TEXT&gt;)</code></pre>
+<hr>
+
+</section>
+
+<section>
+  <h2 id="cat-ESP32S3R_11">📏 11.TOF050C激光测距</h2>
+  <p class="subcat-tag">📂 初始化与 I2C 地址配置</p>
+<h3 id="blk-esp32s3robot_tof_init">11.1 📏 初始化 TOF050C 激光测距 SDA SCL 地址 量程 <code class="blk-id">esp32s3robot_tof_init</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.init_tof(i2c_id=1, sda=&lt;SDA&gt;, scl=&lt;SCL&gt;, addr=&lt;ADDR&gt;, scaling=2)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>📏 初始化 TOF050C 激光测距 [I2C1 ▾] SDA [SDA:9] SCL [SCL:8] 地址 [ADDR:0x29] 量程 [2x (50cm 默认) ▾]</code></li>
+  <li><strong>积木位置</strong>: 📏 11.TOF050C激光测距 → 初始化与 I2C 地址配置</li>
+</ul>
+<h4>描述</h4>
+<p>初始化 TOF050C (VL6180X 核心) 激光测距传感器，支持独立指定 I2C 总线、引脚、地址及三挡量程。 放到初始化区。迷宫板外接 TOF 默认在 <code>I2C1 (SDA=9, SCL=8, ADDR=0x29)</code>；如接 AT8236 主板 I2C0 请改总线/引脚或确保地址不与 <code>0x29</code> 颜色传感器碰撞。（Mixly 提示：初始化 TOF050C (VL6180X) 激光测距传感器，支持自定义 I2C 总线、引脚、从机地址与量程倍率）</p>
+<h4>参数</h4><ul><li><code>I2C_ID</code>：<code>I2C1</code> / <code>I2C0</code>；<code>SDA=9, SCL=8</code>；<code>ADDR</code> 默认 <code>0x29</code>；<code>SCALING</code> 量程倍率：<code>1x(0~20cm高精)</code>、<code>2x(0~50cm推荐默认)</code>、<code>3x(0~60cm最远)</code>。</li><li><strong>下拉 I2C_ID</strong>: I2C1(<code>1</code>) / I2C0(<code>0</code>)</li><li><strong>下拉 SCALING</strong>: 2x (50cm 默认)(<code>2</code>) / 1x (20cm 高精)(<code>1</code>) / 3x (60cm 远距)(<code>3</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>如果同总线上同时有 TCS34725 (<code>0x29</code>) 或多颗 TOF050C，必须用 <code>I2C1</code> 隔离或使用下一块动态改地址！</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.init_tof(i2c_id=1, sda=&lt;SDA&gt;, scl=&lt;SCL&gt;, addr=&lt;ADDR&gt;, scaling=2)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_tof_change_addr">11.2 📏 修改 TOF050C I2C 地址为 <code class="blk-id">esp32s3robot_tof_change_addr</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.tof_change_address(&lt;ADDR&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>📏 修改 TOF050C I2C 地址为 [ADDR:0x30]</code></li>
+  <li><strong>积木位置</strong>: 📏 11.TOF050C激光测距 → 初始化与 I2C 地址配置</li>
+</ul>
+<h4>描述</h4>
+<p>动态修改已连接的 TOF050C 的软件 I2C 通信地址（掉电前生效，避开 0x29 地址冲突！）。 多传感器共用一条 I2C 总线用法：先让其他冲突传感器断电/片选失能（只插着这一颗）-&gt; 调用本块改成如 <code>0x30</code> -&gt; 再接回其余传感器，就可以共线读多路距了！（Mixly 提示：动态修改 TOF050C 从机地址（避免与同为 0x29 的颜色传感器冲突，断电后恢复默认 0x29））</p>
+<h4>参数</h4><ul><li><code>ADDR</code> 新的 7 位 I2C 地址（避开 MPU <code>0x68</code>、OLED <code>0x3C</code>、TCS <code>0x29</code>，推荐填 <code>0x30</code>, <code>0x31</code>, <code>0x32</code>）。</li></ul>
+<h4>注意事项</h4><blockquote><p>VL6180X 修改的 I2C 地址是<strong>掉电易失的</strong>（在芯片 RAM 中），每次小车重新断电开机需要重新执行一轮片选改址流程；若直接分开接在 <code>I2C1 (8/9)</code> 则无需改址。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.tof_change_address(&lt;ADDR&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_tof_set_scaling">11.3 📏 设置 TOF050C 量程倍率为 <code class="blk-id">esp32s3robot_tof_set_scaling</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.tof_set_scaling(1)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>📏 设置 TOF050C 量程倍率为 [1x (0~20cm) ▾]</code></li>
+  <li><strong>积木位置</strong>: 📏 11.TOF050C激光测距 → 初始化与 I2C 地址配置</li>
+</ul>
+<h4>描述</h4>
+<p>运行时随时切换 TOF050C 的测距量程倍率：<code>1x (20cm)</code> / <code>2x (50cm)</code> / <code>3x (60cm)</code>。 平时迷宫全图巡视开 <code>2x</code> 或 <code>3x</code> 看远端路口；需要毫米级近距离靠墙贴边停稳时可切回 <code>1x</code> 获取最高分辨率！</p>
+<h4>参数</h4><ul><li><code>SCALING</code>：<code>1</code> / <code>2</code> / <code>3</code>（倍率越大最远距离越广，但最小分辨率由 1mm 变为 2mm/3mm）。</li><li><strong>下拉 SCALING</strong>: 1x (0~20cm)(<code>1</code>) / 2x (0~50cm)(<code>2</code>) / 3x (0~60cm)(<code>3</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>切换倍率后量程外目标会触发量程溢出状态。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.tof_set_scaling(1)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_tof_set_offset">11.4 📏 设置 TOF050C 测距零点偏移(mm) <code class="blk-id">esp32s3robot_tof_set_offset</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.tof_set_offset(&lt;OFFSET&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>📏 设置 TOF050C 测距零点偏移(mm) [OFFSET:0]</code></li>
+  <li><strong>积木位置</strong>: 📏 11.TOF050C激光测距 → 初始化与 I2C 地址配置</li>
+</ul>
+<h4>描述</h4>
+<p>设置传感器硬件零点补偿偏差(mm)（扣除传感器保护玻璃或车头前保险杠遮挡的几毫米误差）。 拿尺子量物体紧贴小车车头前方恰好 <code>100mm</code> 处，如果 TOF 读回 <code>106mm</code>，把偏移设为 <code>-6</code> 校准即可！</p>
+<h4>参数</h4><ul><li><code>OFFSET</code> 有符号整数补偿毫米数(mm)，正加负减。</li></ul>
+<h4>注意事项</h4><blockquote><p>校准时请在室温、目标为漫反射白墙条件下测试。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.tof_set_offset(&lt;OFFSET&gt;)</code></pre>
+<hr>
+<p class="subcat-tag">📂 单次与连续测距</p>
+<h3 id="blk-esp32s3robot_tof_read_mm">11.5 📏 TOF050C 单次测距 (mm) <code class="blk-id">esp32s3robot_tof_read_mm</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.tof_read_mm(ignore_error=False)</code>（返回值 (Number)）</li>
+  <li><strong>积木外观</strong>: <code>📏 TOF050C 单次测距 (mm) [异常返回-1 ▾]</code></li>
+  <li><strong>积木位置</strong>: 📏 11.TOF050C激光测距 → 单次与连续测距</li>
+</ul>
+<h4>描述</h4>
+<p>触发一次 TOF050C 单次激光测距并返回精确距离毫米数(mm)（数值输出块）。 放在循迹或防撞判断里，如果前面障碍物 <code>&lt; 120 mm</code> 就停车拐弯。</p>
+<h4>参数</h4><ul><li><code>IGNORE_ERR</code>：【异常返回-1】(推荐，超出量程或无反射目标安全返回 <code>-1</code> 不会当作碰撞！) 或【忽略状态强读】(不管是否超时溢出都返回硬件当前字节，超出量程可能会返回 <code>255*倍率</code>)。</li><li><strong>下拉 IGNORE_ERR</strong>: 异常返回-1(<code>False</code>) / 忽略状态强读(<code>True</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>【极其关键】使用【异常返回-1】时，做比较条件请先判断 <code>d &gt; 0 且 d &lt; 150</code>，否则无墙壁返回 <code>-1</code> 会满足 <code>d &lt; 150</code> 误触发撞墙停！</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.tof_read_mm(ignore_error=False)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_tof_read_cm">11.6 📏 TOF050C 单次测距 (cm) <code class="blk-id">esp32s3robot_tof_read_cm</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.tof_read_cm(ignore_error=False)</code>（返回值 (Number)）</li>
+  <li><strong>积木外观</strong>: <code>📏 TOF050C 单次测距 (cm) [异常返回-1 ▾]</code></li>
+  <li><strong>积木位置</strong>: 📏 11.TOF050C激光测距 → 单次与连续测距</li>
+</ul>
+<h4>描述</h4>
+<p>触发一次单次测距并直接换算成厘米 (cm) 返回（浮点数）。 便于搭配习惯用厘米算距离的底盘定距运动积木（无有效反射或出错返回 <code>-1.0</code>）。</p>
+<h4>参数</h4><ul><li><code>IGNORE_ERR</code>：同上【异常返回-1】或【忽略状态强读】。</li><li><strong>下拉 IGNORE_ERR</strong>: 异常返回-1(<code>False</code>) / 忽略状态强读(<code>True</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>同上，切记判断 <code>d &gt; 0</code> 排除 <code>-1.0</code> 未检测到目标状态！</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.tof_read_cm(ignore_error=False)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_tof_start_continuous">11.7 📏 启动 TOF050C 连续测距 周期(ms) <code class="blk-id">esp32s3robot_tof_start_continuous</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.tof_start_continuous(period_ms=&lt;PERIOD&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>📏 启动 TOF050C 连续测距 周期(ms) [PERIOD:40]</code></li>
+  <li><strong>积木位置</strong>: 📏 11.TOF050C激光测距 → 单次与连续测距</li>
+</ul>
+<h4>描述</h4>
+<p>启动 TOF050C 芯片内部硬件周期自动连续测距模式（非阻塞高速采样）。 高速跑迷宫推荐组合：初始化后调用本块（间隔 <code>40ms</code>）-&gt; 主循环通过 <code>tof_is_ready()</code> 异步即取最新距离，完全不阻塞等测量耗时！</p>
+<h4>参数</h4><ul><li><code>PERIOD</code> 测量周期(ms，建议 <code>30~100</code>，必须是 10 的整倍数，<code>0</code> 自动向上对齐 <code>10ms</code>)。</li></ul>
+<h4>注意事项</h4><blockquote><p>连续模式下不要再混调单次 <code>tof_read_mm</code>，请始终用下方专用读取块！</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.tof_start_continuous(period_ms=&lt;PERIOD&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_tof_is_ready">11.8 📏 TOF050C 连续测距新数据就绪? <code class="blk-id">esp32s3robot_tof_is_ready</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.tof_is_ready()</code>（返回值 (Boolean)）</li>
+  <li><strong>积木外观</strong>: <code>📏 TOF050C 连续测距新数据就绪?</code></li>
+  <li><strong>积木位置</strong>: 📏 11.TOF050C激光测距 → 单次与连续测距</li>
+</ul>
+<h4>描述</h4>
+<p>非阻塞检测连续测距模式是否已采集好了下一帧全新距离数据（布尔值块）。 放主循环：<code>如果 tof_is_ready() 那么 更新变量 dist = tof_read_continuous()</code>，跑一圈不到 1ms！</p>
+
+<h4>注意事项</h4><blockquote><p>读完一次结果会清除就绪中断标记，直到下一周期测完重新变 <code>True</code>。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.tof_is_ready()</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_tof_read_continuous">11.9 📏 读取 TOF050C 连续测距结果 (mm) <code class="blk-id">esp32s3robot_tof_read_continuous</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.tof_read_continuous_mm()</code>（返回值 (Number)）</li>
+  <li><strong>积木外观</strong>: <code>📏 读取 TOF050C 连续测距结果 (mm)</code></li>
+  <li><strong>积木位置</strong>: 📏 11.TOF050C激光测距 → 单次与连续测距</li>
+</ul>
+<h4>描述</h4>
+<p>立即读出连续测距模式下最新准备好的距离结果 (mm)，不等待（异常同样安全返回 <code>-1</code>）。 通常放在 <code>如果 tof_is_ready()</code> 内部搭配使用。</p>
+
+<h4>注意事项</h4><blockquote><p>使用前须先开启 <code>tof_start_continuous</code>。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.tof_read_continuous_mm()</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_tof_stop_continuous">11.10 📏 停止 TOF050C 连续测距 <code class="blk-id">esp32s3robot_tof_stop_continuous</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.tof_stop_continuous()</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>📏 停止 TOF050C 连续测距</code></li>
+  <li><strong>积木位置</strong>: 📏 11.TOF050C激光测距 → 单次与连续测距</li>
+</ul>
+<h4>描述</h4>
+<p>停止 TOF050C 硬件连续测量状态，恢复节能单次模式。 小车到达终点停车待机、或准备切换为环境光 Lux 读取时先停止连续测距。</p>
+
+<h4>注意事项</h4><blockquote><p>停止之后如需再测请改调单次读取或重启连续模式。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.tof_stop_continuous()</code></pre>
+<hr>
+<p class="subcat-tag">📂 状态诊断与环境光</p>
+<h3 id="blk-esp32s3robot_tof_is_valid">11.11 📏 TOF050C 最近一次测距是否有效? <code class="blk-id">esp32s3robot_tof_is_valid</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.tof_is_valid()</code>（返回值 (Boolean)）</li>
+  <li><strong>积木外观</strong>: <code>📏 TOF050C 最近一次测距是否有效?</code></li>
+  <li><strong>积木位置</strong>: 📏 11.TOF050C激光测距 → 状态诊断与环境光</li>
+</ul>
+<h4>描述</h4>
+<p>快速查询最近一次 TOF 测距是否有效可靠（返回 <code>True</code> 表示无溢出/无信号错误）。 配合距离筛选逻辑使用，过滤超量程无目标回波的场景。</p>
+
+<h4>注意事项</h4><blockquote><p>距离超出当前倍率上限（如 2x 倍率外 &gt; 50cm 空旷场地）时此处返回 <code>False</code>。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.tof_is_valid()</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_tof_status_msg">11.12 📏 获取 TOF050C 测距状态说明 <code class="blk-id">esp32s3robot_tof_status_msg</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.tof_status_message(lang=&#x27;zh&#x27;)</code>（返回值 (String)）</li>
+  <li><strong>积木外观</strong>: <code>📏 获取 TOF050C 测距状态说明 [中文 ▾]</code></li>
+  <li><strong>积木位置</strong>: 📏 11.TOF050C激光测距 → 状态诊断与环境光</li>
+</ul>
+<h4>描述</h4>
+<p>获取最近一次测距的详细硬件状态诊断描述字符串（支持中文/英文）。 当总返回 <code>-1</code> 不确定是目标太远无反射（溢出）、激光太强过曝还是传感器没响应时，打出来一眼定位故障！</p>
+<h4>参数</h4><ul><li><code>LANG</code>：【中文】或【英文】。</li><li><strong>下拉 LANG</strong>: 中文(<code>zh</code>) / 英文(<code>en</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>典型返回值：<code>&#x27;正常&#x27;</code>、<code>&#x27;超出量程(无反射/太远)&#x27;</code>、<code>&#x27;信号过弱&#x27;</code> 等。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.tof_status_message(lang=&#x27;zh&#x27;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_tof_read_lux">11.13 📏 读取 TOF050C 环境光照度 (Lux) 增益 <code class="blk-id">esp32s3robot_tof_read_lux</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.tof_read_lux(gain=2)</code>（返回值 (Number)）</li>
+  <li><strong>积木外观</strong>: <code>📏 读取 TOF050C 环境光照度 (Lux) 增益 [5x (默认) ▾]</code></li>
+  <li><strong>积木位置</strong>: 📏 11.TOF050C激光测距 → 状态诊断与环境光</li>
+</ul>
+<h4>描述</h4>
+<p>利用 TOF050C 内置环境光传感器通道 (ALS) 读取周围光照照度 (Lux)。 可用于判断迷宫房间亮暗、进隧道自动开大车灯或光控开关任务。</p>
+<h4>参数</h4><ul><li><code>GAIN</code> 光电增益档位：<code>1x</code>、<code>2.5x</code>、<code>5x(默认)</code>、<code>10x</code>、<code>20x</code>、<code>40x</code>（环境越暗选越大）。</li><li><strong>下拉 GAIN</strong>: 5x (默认)(<code>2</code>) / 1x(<code>6</code>) / 2.5x(<code>3</code>) / 10x(<code>1</code>) / 20x(<code>0</code>) / 40x(<code>7</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>测量时需短暂关闭连续激光测距；强光直射下若数值饱和请调低增益到 <code>1x</code>。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.tof_read_lux(gain=2)</code></pre>
+<hr>
+
+</section>
+
+<section>
+  <h2 id="cat-ESP32S3R_12">⭕ 12.圆形RGB灯环</h2>
+  <p class="subcat-tag">📂 灯环初始化与基础控制</p>
+<h3 id="blk-esp32s3robot_ring_init">12.1 ⭕ 初始化圆形 RGB 灯环 引脚 灯珠数 亮度(%) 零点偏移 方向 <code class="blk-id">esp32s3robot_ring_init</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.init_ring(pin=&lt;PIN&gt;, num_leds=&lt;NUM_LEDS&gt;, brightness=&lt;BRIGHTNESS&gt;, offset=&lt;OFFSET&gt;, clockwise=True)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>⭕ 初始化圆形 RGB 灯环 引脚 [PIN:21] 灯珠数 [NUM_LEDS:16] 亮度(%) [BRIGHTNESS:50] 零点偏移 [OFFSET:0] 方向 [顺时针 ▾]</code></li>
+  <li><strong>积木位置</strong>: ⭕ 12.圆形RGB灯环 → 灯环初始化与基础控制</li>
+</ul>
+<h4>描述</h4>
+<p>初始化外接圆形 WS2812B RGB 灯环，设置控制引脚、总灯珠颗数、整体亮度、0°物理基准与旋转方向。 放到【初始化】内。假如你的灯环 0 号灯珠焊在正后方，只需设【零点偏移】和【顺时针/逆时针】，就能让此后所有“前半环/车头灯/角度指北”全部严丝合缝对齐车头！（Mixly 提示：初始化 WS2812B 圆形排列 RGB 灯环（默认 16 颗灯珠，引脚 21 或 5））</p>
+<h4>参数</h4><ul><li><code>PIN</code> 控制信号脚(如 <code>21</code>)；<code>NUM_LEDS</code> 总灯珠数量（如 <code>16</code>、<code>12</code>、<code>24</code>）；<code>BRIGHTNESS</code> 限制最大亮度(<code>0~100%</code>)；<code>OFFSET</code> 顺着灯串数把 0° 车头挪到第几颗灯；<code>CW</code> 物理排布方向。</li><li><strong>下拉 CW</strong>: 顺时针(<code>True</code>) / 逆时针(<code>False</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>外接多颗 WS2812B 在全亮纯白 100% 下功耗极大！强烈建议亮度设在 <code>20~60%</code> 之间保护主控 LDO 稳压芯片。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.init_ring(pin=&lt;PIN&gt;, num_leds=&lt;NUM_LEDS&gt;, brightness=&lt;BRIGHTNESS&gt;, offset=&lt;OFFSET&gt;, clockwise=True)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_ring_set_brightness">12.2 ⭕ 设置圆形灯环亮度(%) <code class="blk-id">esp32s3robot_ring_set_brightness</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.ring_set_brightness(&lt;BRIGHTNESS&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>⭕ 设置圆形灯环亮度(%) [BRIGHTNESS:50]</code></li>
+  <li><strong>积木位置</strong>: ⭕ 12.圆形RGB灯环 → 灯环初始化与基础控制</li>
+</ul>
+<h4>描述</h4>
+<p>随时动态调整圆形灯环的全局软件安全亮度限制百分比 (<code>0~100%</code>)。 白天室内开 <code>50%</code>，夜晚或暗室赛场调低到 <code>15%</code> 避免相机/颜色传感器受强反光干扰。</p>
+<h4>参数</h4><ul><li><code>BRIGHTNESS</code>：<code>0~100</code> 整数。</li></ul>
+<h4>注意事项</h4><blockquote><p>对紧接其后执行的点亮积木即刻生效。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.ring_set_brightness(&lt;BRIGHTNESS&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_ring_clear">12.3 ⭕ 熄灭圆形灯环全部灯珠 <code class="blk-id">esp32s3robot_ring_clear</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.ring_clear()</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>⭕ 熄灭圆形灯环全部灯珠</code></li>
+  <li><strong>积木位置</strong>: ⭕ 12.圆形RGB灯环 → 灯环初始化与基础控制</li>
+</ul>
+<h4>描述</h4>
+<p>一瞬间熄灭整个圆形灯环上所有灯珠（关闭全环灯光）。 系统待机、急停、颜色检测测量光之前暂时关灯消除环境光污染。</p>
+
+<h4>注意事项</h4><blockquote><p>推荐在用 <code>TCS34725</code> 做地面白平衡/识色时如灯环光太靠近传感器可暂时先熄灭。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.ring_clear()</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_ring_fill_preset">12.4 ⭕ 圆形灯环全亮预设颜色 <code class="blk-id">esp32s3robot_ring_fill_preset</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.ring_fill(&#x27;red&#x27;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>⭕ 圆形灯环全亮预设颜色 [红色 ▾]</code></li>
+  <li><strong>积木位置</strong>: ⭕ 12.圆形RGB灯环 → 灯环初始化与基础控制</li>
+</ul>
+<h4>描述</h4>
+<p>用一个常用预设纯色瞬间点亮整个圆形灯环（含熄灭）。 做红灯停、绿灯行、蓝灯搜索等状态指示最快捷的积木。</p>
+<h4>参数</h4><ul><li><code>COLOR</code>：红色 / 绿色 / 蓝色 / 黄色 / 青色 / 紫色 / 白色 / 橙色 / 熄灭。</li><li><strong>下拉 COLOR</strong>: 红色(<code>red</code>) / 绿色(<code>green</code>) / 蓝色(<code>blue</code>) / 黄色(<code>yellow</code>) / 青色(<code>cyan</code>) / 紫色(<code>purple</code>) / 橙色(<code>orange</code>) / 粉色(<code>pink</code>) / 白色(<code>white</code>) / 关闭(<code>off</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>内部会自动执行 <code>write()</code> 立即刷新灯珠发光，无需额外调用 show。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.ring_fill(&#x27;red&#x27;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_ring_fill_rgb">12.5 ⭕ 圆形灯环全亮 RGB 红 绿 蓝 <code class="blk-id">esp32s3robot_ring_fill_rgb</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.ring_fill_rgb(&lt;R&gt;, &lt;G&gt;, &lt;B&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>⭕ 圆形灯环全亮 RGB 红 [R:0] 绿 [G:180] 蓝 [B:255]</code></li>
+  <li><strong>积木位置</strong>: ⭕ 12.圆形RGB灯环 → 灯环初始化与基础控制</li>
+</ul>
+<h4>描述</h4>
+<p>使用自定义 RGB (0~255) 值同步填充点亮圆形灯环全环。 可直接把变量色值或传感器采样 RGB 喂进来调节任意浪漫/赛事色彩。</p>
+<h4>参数</h4><ul><li><code>R, G, B</code> 各自输入 <code>0~255</code>。</li></ul>
+<h4>注意事项</h4><blockquote><p>实际亮度仍会受初始化设定百分比柔和缩放保护。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.ring_fill_rgb(&lt;R&gt;, &lt;G&gt;, &lt;B&gt;)</code></pre>
+<hr>
+<p class="subcat-tag">📂 圆形坐标、扇区、角度与半环指示</p>
+<h3 id="blk-esp32s3robot_ring_set_pixel">12.6 ⭕ 点亮灯环第 颗 红 绿 蓝 <code class="blk-id">esp32s3robot_ring_set_pixel</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.ring_set_pixel(&lt;INDEX&gt;, &lt;R&gt;, &lt;G&gt;, &lt;B&gt;, clear_others=False)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>⭕ 点亮灯环第 [INDEX:0] 颗 红 [R:255] 绿 [G:0] 蓝 [B:0] [保持其余灯 ▾]</code></li>
+  <li><strong>积木位置</strong>: ⭕ 12.圆形RGB灯环 → 圆形坐标、扇区、角度与半环指示</li>
+</ul>
+<h4>描述</h4>
+<p>按顺序编号（自动考虑初始化零点偏移与方向）单独点亮第几颗灯珠。 适合按格步进显示进度，或叠加多颗不同颜色的标记点！选【保持其余灯】可同时叠加显示多个方向灯！</p>
+<h4>参数</h4><ul><li><code>INDEX</code> 第几颗灯(<code>0 ~ N-1</code>，支持环形取模越界不报错)；<code>R, G, B</code> 颜色；<code>CLEAR</code>【保持其余灯】或【熄灭其余灯】。</li><li><strong>下拉 CLEAR</strong>: 保持其余灯(<code>False</code>) / 熄灭其余灯(<code>True</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>默认选【保持其余灯】，如果要做单个流水点在圈内游动记得选【熄灭其余灯】！</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.ring_set_pixel(&lt;INDEX&gt;, &lt;R&gt;, &lt;G&gt;, &lt;B&gt;, clear_others=False)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_ring_set_sector">12.7 ⭕ 点亮灯环扇区 从第 颗到第 颗 红 绿 蓝 <code class="blk-id">esp32s3robot_ring_set_sector</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.ring_set_sector(&lt;START&gt;, &lt;END&gt;, &lt;R&gt;, &lt;G&gt;, &lt;B&gt;, clear_others=False)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>⭕ 点亮灯环扇区 从第 [START:0] 颗到第 [END:7] 颗 红 [R:0] 绿 [G:255] 蓝 [B:0] [保持其余灯 ▾]</code></li>
+  <li><strong>积木位置</strong>: ⭕ 12.圆形RGB灯环 → 圆形坐标、扇区、角度与半环指示</li>
+</ul>
+<h4>描述</h4>
+<p>从起始索引号到终止索引号点亮一整段圆弧扇区（自动支持跨越 0 号点环绕拼接！）。 比如 16 颗灯的环，要亮车头左前方小弧从 <code>14</code> 亮到 <code>2</code>，直接填 <code>START=14, END=2</code> 就自动跨零点亮起 <code>14,15,0,1,2</code> 五颗！（Mixly 提示：支持跨 0 号灯珠首尾环绕的圆形扇区点亮）</p>
+<h4>参数</h4><ul><li><code>START</code> 起始序号；<code>END</code> 结束序号；<code>R, G, B</code> 颜色；<code>CLEAR</code> 是否熄灭区间之外灯珠。</li><li><strong>下拉 CLEAR</strong>: 保持其余灯(<code>False</code>) / 熄灭其余灯(<code>True</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>顺逆行进取决于 <code>ring_init</code> 设定的排布方向与起止顺序。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.ring_set_sector(&lt;START&gt;, &lt;END&gt;, &lt;R&gt;, &lt;G&gt;, &lt;B&gt;, clear_others=False)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_ring_set_angle">12.8 ⭕ 按圆周角度点亮 角度(0~360°) 宽度(颗) 红 绿 蓝 <code class="blk-id">esp32s3robot_ring_set_angle</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.ring_set_angle(&lt;ANGLE&gt;, &lt;R&gt;, &lt;G&gt;, &lt;B&gt;, width=&lt;WIDTH&gt;, clear_others=True)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>⭕ 按圆周角度点亮 角度(0~360°) [ANGLE:0] 宽度(颗) [WIDTH:3] 红 [R:255] 绿 [G:200] 蓝 [B:0] [熄灭其余灯 ▾]</code></li>
+  <li><strong>积木位置</strong>: ⭕ 12.圆形RGB灯环 → 圆形坐标、扇区、角度与半环指示</li>
+</ul>
+<h4>描述</h4>
+<p>【圆形神技】直接填入圆周角度 (<code>0~360°</code>) 与光斑宽度，精准指明方向罗盘！（<code>0°=正前, 90°=右侧, 180°=正后, 270°=左侧</code>）。 将陀螺仪当前偏航角直接取负号喂入本块 <code>ANGLE</code>，灯环立刻变成指北罗盘指针，永远指向场地正北方！或者配合障碍方位角指示危险方向！（Mixly 提示：根据圆周角度点亮对应方向扇区，适合指示障碍物或转向方位）</p>
+<h4>参数</h4><ul><li><code>ANGLE</code> 圆周角(任意浮点数自动取模 360°)；<code>WIDTH</code> 光斑占多少颗灯(如 <code>3</code> 颗光柱)；<code>R, G, B</code>；<code>CLEAR</code> 默认熄灭其余灯形成指针感。</li><li><strong>下拉 CLEAR</strong>: 熄灭其余灯(<code>True</code>) / 保持其余灯(<code>False</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>只要在 <code>ring_init</code> 里定准了一次 0° 车头 <code>OFFSET</code>，此后永远按直观物理方向思考即可，无需再换算灯号下标！</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.ring_set_angle(&lt;ANGLE&gt;, &lt;R&gt;, &lt;G&gt;, &lt;B&gt;, width=&lt;WIDTH&gt;, clear_others=True)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_ring_set_half">12.9 ⭕ 点亮方向半环 颜色 <code class="blk-id">esp32s3robot_ring_set_half</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.ring_set_half(&#x27;front&#x27;, &#x27;red&#x27;, clear_others=True)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>⭕ 点亮方向半环 [前半环 (车头) ▾] 颜色 [红色 ▾] [熄灭其余灯 ▾]</code></li>
+  <li><strong>积木位置</strong>: ⭕ 12.圆形RGB灯环 → 圆形坐标、扇区、角度与半环指示</li>
+</ul>
+<h4>描述</h4>
+<p>一键点亮圆形灯环的整块方向半环：【前半环(车头)】、【后半环(刹车尾灯)】、【左半环(左转向灯)】、【右半环(右转向灯)】。 极好用做汽车转向灯/刹车灯：左转时闪左半环黄色，刹车倒车时亮后半环红色，直行打开前半环白色远光灯！</p>
+<h4>参数</h4><ul><li><code>SIDE</code>：前半环 / 后半环 / 左半环 / 右半环；<code>COLOR</code> 预设颜色；<code>CLEAR</code> 默认熄灭另一半环。</li><li><strong>下拉 SIDE</strong>: 前半环 (车头)(<code>front</code>) / 后半环 (车尾/刹车)(<code>back</code>) / 左半环 (左转)(<code>left</code>) / 右半环 (右转)(<code>right</code>) / 全环(<code>all</code>)</li><li><strong>下拉 COLOR</strong>: 红色(<code>red</code>) / 绿色(<code>green</code>) / 蓝色(<code>blue</code>) / 黄色(<code>yellow</code>) / 青色(<code>cyan</code>) / 紫色(<code>purple</code>) / 橙色(<code>orange</code>) / 白色(<code>white</code>) / 关闭(<code>off</code>)</li><li><strong>下拉 CLEAR</strong>: 熄灭其余灯(<code>True</code>) / 保持其余灯(<code>False</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>如果想【左半环黄 + 后半环红】同时亮起，第一块亮完后第二块下拉选【保持其余灯】即可完美叠加！</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.ring_set_half(&#x27;front&#x27;, &#x27;red&#x27;, clear_others=True)</code></pre>
+<hr>
+<p class="subcat-tag">📂 距离光柱与动态灯效</p>
+<h3 id="blk-esp32s3robot_ring_bar_meter">12.10 ⭕ 灯环进度光柱 当前值 最大值 配色 红 绿 蓝 <code class="blk-id">esp32s3robot_ring_bar_meter</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.ring_bar_meter(&lt;VAL&gt;, &lt;MAX&gt;, auto_color=True, r=&lt;R&gt;, g=&lt;G&gt;, b=&lt;B&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>⭕ 灯环进度光柱 当前值 [VAL:250] 最大值 [MAX:500] 配色 [绿→黄→红自动渐变 ▾] 红 [R:0] 绿 [G:255] 蓝 [B:0]</code></li>
+  <li><strong>积木位置</strong>: ⭕ 12.圆形RGB灯环 → 距离光柱与动态灯效</li>
+</ul>
+<h4>描述</h4>
+<p>按当前数值与最大量程自动铺满环形进度光柱！自带【绿→黄→红距离/威胁警示自动渐变色】。 与【11.TOF050C激光测距】绝配：把读出的毫米距离直接喂入 <code>VAL</code>，<code>MAX=500</code>！无障物全环亮绿光；越靠近墙灯条逐颗熄减并顺滑变黄变红报警，视觉震撼拉满！（Mixly 提示：将数值比例映射为环形进度条（可直接接入 TOF050C 测距值））</p>
+<h4>参数</h4><ul><li><code>VAL</code> 当前数值；<code>MAX</code> 量程上限；<code>AUTO_COLOR</code>【绿→黄→红自动渐变】或【自定义RGB单色】；<code>R, G, B</code>(自选单色时有效)。</li><li><strong>下拉 AUTO_COLOR</strong>: 绿→黄→红自动渐变(<code>True</code>) / 自定义RGB单色(<code>False</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>如果给入 <code>VAL &lt;= 0</code>（如 TOF 报错 <code>-1</code>），建议前置判断把 <code>-1</code> 当成无障碍显示全绿满格或者熄灭。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.ring_bar_meter(&lt;VAL&gt;, &lt;MAX&gt;, auto_color=True, r=&lt;R&gt;, g=&lt;G&gt;, b=&lt;B&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_ring_effect">12.11 ⭕ 播放灯环特效 红 绿 蓝 步进间隔(ms) 循环次数 <code class="blk-id">esp32s3robot_ring_effect</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.ring_effect(&#x27;rainbow_cycle&#x27;, r=&lt;R&gt;, g=&lt;G&gt;, b=&lt;B&gt;, wait_ms=&lt;WAIT_MS&gt;, iterations=&lt;ITERATIONS&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>⭕ 播放灯环特效 [环形彩虹流动 ▾] 红 [R:0] 绿 [G:200] 蓝 [B:255] 步进间隔(ms) [WAIT_MS:25] 循环次数 [ITERATIONS:1]</code></li>
+  <li><strong>积木位置</strong>: ⭕ 12.圆形RGB灯环 → 距离光柱与动态灯效</li>
+</ul>
+<h4>描述</h4>
+<p>一键播放内置整套成品炫酷动态灯光秀：环形彩虹流动、全环同步渐变、单色流水与柔和呼吸灯。 放到任务通关胜利庆祝、开机开机欢迎词中播放 1~3 个循环。</p>
+<h4>参数</h4><ul><li><code>EFFECT</code> 特效名；<code>R, G, B</code>(单色流水和呼吸灯有效)；<code>WAIT_MS</code> 每步间隔耗时；<code>ITERATIONS</code> 循环重复次数。</li><li><strong>下拉 EFFECT</strong>: 环形彩虹流动(<code>rainbow_cycle</code>) / 全环同步彩虹(<code>rainbow</code>) / 单色流水填充(<code>color_wipe</code>) / 柔和呼吸灯(<code>breathe</code>) / 剧场跑马追逐(<code>theater_chase</code>)</li></ul>
+<h4>注意事项</h4><blockquote><p>【阻塞注意】本块会阻塞循环直到播放完 <code>ITERATIONS</code> 次完整动画！如要在跑车【同时】跑动画而不卡车，务必使用下方两个【单步非阻塞步进】积木！</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.ring_effect(&#x27;rainbow_cycle&#x27;, r=&lt;R&gt;, g=&lt;G&gt;, b=&lt;B&gt;, wait_ms=&lt;WAIT_MS&gt;, iterations=&lt;ITERATIONS&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_ring_spinner_step">12.12 ⭕ 旋转雷达彗星灯单步刷新 红 绿 蓝 拖尾灯数 <code class="blk-id">esp32s3robot_ring_spinner_step</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.ring_spinner_step(r=&lt;R&gt;, g=&lt;G&gt;, b=&lt;B&gt;, tail_len=&lt;TAIL&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>⭕ 旋转雷达彗星灯单步刷新 红 [R:0] 绿 [G:180] 蓝 [B:255] 拖尾灯数 [TAIL:4]</code></li>
+  <li><strong>积木位置</strong>: ⭕ 12.圆形RGB灯环 → 距离光柱与动态灯效</li>
+</ul>
+<h4>描述</h4>
+<p>【非阻塞动画】带渐变拖尾的旋转雷达彗星灯，每次调用仅向前推进 1 步瞬间返回！ 把本块放进小车正常 <code>while True</code> 巡逻主循环里，每跑完一帧控制顺手调用一次，小车高速跑动的同时顶部的灯环就在丝滑流畅地转圈雷达扫描，零卡顿！（Mixly 提示：非阻塞单步推进一帧旋转光环动画，放进主循环不卡顿底盘控制）</p>
+<h4>参数</h4><ul><li><code>R, G, B</code> 彗星主体颜色；<code>TAIL</code> 渐变渐暗拖尾尾焰灯数（建议 <code>3~6</code>）。</li></ul>
+<h4>注意事项</h4><blockquote><p>每次调用立即返回仅耗时不到 1ms，不需再另加专门阻塞时间。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.ring_spinner_step(r=&lt;R&gt;, g=&lt;G&gt;, b=&lt;B&gt;, tail_len=&lt;TAIL&gt;)</code></pre>
+<hr>
+
+<h3 id="blk-esp32s3robot_ring_rainbow_step">12.13 ⭕ 环形彩虹流光单步刷新 步进 <code class="blk-id">esp32s3robot_ring_rainbow_step</code></h3>
+<ul>
+  <li><strong>Python 接口</strong>: <code>robot.ring_rainbow_step(step=&lt;STEP&gt;)</code>（语句块）</li>
+  <li><strong>积木外观</strong>: <code>⭕ 环形彩虹流光单步刷新 步进 [STEP:4]</code></li>
+  <li><strong>积木位置</strong>: ⭕ 12.圆形RGB灯环 → 距离光柱与动态灯效</li>
+</ul>
+<h4>描述</h4>
+<p>【非阻塞动画】全环彩虹霓虹流光单步推进刷新（零卡顿融入主控制循环）。 放到 <code>while True</code> 循环内部，与手柄遥控或平衡/巡线同时运行，打造丝滑霓虹流动效果！（Mixly 提示：非阻塞单步推进一帧彩虹环动画，放进主循环不卡顿）</p>
+<h4>参数</h4><ul><li><code>STEP</code> 每帧色相推进步幅（默认 <code>4</code>，越大颜色流转越快）。</li></ul>
+<h4>注意事项</h4><blockquote><p>如果你的循环本身帧率高达每秒几百次觉得流得太快，可把 <code>STEP</code> 设小到 <code>1~2</code> 或用 <code>ticks_ms</code> 隔几十毫秒推一步。</p></blockquote>
+<h4>生成示例</h4>
+<pre><code>from yugege_robot import YugegeRobot
+robot = YugegeRobot()
+robot.ring_rainbow_step(step=&lt;STEP&gt;)</code></pre>
+<hr>
+
+</section>
+
+</main>
+</body>
+</html>

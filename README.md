@@ -1,7 +1,7 @@
 # BlockForge 积木工坊
 
 面向 **ESP32-S3 竞赛小车（MicroPython 快传）** 的图形化客户端：  
-拖积木或手写 Python → 上传 `main.py` → 板载 GuJian 固件解释执行。
+拖积木或手写 Python → 上传 `main.py` → 板载固件（`firmware_sc.bin`，内置 API、无明文 `.py`）解释执行。
 
 > **统一客户端重新设计**见 [docs/client-redesign.md](docs/client-redesign.md)；与固件伙伴对接见 [docs/firmware-contract.md](docs/firmware-contract.md)。
 
@@ -61,19 +61,24 @@ npx electron-rebuild
 ## 目录结构
 
 ```
-boards/          板卡描述（JSON，加硬件只改这里）
-build/           构建脚本：板卡汇总、Web 打包、压缩混淆、发布
-src/main/        Electron 主进程：窗口 / 编译 / 串口
-src/renderer/    界面层，可在浏览器独立运行
-  blocks/        积木外观
-  generators/    代码生成（核心资产）
-  examples.js    内置示例
-  vendor/        Blockly 等第三方资源
-test/            自检页面和编译桩
-docs/            文档
+boards/              板卡描述（JSON）
+profiles/            能力档案（工具箱 / 运行时组合）
+build/               发布构建：板卡汇总、Web 打包、压缩
+scripts/             开发脚本（小车积木生成、工具链），见 scripts/README.md
+firmware/            固件镜像、烧录/上传脚本、积木源（与 IDE 同仓），见 firmware/README.md
+src/main/            Electron 主进程（窗口、串口、MicroPython 上传）
+src/renderer/        界面（可用浏览器单独打开 index.html）
+  blocks/            Arduino 系积木外观
+  generators/        Arduino / MicroPython 代码生成
+  car/               竞赛小车积木（生成物，勿手改 modules/）
+  ai/                AI 助手面板与积木目录
+  vendor/            Blockly、CodeMirror
+test/                自检 HTML + unit/ 单元测试，见 test/README.md
+docs/                设计与流程文档，见 docs/README.md
+vendor/runtime/      内置 Python / esptool（setup:toolchain 填充，git 忽略）
 ```
 
-`blocks/` 只管积木长什么样，`generators/` 只管生成什么代码，两者靠积木 `type` 字符串关联。分层和设计决策见 [docs/architecture.md](docs/architecture.md)。
+Arduino 路径下：`blocks/` 管外观，`generators/` 管代码；小车路径见 [docs/car-blocks.md](docs/car-blocks.md)。分层见 [docs/architecture.md](docs/architecture.md)、[docs/小车与固件平台架构.md](docs/小车与固件平台架构.md)。
 
 ## 常用命令
 
@@ -104,8 +109,12 @@ docs/            文档
 
 ## 文档
 
+完整索引：[docs/README.md](docs/README.md)。
+
 | 文档 | 内容 |
 |---|---|
+| [docs/小车与固件平台架构.md](docs/小车与固件平台架构.md) | **ESP32-S3 小车**、`firmware/`、MicroPython 快传 |
+| [docs/car-blocks.md](docs/car-blocks.md) | 小车积木生成与目录约定 |
 | [docs/product-mixly-aligned.md](docs/product-mixly-aligned.md) | **Mixly 对齐**单客户端功能表与顶栏设计 |
 | [docs/client-redesign.md](docs/client-redesign.md) | **统一客户端**目标架构、板卡 runtime、与固件契约 |
 | [docs/firmware-contract.md](docs/firmware-contract.md) | 固件伙伴与 IDE 对接模板 |

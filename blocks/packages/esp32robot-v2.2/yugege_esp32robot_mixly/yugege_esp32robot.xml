@@ -1,0 +1,562 @@
+<!--作者：宇哥哥 & Antigravity  2026.11-->
+<!-- type="company" block="block/yugege_esp32robot.js" generator="generator/yugege_esp32robot.js" lib="yugege_esp32robot" -->
+<link rel="stylesheet" type="text/css" href="./css/yugege_esp32robot.css"></link>
+<script type="text/javascript" src="./block/yugege_esp32robot.js"></script>
+<script type="text/javascript" src="./generator/yugege_esp32robot.js"></script>
+
+<category id="YGG_ROBOT_MAIN" name="🤖 宇哥哥esp32robot" colour="#4a90e2">
+
+    <!-- 1. 系统与板载交互 -->
+    <category id="ESP32S3R_01" name="⚙️ 1.系统与板载交互" colour="#4a90e2">
+        <label text="系统与底盘主初始化"></label>
+        <block type="esp32s3robot_install_drivers"></block>
+        <block type="esp32s3robot_init">
+            <value name="SDA"><shadow type="math_number"><field name="NUM">20</field></shadow></value>
+            <value name="SCL"><shadow type="math_number"><field name="NUM">19</field></shadow></value>
+        </block>
+
+        <label text="接线、电机正反与几何配置"></label>
+        <block type="esp32s3robot_config_chassis_geometry">
+            <value name="CIRC"><shadow type="math_number"><field name="NUM">300</field></shadow></value>
+            <value name="TRACK"><shadow type="math_number"><field name="NUM">160</field></shadow></value>
+            <value name="BASE"><shadow type="math_number"><field name="NUM">144.5</field></shadow></value>
+            <value name="TPR"><shadow type="math_number"><field name="NUM">680</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_config_diff_wiring"></block>
+        <block type="esp32s3robot_config_4wd_wiring"></block>
+        <block type="esp32s3robot_config_drv8837_pins">
+            <value name="L_IN1"><shadow type="math_number"><field name="NUM">5</field></shadow></value>
+            <value name="L_IN2"><shadow type="math_number"><field name="NUM">6</field></shadow></value>
+            <value name="R_IN1"><shadow type="math_number"><field name="NUM">16</field></shadow></value>
+            <value name="R_IN2"><shadow type="math_number"><field name="NUM">17</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_config_2wd_dirs"></block>
+        <block type="esp32s3robot_config_4wd_dirs"></block>
+        <block type="esp32s3robot_config_motor_pins">
+            <value name="IN1"><shadow type="math_number"><field name="NUM">10</field></shadow></value>
+            <value name="IN2"><shadow type="math_number"><field name="NUM">11</field></shadow></value>
+            <value name="ENC_A"><shadow type="math_number"><field name="NUM">12</field></shadow></value>
+            <value name="ENC_B"><shadow type="math_number"><field name="NUM">13</field></shadow></value>
+        </block>
+
+        <label text="标定 JSON 参数填写与保存"></label>
+        <block type="esp32s3robot_calib_mecanum_json">
+            <value name="CIRC"><shadow type="math_number"><field name="NUM">154</field></shadow></value>
+            <value name="TRACK"><shadow type="math_number"><field name="NUM">174</field></shadow></value>
+            <value name="BASE"><shadow type="math_number"><field name="NUM">144.5</field></shadow></value>
+            <value name="TPR"><shadow type="math_number"><field name="NUM">1060.8</field></shadow></value>
+            <value name="STRAFE_M"><shadow type="math_number"><field name="NUM">1.156</field></shadow></value>
+            <value name="MIN_RUN"><shadow type="math_number"><field name="NUM">90</field></shadow></value>
+            <value name="GYRO_SCALE"><shadow type="math_number"><field name="NUM">0.998</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_calib_diff_json">
+            <value name="CIRC"><shadow type="math_number"><field name="NUM">300</field></shadow></value>
+            <value name="TRACK"><shadow type="math_number"><field name="NUM">160</field></shadow></value>
+            <value name="TPR"><shadow type="math_number"><field name="NUM">680</field></shadow></value>
+            <value name="MIN_RUN"><shadow type="math_number"><field name="NUM">90</field></shadow></value>
+            <value name="GYRO_SCALE"><shadow type="math_number"><field name="NUM">1.0091</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_calib_skid_json">
+            <value name="CIRC"><shadow type="math_number"><field name="NUM">154</field></shadow></value>
+            <value name="TRACK"><shadow type="math_number"><field name="NUM">174</field></shadow></value>
+            <value name="BASE"><shadow type="math_number"><field name="NUM">144.5</field></shadow></value>
+            <value name="TPR"><shadow type="math_number"><field name="NUM">1060.8</field></shadow></value>
+            <value name="MIN_RUN"><shadow type="math_number"><field name="NUM">160</field></shadow></value>
+            <value name="GYRO_SCALE"><shadow type="math_number"><field name="NUM">1.0</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_calib_maze_json">
+            <value name="CIRC"><shadow type="math_number"><field name="NUM">200</field></shadow></value>
+            <value name="TRACK"><shadow type="math_number"><field name="NUM">120</field></shadow></value>
+            <value name="GYRO_SCALE"><shadow type="math_number"><field name="NUM">1.0</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_calib_color_json">
+            <value name="KR"><shadow type="math_number"><field name="NUM">1.65</field></shadow></value>
+            <value name="KG"><shadow type="math_number"><field name="NUM">1.0</field></shadow></value>
+            <value name="KB"><shadow type="math_number"><field name="NUM">1.35</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_load_calib_file"></block>
+        <block type="esp32s3robot_save_calib_file"></block>
+
+        <label text="运动保护与急停"></label>
+        <block type="esp32s3robot_set_smooth_drive">
+            <value name="ACCEL"><shadow type="math_number"><field name="NUM">25</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_emergency_stop"></block>
+
+        <label text="板载按键 (标准KEY1~3 / 迷宫KEY1~5: IO35~39)"></label>
+        <block type="esp32s3robot_config_keys"></block>
+        <block type="esp32s3robot_key_is_event"></block>
+        <block type="esp32s3robot_key_pressed"></block>
+        <block type="esp32s3robot_any_key_pressed"></block>
+        <block type="esp32s3robot_wait_key_press"></block>
+
+        <label text="声光与电源"></label>
+        <block type="esp32s3robot_rgb_preset"></block>
+        <block type="esp32s3robot_set_rgb_color">
+            <value name="R"><shadow type="math_number"><field name="NUM">255</field></shadow></value>
+            <value name="G"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+            <value name="B"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+            <value name="BRIGHTNESS"><shadow type="math_number"><field name="NUM">20</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_rgb_celebrate"></block>
+        <block type="esp32s3robot_play_preset_tone"></block>
+        <block type="esp32s3robot_play_tone">
+            <value name="FREQ"><shadow type="math_number"><field name="NUM">1000</field></shadow></value>
+            <value name="DURATION"><shadow type="math_number"><field name="NUM">100</field></shadow></value>
+            <value name="COUNT"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+            <value name="INTERVAL"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_get_battery_voltage"></block>
+        <block type="esp32s3robot_enable_battery_guard">
+            <value name="VOLTAGE"><shadow type="math_number"><field name="NUM">6.8</field></shadow></value>
+        </block>
+    </category>
+
+    <!-- 2. 双轮驱动底盘 -->
+    <category id="ESP32S3R_02" name="🏎️ 2.双轮驱动底盘" colour="#4caf50">
+        <label text="直行与定距 (正前负后)"></label>
+        <block type="esp32s3robot_diff_straight">
+            <value name="SPEED"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_diff_straight_dist">
+            <value name="SPEED"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+            <value name="DISTANCE"><shadow type="math_number"><field name="NUM">100</field></shadow></value>
+        </block>
+
+        <label text="差速转弯与自转"></label>
+        <block type="esp32s3robot_diff_drive">
+            <value name="LEFT"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+            <value name="RIGHT"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_diff_spin">
+            <value name="SPEED"><shadow type="math_number"><field name="NUM">30</field></shadow></value>
+            <value name="ANGLE"><shadow type="math_number"><field name="NUM">90</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_diff_spin_continuous">
+            <value name="SPEED"><shadow type="math_number"><field name="NUM">40</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_diff_stop"></block>
+        <block type="esp32s3robot_diff_stop_mode"></block>
+        <block type="esp32s3robot_diff_drive_heading">
+            <value name="SPEED"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+            <value name="ANGLE"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_diff_turn_to">
+            <value name="ANGLE"><shadow type="math_number"><field name="NUM">90</field></shadow></value>
+            <value name="SPEED"><shadow type="math_number"><field name="NUM">35</field></shadow></value>
+            <value name="TOL"><shadow type="math_number"><field name="NUM">1.5</field></shadow></value>
+        </block>
+
+        <label text="校准与几何参数"></label>
+        <block type="esp32s3robot_set_deadzone_comp">
+            <value name="LEFT"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+            <value name="RIGHT"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_init_chassis">
+            <value name="TRACK"><shadow type="math_number"><field name="NUM">160</field></shadow></value>
+            <value name="CIRC"><shadow type="math_number"><field name="NUM">300</field></shadow></value>
+        </block>
+    </category>
+
+    <!-- 3. 四轮普通驱动底盘 -->
+    <category id="ESP32S3R_03" name="🚙 3.四轮普通驱动底盘" colour="#ff9800">
+        <label text="直行与定距 (正前负后)"></label>
+        <block type="esp32s3robot_skid_straight">
+            <value name="SPEED"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_skid_straight_dist">
+            <value name="SPEED"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+            <value name="DISTANCE"><shadow type="math_number"><field name="NUM">100</field></shadow></value>
+        </block>
+
+        <label text="差速滑移转向与自转"></label>
+        <block type="esp32s3robot_skid_drive">
+            <value name="LEFT"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+            <value name="RIGHT"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_skid_spin">
+            <value name="SPEED"><shadow type="math_number"><field name="NUM">30</field></shadow></value>
+            <value name="ANGLE"><shadow type="math_number"><field name="NUM">90</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_skid_spin_continuous">
+            <value name="SPEED"><shadow type="math_number"><field name="NUM">40</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_skid_stop"></block>
+    </category>
+
+    <!-- 4. 麦轮全向底盘 -->
+    <category id="ESP32S3R_04" name="🚜 4.麦轮全向底盘" colour="#00bcd4">
+        <label text="8 向全向平移与定距"></label>
+        <block type="esp32s3robot_mecanum_move">
+            <value name="SPEED"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_mecanum_move_dist">
+            <value name="SPEED"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+            <value name="DISTANCE"><shadow type="math_number"><field name="NUM">100</field></shadow></value>
+        </block>
+
+        <label text="自转与停止"></label>
+        <block type="esp32s3robot_mecanum_spin">
+            <value name="SPEED"><shadow type="math_number"><field name="NUM">30</field></shadow></value>
+            <value name="ANGLE"><shadow type="math_number"><field name="NUM">90</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_mecanum_spin_continuous">
+            <value name="SPEED"><shadow type="math_number"><field name="NUM">40</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_mecanum_all_stop"></block>
+
+        <label text="高级全向矢量控制"></label>
+        <block type="esp32s3robot_mecanum_vector_move">
+            <value name="VY"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+            <value name="VX"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+            <value name="VW"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_mecanum_set_accel">
+            <value name="ACCEL"><shadow type="math_number"><field name="NUM">8</field></shadow></value>
+        </block>
+    </category>
+
+    <!-- 5. 迷宫双轮 (DRV8837 原生转向) -->
+    <category id="ESP32S3R_05" name="🧩 5.迷宫双轮(DRV8837)" colour="#00897b">
+        <label text="迷宫双轮初始化与陀螺仪 (I2C0: SCL=1, SDA=2)"></label>
+        <block type="esp32s3robot_maze_init">
+            <value name="L_IN1"><shadow type="math_number"><field name="NUM">5</field></shadow></value>
+            <value name="L_IN2"><shadow type="math_number"><field name="NUM">6</field></shadow></value>
+            <value name="R_IN1"><shadow type="math_number"><field name="NUM">16</field></shadow></value>
+            <value name="R_IN2"><shadow type="math_number"><field name="NUM">17</field></shadow></value>
+            <value name="SDA"><shadow type="math_number"><field name="NUM">2</field></shadow></value>
+            <value name="SCL"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_maze_calib_gyro"></block>
+        <block type="esp32s3robot_maze_reset_yaw">
+            <value name="ANGLE"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_maze_get_yaw"></block>
+
+        <label text="原项目迷宫闭环转向与直行 (逆时针+, 顺时针-)"></label>
+        <block type="esp32s3robot_maze_turn_to">
+            <value name="ANGLE"><shadow type="math_number"><field name="NUM">90</field></shadow></value>
+            <value name="MAX_PCT"><shadow type="math_number"><field name="NUM">100</field></shadow></value>
+            <value name="MIN_PCT"><shadow type="math_number"><field name="NUM">62</field></shadow></value>
+            <value name="TOL"><shadow type="math_number"><field name="NUM">0.5</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_maze_turn_strict">
+            <value name="ANGLE"><shadow type="math_number"><field name="NUM">90</field></shadow></value>
+            <value name="TOL"><shadow type="math_number"><field name="NUM">0.5</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_maze_turn_by">
+            <value name="ANGLE"><shadow type="math_number"><field name="NUM">90</field></shadow></value>
+            <value name="MAX_PCT"><shadow type="math_number"><field name="NUM">100</field></shadow></value>
+            <value name="MIN_PCT"><shadow type="math_number"><field name="NUM">62</field></shadow></value>
+            <value name="TOL"><shadow type="math_number"><field name="NUM">0.5</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_maze_snap_cardinal">
+            <value name="ANGLE"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_maze_drive_heading">
+            <value name="SPEED"><shadow type="math_number"><field name="NUM">100</field></shadow></value>
+            <value name="TARGET"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+        </block>
+
+        <label text="迷宫 TOF 对中停靠、稳态测距与 5 按键 (IO35~39)"></label>
+        <block type="esp32s3robot_maze_approach_wall">
+            <value name="TARGET_MM"><shadow type="math_number"><field name="NUM">55</field></shadow></value>
+            <value name="SPEED"><shadow type="math_number"><field name="NUM">58</field></shadow></value>
+            <value name="TOL_MM"><shadow type="math_number"><field name="NUM">4</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_maze_read_tof_stable">
+            <value name="SAMPLES"><shadow type="math_number"><field name="NUM">3</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_maze_move">
+            <value name="SPEED"><shadow type="math_number"><field name="NUM">40</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_maze_drive">
+            <value name="LEFT"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+            <value name="RIGHT"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_maze_stop"></block>
+        <block type="esp32s3robot_maze_key_pressed"></block>
+    </category>
+
+    <!-- 6. 姿态与航向陀螺仪 -->
+    <category id="ESP32S3R_06" name="🧭 6.姿态与航向陀螺仪" colour="#9c27b0">
+        <label text="初始化与零偏校准"></label>
+        <block type="esp32s3robot_init_mpu6050">
+            <value name="SDA"><shadow type="math_number"><field name="NUM">20</field></shadow></value>
+            <value name="SCL"><shadow type="math_number"><field name="NUM">19</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_update_mpu6050"></block>
+        <block type="esp32s3robot_calibrate_mpu6050"></block>
+        <block type="esp32s3robot_set_mpu6050_upside_down"></block>
+
+        <label text="🔧 出厂调试 / 更换陀螺仪系数校准"></label>
+        <block type="esp32s3robot_set_gyro_scale">
+            <value name="FACTOR"><shadow type="math_number"><field name="NUM">1.0091</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_get_gyro_scale"></block>
+        <block type="esp32s3robot_calib_gyro_interactive">
+            <value name="ROUNDS"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+            <value name="SDA"><shadow type="math_number"><field name="NUM">20</field></shadow></value>
+            <value name="SCL"><shadow type="math_number"><field name="NUM">19</field></shadow></value>
+            <value name="OK_PIN"><shadow type="math_number"><field name="NUM">35</field></shadow></value>
+            <value name="CANCEL_PIN"><shadow type="math_number"><field name="NUM">37</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_calib_gyro_calc">
+            <value name="TARGET"><shadow type="math_number"><field name="NUM">360</field></shadow></value>
+            <value name="MEASURED"><shadow type="math_number"><field name="NUM">356.8</field></shadow></value>
+        </block>
+
+        <label text="偏航角与姿态数据读取"></label>
+        <block type="esp32s3robot_get_mpu6050_yaw"></block>
+        <block type="esp32s3robot_get_mpu6050_data"></block>
+        <block type="esp32s3robot_is_car_tilted"></block>
+
+        <label text="航向闭环与控制"></label>
+        <block type="esp32s3robot_reset_yaw">
+            <value name="ANGLE"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_spin_to_angle">
+            <value name="ANGLE"><shadow type="math_number"><field name="NUM">90</field></shadow></value>
+            <value name="SPEED"><shadow type="math_number"><field name="NUM">40</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_drive_straight_heading">
+            <value name="SPEED"><shadow type="math_number"><field name="NUM">40</field></shadow></value>
+        </block>
+    </category>
+
+    <!-- 7. 颜色识别传感器 -->
+    <category id="ESP32S3R_07" name="🎨 7.颜色识别传感器" colour="#e91e63">
+        <label text="传感器初始化与校准"></label>
+        <block type="esp32s3robot_init_color_sensor">
+            <value name="SDA"><shadow type="math_number"><field name="NUM">20</field></shadow></value>
+            <value name="SCL"><shadow type="math_number"><field name="NUM">19</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_calibrate_color_white"></block>
+
+        <label text="颜色检测与条件判断"></label>
+        <block type="esp32s3robot_is_color"></block>
+        <block type="esp32s3robot_get_color_name"></block>
+        <block type="esp32s3robot_get_color_param"></block>
+
+        <label text="声光联动"></label>
+        <block type="esp32s3robot_sync_color_to_rgb">
+            <value name="BRIGHTNESS"><shadow type="math_number"><field name="NUM">20</field></shadow></value>
+        </block>
+    </category>
+
+    <!-- 8. 无线与遥控联动 -->
+    <category id="ESP32S3R_08" name="📡 8.无线与遥控联动" colour="#2196f3">
+        <label text="🎮 蓝牙手柄实时遥控底盘 (一键联动)"></label>
+        <block type="esp32s3robot_teleop_pad_update">
+            <value name="MAX_SPEED"><shadow type="math_number"><field name="NUM">60</field></shadow></value>
+        </block>
+
+        <label text="🎮 蓝牙手柄独立输入"></label>
+        <block type="esp32s3robot_ble_stick_init">
+            <value name="MAC"><shadow type="text"><field name="TEXT">16:00:00:00:03:86</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_ble_stick_connect_by_buttons"></block>
+        <block type="esp32s3robot_ble_stick_is_connected"></block>
+        <block type="esp32s3robot_ble_stick_button"></block>
+        <block type="esp32s3robot_ble_stick_analog"></block>
+
+        <label text="📡 ESP-NOW 点对点通信"></label>
+        <block type="esp32s3robot_espnow_init">
+            <value name="MAC"><shadow type="text"><field name="TEXT">FF:FF:FF:FF:FF:FF</field></shadow></value>
+            <value name="CHANNEL"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_espnow_send_string">
+            <value name="DATA"><shadow type="text"><field name="TEXT">hello</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_espnow_available"></block>
+        <block type="esp32s3robot_espnow_read"></block>
+
+        <label text="📡 ESP-NOW 一对多广播"></label>
+        <block type="esp32s3robot_espnow_broadcast_master_init">
+            <value name="CHANNEL"><shadow type="math_number"><field name="NUM">6</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_espnow_broadcast_send">
+            <value name="DATA"><shadow type="text"><field name="TEXT">broadcast</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_espnow_broadcast_slave_init">
+            <value name="CHANNEL"><shadow type="math_number"><field name="NUM">6</field></shadow></value>
+        </block>
+    </category>
+
+    <!-- 9. 独立电机与执行机构 -->
+    <category id="ESP32S3R_09" name="🔧 9.独立电机与执行机构" colour="#607d8b">
+        <label text="单路/双路电机开环与闭环控制"></label>
+        <block type="esp32s3robot_motor_run_open">
+            <value name="SPEED"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_motor_run_pid">
+            <value name="SPEED"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_motor_run_dist_open">
+            <value name="SPEED"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+            <value name="DISTANCE"><shadow type="math_number"><field name="NUM">100</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_motor_stop_open"></block>
+        <block type="esp32s3robot_all_stop_open"></block>
+
+        <label text="编码器与电机硬件配置"></label>
+        <block type="esp32s3robot_get_encoder_count"></block>
+        <block type="esp32s3robot_clear_encoder_count"></block>
+        <block type="esp32s3robot_init_motor">
+            <value name="PPR"><shadow type="math_number"><field name="NUM">13</field></shadow></value>
+            <value name="RATIO"><shadow type="math_number"><field name="NUM">20.4</field></shadow></value>
+        </block>
+
+        <label text="FreeRTOS 多任务与同步"></label>
+        <block type="esp32s3robot_freertos_create_task"></block>
+        <block type="esp32s3robot_freertos_delete_task"></block>
+        <block type="esp32s3robot_freertos_delay">
+            <value name="Time"><shadow type="math_number"><field name="NUM">100</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_freertos_get_tick"></block>
+        <block type="esp32s3robot_freertos_create_mutex"></block>
+        <block type="esp32s3robot_freertos_take_mutex"></block>
+        <block type="esp32s3robot_freertos_give_mutex"></block>
+        <block type="esp32s3robot_freertos_create_timer"></block>
+        <block type="esp32s3robot_freertos_timer_control"></block>
+    </category>
+
+    <!-- 10. OLED 交互与动态 UI 系统 -->
+    <category id="ESP32S3R_10" name="📺 10.OLED交互与动态UI" colour="#009688">
+        <label text="🖥️ 屏幕初始化与按键配置"></label>
+        <block type="esp32s3robot_init_oled">
+            <value name="SDA"><shadow type="math_number"><field name="NUM">20</field></shadow></value>
+            <value name="SCL"><shadow type="math_number"><field name="NUM">19</field></shadow></value>
+            <value name="KEY_LEFT"><shadow type="math_number"><field name="NUM">35</field></shadow></value>
+            <value name="KEY_OK"><shadow type="math_number"><field name="NUM">36</field></shadow></value>
+            <value name="KEY_RIGHT"><shadow type="math_number"><field name="NUM">37</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_config_oled_keys">
+            <value name="PIN_LEFT"><shadow type="math_number"><field name="NUM">35</field></shadow></value>
+            <value name="PIN_OK"><shadow type="math_number"><field name="NUM">36</field></shadow></value>
+            <value name="PIN_RIGHT"><shadow type="math_number"><field name="NUM">37</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_oled_key"></block>
+
+        <label text="🔄 仪表盘数据同步"></label>
+        <block type="esp32s3robot_sync_oled_auto"></block>
+        <block type="esp32s3robot_sync_oled_manual">
+            <value name="SPEED"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+            <value name="YAW"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+            <value name="COLOR"><shadow type="text"><field name="TEXT">RED</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_oled_rezero_yaw"></block>
+
+        <label text="🎮 用户菜单交互与任务触发"></label>
+        <block type="esp32s3robot_is_oled_user_action"></block>
+        <block type="esp32s3robot_get_oled_user_action"></block>
+        <block type="esp32s3robot_clear_oled_user_action"></block>
+        <block type="esp32s3robot_get_oled_drive_param"></block>
+        <block type="esp32s3robot_get_oled_color_target"></block>
+        <block type="esp32s3robot_set_oled_custom_line">
+            <value name="TEXT"><shadow type="text"><field name="TEXT">Mixly Robot</field></shadow></value>
+        </block>
+    </category>
+
+    <!-- 11. TOF050C 激光测距传感器 -->
+    <category id="ESP32S3R_11" name="📏 11.TOF050C激光测距" colour="#ff5722">
+        <label text="初始化与 I2C 地址配置"></label>
+        <block type="esp32s3robot_tof_init">
+            <value name="SDA"><shadow type="math_number"><field name="NUM">9</field></shadow></value>
+            <value name="SCL"><shadow type="math_number"><field name="NUM">8</field></shadow></value>
+            <value name="ADDR"><shadow type="text"><field name="TEXT">0x29</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_tof_change_addr">
+            <value name="ADDR"><shadow type="text"><field name="TEXT">0x30</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_tof_set_scaling"></block>
+        <block type="esp32s3robot_tof_set_offset">
+            <value name="OFFSET"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+        </block>
+
+        <label text="单次与连续测距"></label>
+        <block type="esp32s3robot_tof_read_mm"></block>
+        <block type="esp32s3robot_tof_read_cm"></block>
+        <block type="esp32s3robot_tof_start_continuous">
+            <value name="PERIOD"><shadow type="math_number"><field name="NUM">40</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_tof_is_ready"></block>
+        <block type="esp32s3robot_tof_read_continuous"></block>
+        <block type="esp32s3robot_tof_stop_continuous"></block>
+
+        <label text="状态诊断与环境光"></label>
+        <block type="esp32s3robot_tof_is_valid"></block>
+        <block type="esp32s3robot_tof_status_msg"></block>
+        <block type="esp32s3robot_tof_read_lux"></block>
+    </category>
+
+    <!-- 12. 圆形 WS2812B RGB 灯环 -->
+    <category id="ESP32S3R_12" name="⭕ 12.圆形RGB灯环" colour="#ec407a">
+        <label text="灯环初始化与基础控制"></label>
+        <block type="esp32s3robot_ring_init">
+            <value name="PIN"><shadow type="math_number"><field name="NUM">21</field></shadow></value>
+            <value name="NUM_LEDS"><shadow type="math_number"><field name="NUM">16</field></shadow></value>
+            <value name="BRIGHTNESS"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+            <value name="OFFSET"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_ring_set_brightness">
+            <value name="BRIGHTNESS"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_ring_clear"></block>
+        <block type="esp32s3robot_ring_fill_preset"></block>
+        <block type="esp32s3robot_ring_fill_rgb">
+            <value name="R"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+            <value name="G"><shadow type="math_number"><field name="NUM">180</field></shadow></value>
+            <value name="B"><shadow type="math_number"><field name="NUM">255</field></shadow></value>
+        </block>
+
+        <label text="圆形坐标、扇区、角度与半环指示"></label>
+        <block type="esp32s3robot_ring_set_pixel">
+            <value name="INDEX"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+            <value name="R"><shadow type="math_number"><field name="NUM">255</field></shadow></value>
+            <value name="G"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+            <value name="B"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_ring_set_sector">
+            <value name="START"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+            <value name="END"><shadow type="math_number"><field name="NUM">7</field></shadow></value>
+            <value name="R"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+            <value name="G"><shadow type="math_number"><field name="NUM">255</field></shadow></value>
+            <value name="B"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_ring_set_angle">
+            <value name="ANGLE"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+            <value name="WIDTH"><shadow type="math_number"><field name="NUM">3</field></shadow></value>
+            <value name="R"><shadow type="math_number"><field name="NUM">255</field></shadow></value>
+            <value name="G"><shadow type="math_number"><field name="NUM">200</field></shadow></value>
+            <value name="B"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_ring_set_half"></block>
+
+        <label text="距离光柱与动态灯效"></label>
+        <block type="esp32s3robot_ring_bar_meter">
+            <value name="VAL"><shadow type="math_number"><field name="NUM">250</field></shadow></value>
+            <value name="MAX"><shadow type="math_number"><field name="NUM">500</field></shadow></value>
+            <value name="R"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+            <value name="G"><shadow type="math_number"><field name="NUM">255</field></shadow></value>
+            <value name="B"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_ring_effect">
+            <value name="R"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+            <value name="G"><shadow type="math_number"><field name="NUM">200</field></shadow></value>
+            <value name="B"><shadow type="math_number"><field name="NUM">255</field></shadow></value>
+            <value name="WAIT_MS"><shadow type="math_number"><field name="NUM">25</field></shadow></value>
+            <value name="ITERATIONS"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_ring_spinner_step">
+            <value name="R"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+            <value name="G"><shadow type="math_number"><field name="NUM">180</field></shadow></value>
+            <value name="B"><shadow type="math_number"><field name="NUM">255</field></shadow></value>
+            <value name="TAIL"><shadow type="math_number"><field name="NUM">4</field></shadow></value>
+        </block>
+        <block type="esp32s3robot_ring_rainbow_step">
+            <value name="STEP"><shadow type="math_number"><field name="NUM">4</field></shadow></value>
+        </block>
+    </category>
+
+</category>

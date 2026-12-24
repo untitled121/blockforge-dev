@@ -1,0 +1,39 @@
+/* 🧭 yugege_maze v2.0 分类样式 */
+[id^="YG_MAZE_"] .blocklyTreeIcon,
+[id="YG_MAZE_CAT_MAIN"] .blocklyTreeIcon {
+    display: none !important;
+    width: 0 !important;
+    margin: 0 !important;
+}
+
+[id^="YG_MAZE_"].blocklyTreeRow,
+[id="YG_MAZE_CAT_MAIN"].blocklyTreeRow {
+    display: flex !important;
+    align-items: center !important;
+    min-height: 36px !important;
+    border-radius: 0 18px 18px 0;
+    cursor: pointer;
+    margin-bottom: 2px;
+}
+
+[id="YG_MAZE_CAT_MAIN"].blocklyTreeRow {
+    background: #00897b !important;
+    color: #ffffff !important;
+    min-height: 44px !important;
+    border-left: 5px solid #004d40 !important;
+}
+
+[id="YG_MAZE_CAT_MAIN"] .blocklyTreeLabel {
+    font-size: 15px !important;
+    font-weight: bold !important;
+}
+
+[id^="YG_MAZE_"] .blocklyTreeLabel {
+    font-size: 14px !important;
+    color: #263238 !important;
+}
+
+[id^="YG_MAZE_"]:hover {
+    background-color: #e0f2f1 !important;
+    border-left: 4px solid #00897b !important;
+}

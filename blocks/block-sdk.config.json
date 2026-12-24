@@ -1,0 +1,2180 @@
+{
+  "schemaVersion": 1,
+  "sdk": {
+    "version": "2.2.0",
+    "firmwareProfile": "car-motor-v1",
+    "python": {
+      "importFrom": "yugege_robot",
+      "importClass": "YugegeRobot",
+      "instance": "robot = YugegeRobot()"
+    },
+    "notes": "【驱动类 API】库在固件内；本 config 描述积木与 robot 公开 API，驱动能力后续均落为 bf_car_* 积木。"
+  },
+  "categories": [
+    {
+      "id": "01-system",
+      "name": "01 · 系统与板载",
+      "colour": "#4a90e2"
+    },
+    {
+      "id": "02-diff",
+      "name": "02 · 双轮差速",
+      "colour": "#4caf50"
+    },
+    {
+      "id": "03-skid",
+      "name": "03 · 四轮滑移",
+      "colour": "#ff9800"
+    },
+    {
+      "id": "04-mecanum",
+      "name": "04 · 麦轮全向",
+      "colour": "#00bcd4"
+    },
+    {
+      "id": "05-maze",
+      "name": "05 · 迷宫 DRV8837",
+      "colour": "#00897b"
+    },
+    {
+      "id": "06-imu",
+      "name": "06 · 陀螺仪姿态",
+      "colour": "#9c27b0"
+    },
+    {
+      "id": "07-color",
+      "name": "07 · 颜色识别",
+      "colour": "#e91e63"
+    },
+    {
+      "id": "08-radio",
+      "name": "08 · 无线遥控",
+      "colour": "#2196f3"
+    },
+    {
+      "id": "09-motor",
+      "name": "09 · 电机执行",
+      "colour": "#607d8b"
+    },
+    {
+      "id": "10-oled",
+      "name": "10 · OLED 界面",
+      "colour": "#009688"
+    },
+    {
+      "id": "11-tof",
+      "name": "11 · TOF 测距",
+      "colour": "#ff5722"
+    },
+    {
+      "id": "12-ring",
+      "name": "12 · RGB 灯环",
+      "colour": "#ec407a"
+    }
+  ],
+  "toolbox": [
+    {
+      "categoryId": "01-system",
+      "items": [
+        {
+          "kind": "block",
+          "type": "bf_car_install_drivers"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_init"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_config_chassis_geometry"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_config_diff_wiring"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_config_4wd_wiring"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_config_drv8837_pins"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_config_2wd_dirs"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_config_4wd_dirs"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_config_motor_pins"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_calib_mecanum_json"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_calib_diff_json"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_calib_skid_json"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_calib_maze_json"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_calib_color_json"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_load_calib_file"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_save_calib_file"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_set_smooth_drive"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_emergency_stop"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_config_keys"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_key_is_event"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_key_pressed"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_any_key_pressed"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_wait_key_press"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_rgb_preset"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_set_rgb_color"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_rgb_celebrate"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_play_preset_tone"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_play_tone"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_get_battery_voltage"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_enable_battery_guard"
+        }
+      ]
+    },
+    {
+      "categoryId": "02-diff",
+      "items": [
+        {
+          "kind": "block",
+          "type": "bf_car_diff_straight"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_diff_straight_dist"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_diff_drive"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_diff_spin"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_diff_spin_continuous"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_diff_stop"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_diff_stop_mode"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_diff_drive_heading"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_diff_turn_to"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_set_deadzone_comp"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_init_chassis"
+        }
+      ]
+    },
+    {
+      "categoryId": "03-skid",
+      "items": [
+        {
+          "kind": "block",
+          "type": "bf_car_skid_straight"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_skid_straight_dist"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_skid_drive"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_skid_spin"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_skid_spin_continuous"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_skid_stop"
+        }
+      ]
+    },
+    {
+      "categoryId": "04-mecanum",
+      "items": [
+        {
+          "kind": "block",
+          "type": "bf_car_mecanum_move"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_mecanum_move_dist"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_mecanum_spin"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_mecanum_spin_continuous"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_mecanum_all_stop"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_mecanum_vector"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_mecanum_set_accel"
+        }
+      ]
+    },
+    {
+      "categoryId": "05-maze",
+      "items": [
+        {
+          "kind": "block",
+          "type": "bf_car_maze_init"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_maze_calib_gyro"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_maze_reset_yaw"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_maze_get_yaw"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_maze_turn_to"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_maze_turn_strict"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_maze_turn_by"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_maze_snap_cardinal"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_maze_drive_heading"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_maze_approach_wall"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_maze_read_tof_stable"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_maze_move"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_maze_drive"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_maze_stop"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_maze_key_pressed"
+        }
+      ]
+    },
+    {
+      "categoryId": "06-imu",
+      "items": [
+        {
+          "kind": "block",
+          "type": "bf_car_init_mpu6050"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_update_mpu6050"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_calibrate_mpu6050"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_set_mpu6050_upside_down"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_set_gyro_scale"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_get_gyro_scale"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_calib_gyro_interactive"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_calib_gyro_calc"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_get_mpu6050_yaw"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_get_mpu6050_data"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_is_car_tilted"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_reset_yaw"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_spin_to_angle"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_drive_straight_heading"
+        }
+      ]
+    },
+    {
+      "categoryId": "07-color",
+      "items": [
+        {
+          "kind": "block",
+          "type": "bf_car_init_color_sensor"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_calibrate_color_white"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_is_color"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_get_color_name"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_get_color_param"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_sync_color_to_rgb"
+        }
+      ]
+    },
+    {
+      "categoryId": "08-radio",
+      "items": [
+        {
+          "kind": "block",
+          "type": "bf_car_teleop_pad_update"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_ble_stick_init"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_ble_stick_connect_by_buttons"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_ble_stick_is_connected"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_ble_stick_button"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_ble_stick_analog"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_espnow_init"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_espnow_send_string"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_espnow_available"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_espnow_read"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_espnow_broadcast_master_init"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_espnow_broadcast_send"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_espnow_broadcast_slave_init"
+        }
+      ]
+    },
+    {
+      "categoryId": "09-motor",
+      "items": [
+        {
+          "kind": "block",
+          "type": "bf_car_motor_run_open"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_motor_run_pid"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_motor_run_dist_open"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_motor_stop_open"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_all_stop_open"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_get_encoder_count"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_clear_encoder_count"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_init_motor"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_freertos_create_task"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_freertos_delete_task"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_freertos_delay"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_freertos_get_tick"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_freertos_create_mutex"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_freertos_take_mutex"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_freertos_give_mutex"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_freertos_create_timer"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_freertos_timer_control"
+        }
+      ]
+    },
+    {
+      "categoryId": "10-oled",
+      "items": [
+        {
+          "kind": "block",
+          "type": "bf_car_init_oled"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_config_oled_keys"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_oled_key"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_sync_oled_auto"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_sync_oled_manual"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_oled_rezero_yaw"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_is_oled_user_action"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_get_oled_user_action"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_clear_oled_user_action"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_get_oled_drive_param"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_get_oled_color_target"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_set_oled_custom_line"
+        }
+      ]
+    },
+    {
+      "categoryId": "11-tof",
+      "items": [
+        {
+          "kind": "block",
+          "type": "bf_car_tof_init"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_tof_change_addr"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_tof_set_scaling"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_tof_set_offset"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_tof_read_mm"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_tof_read_cm"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_tof_start_continuous"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_tof_is_ready"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_tof_read_continuous"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_tof_stop_continuous"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_tof_is_valid"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_tof_status_msg"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_tof_read_lux"
+        }
+      ]
+    },
+    {
+      "categoryId": "12-ring",
+      "items": [
+        {
+          "kind": "block",
+          "type": "bf_car_ring_init"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_ring_set_brightness"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_ring_clear"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_ring_fill_preset"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_ring_fill_rgb"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_ring_set_pixel"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_ring_set_sector"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_ring_set_angle"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_ring_set_half"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_ring_bar_meter"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_ring_effect"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_ring_spinner_step"
+        },
+        {
+          "kind": "block",
+          "type": "bf_car_ring_rainbow_step"
+        }
+      ]
+    }
+  ],
+  "blocks": {
+    "bf_car_install_drivers": {
+      "type": "bf_car_install_drivers",
+      "role": "statement",
+      "api": "(multi-line setup)",
+      "colour": "#4a90e2",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"首次使用一键固化全部底层驱动到开发板\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4a90e2\");\n            this.setTooltip(\"新板子或重刷固件后使用：自动将全部 15 个驱动库写入板载 Flash，终身免重复传输\");\n        }",
+      "codegen": "return '# 【首次使用】一键固化全部底层驱动与出厂标定到开发板\\n' +\n            'try:\\n' +\n            '    import uos\\n' +\n            '    if \"calib.json\" not in uos.listdir():\\n' +\n            '        robot.configure_mecanum_calib(save=True)\\n' +\n            '    if \"calib_diff.json\" not in uos.listdir():\\n' +\n            '        robot.configure_diff_calib(save=True)\\n' +\n            '    if \"calib_skid.json\" not in uos.listdir():\\n' +\n            '        robot.configure_skid_calib(save=True)\\n' +\n            '    if \"maze_calib.json\" not in uos.listdir():\\n' +\n            '        robot.configure_maze_calib(save=True)\\n' +\n            '    if \"color_calib.json\" not in uos.listdir():\\n' +\n            '        robot.setColorWhiteBalance(1.65, 1.0, 1.35, save=True)\\n' +\n            'except Exception:\\n' +\n            '    pass\\n' +\n            'print(\"🚀 宇哥哥 ESP32-S3 全部核心驱动与出厂标定已固化就绪！\")\\n';"
+    },
+    "bf_car_init": {
+      "type": "bf_car_init",
+      "role": "statement",
+      "api": "robot.init(...)",
+      "colour": "#4a90e2",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"主初始化 车型\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"四轮麦克纳姆轮 (4WD)\", \"mecanum\"],\n                    [\"四轮普通驱动 (4WD)\", \"skid\"],\n                    [\"双轮差速驱动 (2WD)\", \"diff\"]\n                ]), \"CHASSIS_TYPE\")\n                .appendField(\"驱动芯片\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"AT8236 编码器板\", \"at8236\"],\n                    [\"DRV8837 迷宫扩展板\", \"drv8837\"]\n                ]), \"DRIVER_CHIP\")\n                .appendField(\"I2C\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"I2C0\", \"0\"],\n                    [\"I2C1\", \"1\"]\n                ]), \"I2C_ID\");\n            this.appendValueInput(\"SDA\").setCheck('Number').appendField(\"SDA\");\n            this.appendValueInput(\"SCL\").setCheck('Number').appendField(\"SCL\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4a90e2\");\n            this.setTooltip(\"主初始化：选择车型、电机驱动芯片 (AT8236/DRV8837) 与 I2C 引脚，自动匹配并载入对应标定参数\");\n        }",
+      "codegen": "const chassis_type = F(block, 'CHASSIS_TYPE', 'mecanum');\n        const driver_chip = F(block, 'DRIVER_CHIP', 'at8236');\n        const i2c_id = F(block, 'I2C_ID', '0');\n        const sda = V(block, 'SDA', 20);\n        const scl = V(block, 'SCL', 19);\n        return \"robot.init(chassis_type='\" + chassis_type + \"', driver_chip='\" + driver_chip +\n            \"', i2c_id=\" + i2c_id + \", sda=\" + sda + \", scl=\" + scl + \")\\n\";"
+    },
+    "bf_car_config_chassis_geometry": {
+      "type": "bf_car_config_chassis_geometry",
+      "role": "statement",
+      "api": "robot.configChassisGeometry(...)",
+      "colour": "#4a90e2",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"底盘几何 匹配车型\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"当前初始化车型\", \"current\"],\n                    [\"双轮差速 (2WD)\", \"diff\"],\n                    [\"四轮普通 (4WD)\", \"skid\"],\n                    [\"四轮麦轮 (4WD)\", \"mecanum\"]\n                ]), \"CHASSIS_TYPE\");\n            this.appendValueInput(\"CIRC\").setCheck('Number').appendField(\"轮周长(mm)\");\n            this.appendValueInput(\"TRACK\").setCheck('Number').appendField(\"轮间距(mm)\");\n            this.appendValueInput(\"BASE\").setCheck('Number').appendField(\"前后轴距(mm)\");\n            this.appendValueInput(\"TPR\").setCheck('Number').appendField(\"每圈脉冲\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4a90e2\");\n            this.setTooltip(\"为双轮/四轮/麦轮底盘统一设置轮子周长、左右轮间距、前后轴距及编码器每圈脉冲数\");\n        }",
+      "codegen": "const chassis_type = F(block, 'CHASSIS_TYPE', 'current');\n        const circ = V(block, 'CIRC', 300);\n        const track = V(block, 'TRACK', 160);\n        const base = V(block, 'BASE', 144.5);\n        const tpr = V(block, 'TPR', 680);\n        return call('configChassisGeometry', [\n            'wheel_circumference=' + circ,\n            'wheel_track=' + track,\n            'wheel_base=' + base,\n            'ticks_per_rev=' + tpr,\n            \"chassis_type='\" + chassis_type + \"'\"\n        ]);"
+    },
+    "bf_car_config_diff_wiring": {
+      "type": "bf_car_config_diff_wiring",
+      "role": "statement",
+      "api": "robot.configDiffWiring(...)",
+      "colour": "#4a90e2",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"双轮轮位 左轮接\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"M2 (默认)\", \"2\"], [\"M1\", \"1\"], [\"M3\", \"3\"], [\"M4\", \"4\"]\n                ]), \"LEFT_MOTOR\")\n                .appendField(\"右轮接\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"M1 (默认)\", \"1\"], [\"M2\", \"2\"], [\"M3\", \"3\"], [\"M4\", \"4\"]\n                ]), \"RIGHT_MOTOR\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4a90e2\");\n            this.setTooltip(\"设置 AT8236 双轮差速底盘左右轮对应的电机端口 (最新实车默认左=M2, 右=M1)\");\n        }",
+      "codegen": "const lm = F(block, 'LEFT_MOTOR', '2');\n        const rm = F(block, 'RIGHT_MOTOR', '1');\n        return call('configDiffWiring', ['left_motor=' + lm, 'right_motor=' + rm]);"
+    },
+    "bf_car_config_4wd_wiring": {
+      "type": "bf_car_config_4wd_wiring",
+      "role": "statement",
+      "api": "robot.config4wdWiring(...)",
+      "colour": "#4a90e2",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"四轮轮位 左前LF\")\n                .appendField(new Blockly.FieldDropdown([[\"M3\", \"3\"], [\"M1\", \"1\"], [\"M2\", \"2\"], [\"M4\", \"4\"]]), \"LF\")\n                .appendField(\"右前RF\")\n                .appendField(new Blockly.FieldDropdown([[\"M4\", \"4\"], [\"M1\", \"1\"], [\"M2\", \"2\"], [\"M3\", \"3\"]]), \"RF\")\n                .appendField(\"左后LR\")\n                .appendField(new Blockly.FieldDropdown([[\"M2\", \"2\"], [\"M1\", \"1\"], [\"M3\", \"3\"], [\"M4\", \"4\"]]), \"LR\")\n                .appendField(\"右后RR\")\n                .appendField(new Blockly.FieldDropdown([[\"M1\", \"1\"], [\"M2\", \"2\"], [\"M3\", \"3\"], [\"M4\", \"4\"]]), \"RR\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4a90e2\");\n            this.setTooltip(\"自定义四轮麦轮/四驱普通底盘四个轮位实际连接的电机口 M1~M4\");\n        }",
+      "codegen": "const lf = F(block, 'LF', '3');\n        const rf = F(block, 'RF', '4');\n        const lr = F(block, 'LR', '2');\n        const rr = F(block, 'RR', '1');\n        return call('config4wdWiring', ['lf=' + lf, 'rf=' + rf, 'lr=' + lr, 'rr=' + rr]);"
+    },
+    "bf_car_config_drv8837_pins": {
+      "type": "bf_car_config_drv8837_pins",
+      "role": "statement",
+      "api": "robot.configDrv8837Pins(...)",
+      "colour": "#4a90e2",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"DRV8837 接线\");\n            this.appendValueInput(\"L_IN1\").setCheck('Number').appendField(\"左IN1\");\n            this.appendValueInput(\"L_IN2\").setCheck('Number').appendField(\"左IN2\");\n            this.appendDummyInput()\n                .appendField(\"左方向\")\n                .appendField(new Blockly.FieldDropdown([[\"反转(-1)\", \"-1\"], [\"正转(1)\", \"1\"]]), \"L_DIR\");\n            this.appendValueInput(\"R_IN1\").setCheck('Number').appendField(\"右IN1\");\n            this.appendValueInput(\"R_IN2\").setCheck('Number').appendField(\"右IN2\");\n            this.appendDummyInput()\n                .appendField(\"右方向\")\n                .appendField(new Blockly.FieldDropdown([[\"正转(1)\", \"1\"], [\"反转(-1)\", \"-1\"]]), \"R_DIR\")\n                .appendField(\"衰减\")\n                .appendField(new Blockly.FieldDropdown([[\"慢衰减(推荐)\", \"True\"], [\"快衰减\", \"False\"]]), \"DECAY\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4a90e2\");\n            this.setTooltip(\"设置迷宫扩展板 DRV8837 左右轮 PWM 引脚、正反转及慢/快衰减模式\");\n        }",
+      "codegen": "const l1 = V(block, 'L_IN1', 5);\n        const l2 = V(block, 'L_IN2', 6);\n        const r1 = V(block, 'R_IN1', 16);\n        const r2 = V(block, 'R_IN2', 17);\n        const ld = F(block, 'L_DIR', '-1');\n        const rd = F(block, 'R_DIR', '1');\n        const decay = F(block, 'DECAY', 'True');\n        return call('configDrv8837Pins', [\n            'left_in1=' + l1, 'left_in2=' + l2,\n            'right_in1=' + r1, 'right_in2=' + r2,\n            'left_dir=' + ld, 'right_dir=' + rd,\n            'slow_decay=' + decay\n        ]);"
+    },
+    "bf_car_config_2wd_dirs": {
+      "type": "bf_car_config_2wd_dirs",
+      "role": "statement",
+      "api": "robot.configDiffMotorDirs(...)",
+      "colour": "#4a90e2",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"双轮正反 左轮电机\")\n                .appendField(new Blockly.FieldDropdown([[\"反转(-1)\", \"-1\"], [\"正转(1)\", \"1\"]]), \"L_DIR\")\n                .appendField(\"左编码器\")\n                .appendField(new Blockly.FieldDropdown([[\"反向(-1)\", \"-1\"], [\"正向(1)\", \"1\"]]), \"L_ENC\")\n                .appendField(\"右轮电机\")\n                .appendField(new Blockly.FieldDropdown([[\"正转(1)\", \"1\"], [\"反转(-1)\", \"-1\"]]), \"R_DIR\")\n                .appendField(\"右编码器\")\n                .appendField(new Blockly.FieldDropdown([[\"反向(-1)\", \"-1\"], [\"正向(1)\", \"1\"]]), \"R_ENC\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4a90e2\");\n            this.setTooltip(\"一键配置双轮左右电机的旋转方向与编码器计数正反方向\");\n        }",
+      "codegen": "const ld = F(block, 'L_DIR', '-1');\n        const le = F(block, 'L_ENC', '-1');\n        const rd = F(block, 'R_DIR', '1');\n        const re = F(block, 'R_ENC', '-1');\n        return call('configDiffMotorDirs', [\n            'left_dir=' + ld, 'right_dir=' + rd,\n            'left_enc_inv=' + le, 'right_enc_inv=' + re\n        ]);"
+    },
+    "bf_car_config_4wd_dirs": {
+      "type": "bf_car_config_4wd_dirs",
+      "role": "statement",
+      "api": "robot.configAllMotorDirs(...)",
+      "colour": "#4a90e2",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"四轮正反 M1轮\")\n                .appendField(new Blockly.FieldDropdown([[\"正(1)\", \"1\"], [\"反(-1)\", \"-1\"]]), \"M1_DIR\")\n                .appendField(\"编\")\n                .appendField(new Blockly.FieldDropdown([[\"正(1)\", \"1\"], [\"反(-1)\", \"-1\"]]), \"M1_ENC\")\n                .appendField(\"| M2轮\")\n                .appendField(new Blockly.FieldDropdown([[\"反(-1)\", \"-1\"], [\"正(1)\", \"1\"]]), \"M2_DIR\")\n                .appendField(\"编\")\n                .appendField(new Blockly.FieldDropdown([[\"正(1)\", \"1\"], [\"反(-1)\", \"-1\"]]), \"M2_ENC\");\n            this.appendDummyInput()\n                .appendField(\"M3轮\")\n                .appendField(new Blockly.FieldDropdown([[\"反(-1)\", \"-1\"], [\"正(1)\", \"1\"]]), \"M3_DIR\")\n                .appendField(\"编\")\n                .appendField(new Blockly.FieldDropdown([[\"正(1)\", \"1\"], [\"反(-1)\", \"-1\"]]), \"M3_ENC\")\n                .appendField(\"| M4轮\")\n                .appendField(new Blockly.FieldDropdown([[\"正(1)\", \"1\"], [\"反(-1)\", \"-1\"]]), \"M4_DIR\")\n                .appendField(\"编\")\n                .appendField(new Blockly.FieldDropdown([[\"正(1)\", \"1\"], [\"反(-1)\", \"-1\"]]), \"M4_ENC\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4a90e2\");\n            this.setTooltip(\"批量设置四路电机 M1~M4 的轮子正反转与各路编码器计数正反\");\n        }",
+      "codegen": "const m1d = F(block, 'M1_DIR', '1');\n        const m1e = F(block, 'M1_ENC', '1');\n        const m2d = F(block, 'M2_DIR', '-1');\n        const m2e = F(block, 'M2_ENC', '1');\n        const m3d = F(block, 'M3_DIR', '-1');\n        const m3e = F(block, 'M3_ENC', '1');\n        const m4d = F(block, 'M4_DIR', '1');\n        const m4e = F(block, 'M4_ENC', '1');\n        return call('configAllMotorDirs', [\n            m1d, m2d, m3d, m4d,\n            'e1_inv=' + m1e, 'e2_inv=' + m2e, 'e3_inv=' + m3e, 'e4_inv=' + m4e\n        ]);"
+    },
+    "bf_car_set_smooth_drive": {
+      "type": "bf_car_set_smooth_drive",
+      "role": "statement",
+      "api": "robot.set_smooth_drive(...)",
+      "colour": "#4a90e2",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"设置底盘平滑加减速\")\n                .appendField(new Blockly.FieldDropdown([[\"开启\", \"True\"], [\"关闭\", \"False\"]]), \"ENABLE\");\n            this.appendValueInput(\"ACCEL\").setCheck('Number').appendField(\"加速度斜率\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4a90e2\");\n            this.setTooltip(\"开启后底盘启动与停止均平滑过渡，杜绝车轮打滑与冲击\");\n        }",
+      "codegen": "const en = F(block, 'ENABLE', 'True');\n        const accel = V(block, 'ACCEL', 25);\n        return call('set_smooth_drive', [en, 'accel=' + accel]);"
+    },
+    "bf_car_emergency_stop": {
+      "type": "bf_car_emergency_stop",
+      "role": "statement",
+      "api": "robot.emergency_stop(...)",
+      "colour": "#e91e63",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"底盘紧急制动 (立即断电抱闸)\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#e91e63\");\n            this.setTooltip(\"立即切断所有电机动力并强行刹车，不经过平滑缓停\");\n        }",
+      "codegen": "return call('emergency_stop', []);"
+    },
+    "bf_car_config_motor_pins": {
+      "type": "bf_car_config_motor_pins",
+      "role": "statement",
+      "api": "robot.config_motor_pins(...)",
+      "colour": "#4a90e2",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"配置单路接线\")\n                .appendField(new Blockly.FieldDropdown([[\"M1(右后)\", \"1\"], [\"M2(左后)\", \"2\"], [\"M3(左前)\", \"3\"], [\"M4(右前)\", \"4\"]]), \"MOTOR\");\n            this.appendValueInput(\"IN1\").setCheck('Number').appendField(\"IN1\");\n            this.appendValueInput(\"IN2\").setCheck('Number').appendField(\"IN2\");\n            this.appendValueInput(\"ENC_A\").setCheck('Number').appendField(\"编码器A\");\n            this.appendValueInput(\"ENC_B\").setCheck('Number').appendField(\"编码器B\");\n            this.appendDummyInput()\n                .appendField(\"电机反转\")\n                .appendField(new Blockly.FieldDropdown([[\"否\", \"False\"], [\"是\", \"True\"]]), \"INVERT\")\n                .appendField(\"编码器反向\")\n                .appendField(new Blockly.FieldDropdown([[\"否\", \"False\"], [\"是\", \"True\"]]), \"ENC_INVERT\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4a90e2\");\n            this.setTooltip(\"自定义指定电机的 PWM 引脚、PCNT 编码器引脚以及电机/编码器正反方向\");\n        }",
+      "codegen": "const m = F(block, 'MOTOR', '1');\n        const in1 = V(block, 'IN1', 10);\n        const in2 = V(block, 'IN2', 11);\n        const enc_a = V(block, 'ENC_A', 12);\n        const enc_b = V(block, 'ENC_B', 13);\n        const inv = F(block, 'INVERT', 'False');\n        const enc_inv = F(block, 'ENC_INVERT', 'False');\n        return call('config_motor_pins', [\n            m, in1, in2, enc_a, enc_b,\n            'invert=' + inv,\n            'enc_invert=' + (enc_inv === 'True' ? '-1' : '1')\n        ]);"
+    },
+    "bf_car_calib_mecanum_json": {
+      "type": "bf_car_calib_mecanum_json",
+      "role": "statement",
+      "api": "robot.configure_mecanum_calib(...)",
+      "colour": "#5c6bc0",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"JSON配置 麦轮标定 (calib.json)\");\n            this.appendValueInput(\"CIRC\").setCheck('Number').appendField(\"轮周长\");\n            this.appendValueInput(\"TRACK\").setCheck('Number').appendField(\"轮距\");\n            this.appendValueInput(\"BASE\").setCheck('Number').appendField(\"轴距\");\n            this.appendValueInput(\"TPR\").setCheck('Number').appendField(\"脉冲/圈\");\n            this.appendValueInput(\"STRAFE_M\").setCheck('Number').appendField(\"横移系数\");\n            this.appendValueInput(\"MIN_RUN\").setCheck('Number').appendField(\"起步PWM\");\n            this.appendValueInput(\"GYRO_SCALE\").setCheck('Number').appendField(\"陀螺仪系数\");\n            this.appendDummyInput()\n                .appendField(\"保存文件\")\n                .appendField(new Blockly.FieldDropdown([[\"是\", \"True\"], [\"否(仅本次生效)\", \"False\"]]), \"SAVE\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#5c6bc0\");\n            this.setTooltip(\"填写并可选保存四轮麦轮标定文件 calib.json 的核心物理参数\");\n        }",
+      "codegen": "const circ = V(block, 'CIRC', 154);\n        const track = V(block, 'TRACK', 174);\n        const base = V(block, 'BASE', 144.5);\n        const tpr = V(block, 'TPR', 1060.8);\n        const sm = V(block, 'STRAFE_M', 1.156);\n        const min_run = V(block, 'MIN_RUN', 90);\n        const gs = V(block, 'GYRO_SCALE', 0.998);\n        const save = F(block, 'SAVE', 'True');\n        return call('configure_mecanum_calib', [\n            'wheel_circ=' + circ, 'wheel_track=' + track, 'wheel_base=' + base,\n            'ticks_per_rev=' + tpr, 'strafe_scale_m=' + sm, 'min_run=' + min_run,\n            'gyro_scale=' + gs, 'save=' + save\n        ]);"
+    },
+    "bf_car_calib_diff_json": {
+      "type": "bf_car_calib_diff_json",
+      "role": "statement",
+      "api": "robot.configure_diff_calib(...)",
+      "colour": "#5c6bc0",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"JSON配置 双轮标定 (calib_diff.json)\");\n            this.appendValueInput(\"CIRC\").setCheck('Number').appendField(\"轮周长\");\n            this.appendValueInput(\"TRACK\").setCheck('Number').appendField(\"轮距\");\n            this.appendValueInput(\"TPR\").setCheck('Number').appendField(\"脉冲/圈\");\n            this.appendValueInput(\"MIN_RUN\").setCheck('Number').appendField(\"起步PWM\");\n            this.appendValueInput(\"GYRO_SCALE\").setCheck('Number').appendField(\"陀螺仪系数\");\n            this.appendDummyInput()\n                .appendField(\"MPU倒置\")\n                .appendField(new Blockly.FieldDropdown([[\"倒置(True)\", \"True\"], [\"正放(False)\", \"False\"]]), \"UPSIDE_DOWN\")\n                .appendField(\"保存文件\")\n                .appendField(new Blockly.FieldDropdown([[\"是\", \"True\"], [\"否(仅本次生效)\", \"False\"]]), \"SAVE\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#5c6bc0\");\n            this.setTooltip(\"填写并可选保存双轮差速标定文件 calib_diff.json 的核心参数\");\n        }",
+      "codegen": "const circ = V(block, 'CIRC', 300);\n        const track = V(block, 'TRACK', 160);\n        const tpr = V(block, 'TPR', 680);\n        const min_run = V(block, 'MIN_RUN', 90);\n        const gs = V(block, 'GYRO_SCALE', 1.0091);\n        const ud = F(block, 'UPSIDE_DOWN', 'True');\n        const save = F(block, 'SAVE', 'True');\n        return call('configure_diff_calib', [\n            'wheel_circ=' + circ, 'wheel_track=' + track, 'ticks_per_rev=' + tpr,\n            'min_run=' + min_run, 'gyro_scale=' + gs, 'mpu_upside_down=' + ud, 'save=' + save\n        ]);"
+    },
+    "bf_car_calib_skid_json": {
+      "type": "bf_car_calib_skid_json",
+      "role": "statement",
+      "api": "robot.configure_skid_calib(...)",
+      "colour": "#5c6bc0",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"JSON配置 四驱普通标定 (calib_skid.json)\");\n            this.appendValueInput(\"CIRC\").setCheck('Number').appendField(\"轮周长\");\n            this.appendValueInput(\"TRACK\").setCheck('Number').appendField(\"轮距\");\n            this.appendValueInput(\"BASE\").setCheck('Number').appendField(\"轴距\");\n            this.appendValueInput(\"TPR\").setCheck('Number').appendField(\"脉冲/圈\");\n            this.appendValueInput(\"MIN_RUN\").setCheck('Number').appendField(\"起步PWM\");\n            this.appendValueInput(\"GYRO_SCALE\").setCheck('Number').appendField(\"陀螺仪系数\");\n            this.appendDummyInput()\n                .appendField(\"MPU倒置\")\n                .appendField(new Blockly.FieldDropdown([[\"正放(False)\", \"False\"], [\"倒置(True)\", \"True\"]]), \"UPSIDE_DOWN\")\n                .appendField(\"保存文件\")\n                .appendField(new Blockly.FieldDropdown([[\"是\", \"True\"], [\"否(仅本次生效)\", \"False\"]]), \"SAVE\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#5c6bc0\");\n            this.setTooltip(\"填写并可选保存四轮普通驱动独立标定文件 calib_skid.json\");\n        }",
+      "codegen": "const circ = V(block, 'CIRC', 154);\n        const track = V(block, 'TRACK', 174);\n        const base = V(block, 'BASE', 144.5);\n        const tpr = V(block, 'TPR', 1060.8);\n        const min_run = V(block, 'MIN_RUN', 160);\n        const gs = V(block, 'GYRO_SCALE', 1.0);\n        const ud = F(block, 'UPSIDE_DOWN', 'False');\n        const save = F(block, 'SAVE', 'True');\n        return call('configure_skid_calib', [\n            'wheel_circ=' + circ, 'wheel_track=' + track, 'wheel_base=' + base,\n            'ticks_per_rev=' + tpr, 'min_run=' + min_run, 'gyro_scale=' + gs,\n            'mpu_upside_down=' + ud, 'save=' + save\n        ]);"
+    },
+    "bf_car_calib_maze_json": {
+      "type": "bf_car_calib_maze_json",
+      "role": "statement",
+      "api": "robot.configure_maze_calib(...)",
+      "colour": "#5c6bc0",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"JSON配置 DRV8837迷宫板 (maze_calib.json)\");\n            this.appendValueInput(\"CIRC\").setCheck('Number').appendField(\"轮周长\");\n            this.appendValueInput(\"TRACK\").setCheck('Number').appendField(\"轮距\");\n            this.appendDummyInput()\n                .appendField(\"左轮方向\")\n                .appendField(new Blockly.FieldDropdown([[\"-1\", \"-1\"], [\"1\", \"1\"]]), \"L_DIR\")\n                .appendField(\"右轮方向\")\n                .appendField(new Blockly.FieldDropdown([[\"1\", \"1\"], [\"-1\", \"-1\"]]), \"R_DIR\");\n            this.appendValueInput(\"GYRO_SCALE\").setCheck('Number').appendField(\"陀螺仪系数\");\n            this.appendDummyInput()\n                .appendField(\"MPU倒置\")\n                .appendField(new Blockly.FieldDropdown([[\"正放(False)\", \"False\"], [\"倒置(True)\", \"True\"]]), \"UPSIDE_DOWN\")\n                .appendField(\"保存文件\")\n                .appendField(new Blockly.FieldDropdown([[\"是\", \"True\"], [\"否(仅本次生效)\", \"False\"]]), \"SAVE\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#5c6bc0\");\n            this.setTooltip(\"填写并可选保存迷宫小车扩展板标定文件 maze_calib.json\");\n        }",
+      "codegen": "const circ = V(block, 'CIRC', 200);\n        const track = V(block, 'TRACK', 120);\n        const ld = F(block, 'L_DIR', '-1');\n        const rd = F(block, 'R_DIR', '1');\n        const gs = V(block, 'GYRO_SCALE', 1.0);\n        const ud = F(block, 'UPSIDE_DOWN', 'False');\n        const save = F(block, 'SAVE', 'True');\n        return call('configure_maze_calib', [\n            'wheel_circ=' + circ, 'wheel_track=' + track, 'left_dir=' + ld,\n            'right_dir=' + rd, 'gyro_scale=' + gs, 'mpu_upside_down=' + ud, 'save=' + save\n        ]);"
+    },
+    "bf_car_calib_color_json": {
+      "type": "bf_car_calib_color_json",
+      "role": "statement",
+      "api": "robot.setColorWhiteBalance(...)",
+      "colour": "#5c6bc0",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"JSON配置 颜色白平衡 (color_calib.json)\");\n            this.appendValueInput(\"KR\").setCheck('Number').appendField(\"kr\");\n            this.appendValueInput(\"KG\").setCheck('Number').appendField(\"kg\");\n            this.appendValueInput(\"KB\").setCheck('Number').appendField(\"kb\");\n            this.appendDummyInput()\n                .appendField(\"保存文件\")\n                .appendField(new Blockly.FieldDropdown([[\"是\", \"True\"], [\"否(仅本次生效)\", \"False\"]]), \"SAVE\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#5c6bc0\");\n            this.setTooltip(\"手动设置并可选保存 TCS34725 白平衡增益文件 color_calib.json\");\n        }",
+      "codegen": "const kr = V(block, 'KR', 1.65);\n        const kg = V(block, 'KG', 1.0);\n        const kb = V(block, 'KB', 1.35);\n        const save = F(block, 'SAVE', 'True');\n        return call('setColorWhiteBalance', [kr, kg, kb, 'save=' + save]);"
+    },
+    "bf_car_load_calib_file": {
+      "type": "bf_car_load_calib_file",
+      "role": "statement",
+      "api": "robot.load_calibration(...)",
+      "colour": "#5c6bc0",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"加载标定 JSON 文件\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"当前底盘默认文件\", \"current\"],\n                    [\"calib.json (麦轮)\", \"calib.json\"],\n                    [\"calib_diff.json (双轮AT8236)\", \"calib_diff.json\"],\n                    [\"calib_skid.json (四驱普通)\", \"calib_skid.json\"],\n                    [\"maze_calib.json (DRV8837迷宫)\", \"maze_calib.json\"]\n                ]), \"FILE\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#5c6bc0\");\n            this.setTooltip(\"从板载 Flash 读取指定 JSON 标定文件并立即应用到当前底盘\");\n        }",
+      "codegen": "const file = F(block, 'FILE', 'current');\n        if (file === 'current') {\n            return call('load_calibration', []);\n        }\n        return call('load_calibration', [\"'\" + file + \"'\"]);"
+    },
+    "bf_car_save_calib_file": {
+      "type": "bf_car_save_calib_file",
+      "role": "statement",
+      "api": "robot.save_calibration(...)",
+      "colour": "#5c6bc0",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"保存当前参数到 JSON 文件\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"当前底盘默认文件\", \"current\"],\n                    [\"calib.json (麦轮)\", \"calib.json\"],\n                    [\"calib_diff.json (双轮AT8236)\", \"calib_diff.json\"],\n                    [\"calib_skid.json (四驱普通)\", \"calib_skid.json\"],\n                    [\"maze_calib.json (DRV8837迷宫)\", \"maze_calib.json\"]\n                ]), \"FILE\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#5c6bc0\");\n            this.setTooltip(\"将当前运行中的轮周长、轮距、正反方向、陀螺仪系数等参数写入指定 JSON 持久化保存\");\n        }",
+      "codegen": "const file = F(block, 'FILE', 'current');\n        if (file === 'current') {\n            return call('save_calibration', []);\n        }\n        return call('save_calibration', [\"'\" + file + \"'\"]);"
+    },
+    "bf_car_config_keys": {
+      "type": "bf_car_config_keys",
+      "role": "statement",
+      "api": "robot.configKeys(...)",
+      "colour": "#4a90e2",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"⌨ 配置按键方案\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"迷宫 5 键 (KEY1~KEY5 = IO35~39)\", \"maze\"],\n                    [\"标准 3 键 (KEY1~KEY3 = IO35~37)\", \"at8236\"]\n                ]), \"PRESET\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4a90e2\");\n            this.setTooltip(\"迷宫车切换为 5 按键 (IO35/36/37/38/39)，四驱寻迹底盘保持 3 按键 (不占用 IO38/39)\");\n        }",
+      "codegen": "const preset = F(block, 'PRESET', 'maze');\n        return call('configKeys', [\"preset='\" + preset + \"'\"]);"
+    },
+    "bf_car_key_is_event": {
+      "type": "bf_car_key_is_event",
+      "role": "value",
+      "api": "robot.key_poll_event(...)",
+      "colour": "#4a90e2",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"板载按键\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"KEY1(IO35)\", \"1\"], [\"KEY2(IO36)\", \"2\"], [\"KEY3(IO37)\", \"3\"],\n                    [\"KEY4(IO38)\", \"4\"], [\"KEY5(IO39)\", \"5\"]\n                ]), \"KEY\")\n                .appendField(\"发生\")\n                .appendField(new Blockly.FieldDropdown([[\"单击\", \"single\"], [\"双击\", \"double\"], [\"长按\", \"long\"]]), \"EVENT\");\n            this.setOutput(true, 'Boolean');\n            this.setColour(\"#4a90e2\");\n            this.setTooltip(\"检测指定按键 (KEY1~KEY5) 是否发生了单击、双击或长按状态机事件\");\n        }",
+      "codegen": "const key = F(block, 'KEY', '1');\n        const evt = F(block, 'EVENT', 'single');\n        return value('key_poll_event', [key, \"'\" + evt + \"'\"]);"
+    },
+    "bf_car_key_pressed": {
+      "type": "bf_car_key_pressed",
+      "role": "value",
+      "api": "robot.key_is_pressed(...)",
+      "colour": "#4a90e2",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"板载按键\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"KEY1(IO35)\", \"1\"], [\"KEY2(IO36)\", \"2\"], [\"KEY3(IO37)\", \"3\"],\n                    [\"KEY4(IO38)\", \"4\"], [\"KEY5(IO39)\", \"5\"]\n                ]), \"KEY\")\n                .appendField(\"被按下?\");\n            this.setOutput(true, 'Boolean');\n            this.setColour(\"#4a90e2\");\n            this.setTooltip(\"检测指定按键 (KEY1~KEY5 = IO35~39) 当前是否处于按下电平\");\n        }",
+      "codegen": "const key = F(block, 'KEY', '1');\n        return value('key_is_pressed', [key]);"
+    },
+    "bf_car_any_key_pressed": {
+      "type": "bf_car_any_key_pressed",
+      "role": "value",
+      "api": "robot.any_key_pressed(...)",
+      "colour": "#4a90e2",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"任意板载按键被按下?\");\n            this.setOutput(true, 'Boolean');\n            this.setColour(\"#4a90e2\");\n            this.setTooltip(\"检测是否有任意板载按键被按下 (常用于急停保护)\");\n        }",
+      "codegen": "return value('any_key_pressed', []);"
+    },
+    "bf_car_wait_key_press": {
+      "type": "bf_car_wait_key_press",
+      "role": "statement",
+      "api": "robot.wait_press(...)",
+      "colour": "#4a90e2",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"等待板载按键\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"KEY1(IO35)\", \"1\"], [\"KEY2(IO36)\", \"2\"], [\"KEY3(IO37)\", \"3\"],\n                    [\"KEY4(IO38)\", \"4\"], [\"KEY5(IO39)\", \"5\"], [\"任意按键\", \"0\"]\n                ]), \"KEY\")\n                .appendField(\"被按下\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4a90e2\");\n            this.setTooltip(\"阻塞程序，直到按下指定按键 (KEY1~KEY5) 后继续执行\");\n        }",
+      "codegen": "const key = F(block, 'KEY', '1');\n        return call('wait_press', [key]);"
+    },
+    "bf_car_rgb_preset": {
+      "type": "bf_car_rgb_preset",
+      "role": "statement",
+      "api": "robot.set_preset(...)",
+      "colour": "#4a90e2",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"板载RGB 设为颜色\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"红色\", \"red\"], [\"绿色\", \"green\"], [\"蓝色\", \"blue\"],\n                    [\"黄色\", \"yellow\"], [\"青色\", \"cyan\"], [\"紫色\", \"purple\"],\n                    [\"白色\", \"white\"], [\"关闭(灭)\", \"off\"]\n                ]), \"COLOR\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4a90e2\");\n        }",
+      "codegen": "const color = F(block, 'COLOR', 'red');\n        return call('set_preset', [\"'\" + color + \"'\"]);"
+    },
+    "bf_car_set_rgb_color": {
+      "type": "bf_car_set_rgb_color",
+      "role": "statement",
+      "api": "robot.set_rgb_color(...)",
+      "colour": "#4a90e2",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"板载RGB 自定义\");\n            this.appendValueInput(\"R\").setCheck('Number').appendField(\"红\");\n            this.appendValueInput(\"G\").setCheck('Number').appendField(\"绿\");\n            this.appendValueInput(\"B\").setCheck('Number').appendField(\"蓝\");\n            this.appendValueInput(\"BRIGHTNESS\").setCheck('Number').appendField(\"亮度(%)\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4a90e2\");\n        }",
+      "codegen": "const r = V(block, 'R', 255);\n        const g = V(block, 'G', 0);\n        const b = V(block, 'B', 0);\n        const br = V(block, 'BRIGHTNESS', 20);\n        return call('set_rgb_color', [r, g, b, br]);"
+    },
+    "bf_car_rgb_celebrate": {
+      "type": "bf_car_rgb_celebrate",
+      "role": "statement",
+      "api": "robot.rgb_celebrate(...)",
+      "colour": "#4a90e2",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"板载RGB 播放欢呼庆祝灯效\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4a90e2\");\n        }",
+      "codegen": "return call('rgb_celebrate', []);"
+    },
+    "bf_car_play_preset_tone": {
+      "type": "bf_car_play_preset_tone",
+      "role": "statement",
+      "api": "robot.play_preset_tone(...)",
+      "colour": "#4a90e2",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"蜂鸣器 播放提示音\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"开机成功音\", \"success\"],\n                    [\"按键确认音\", \"confirm\"],\n                    [\"紧急警报音\", \"alarm\"],\n                    [\"欢呼旋律\", \"celebrate\"]\n                ]), \"TONE\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4a90e2\");\n        }",
+      "codegen": "const tone = F(block, 'TONE', 'success');\n        return call('play_preset_tone', [\"'\" + tone + \"'\"]);"
+    },
+    "bf_car_play_tone": {
+      "type": "bf_car_play_tone",
+      "role": "statement",
+      "api": "robot.playTone(...)",
+      "colour": "#4a90e2",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"蜂鸣器 自定义发声\");\n            this.appendValueInput(\"FREQ\").setCheck('Number').appendField(\"频率(Hz)\");\n            this.appendValueInput(\"DURATION\").setCheck('Number').appendField(\"时长(ms)\");\n            this.appendValueInput(\"COUNT\").setCheck('Number').appendField(\"次数\");\n            this.appendValueInput(\"INTERVAL\").setCheck('Number').appendField(\"间隔(ms)\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4a90e2\");\n        }",
+      "codegen": "const freq = V(block, 'FREQ', 1000);\n        const duration = V(block, 'DURATION', 100);\n        const count = V(block, 'COUNT', 1);\n        const interval = V(block, 'INTERVAL', 50);\n        return call('playTone', [freq, duration, count, interval]);"
+    },
+    "bf_car_get_battery_voltage": {
+      "type": "bf_car_get_battery_voltage",
+      "role": "value",
+      "api": "robot.getBatteryVoltage(...)",
+      "colour": "#4a90e2",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"读取电源动力电池电压 (V)\");\n            this.setOutput(true, 'Number');\n            this.setColour(\"#4a90e2\");\n        }",
+      "codegen": "return value('getBatteryVoltage', []);"
+    },
+    "bf_car_enable_battery_guard": {
+      "type": "bf_car_enable_battery_guard",
+      "role": "statement",
+      "api": "robot.enable_battery_guard(...)",
+      "colour": "#4a90e2",
+      "categoryId": "01-system",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"启动低电量自动报警守护\");\n            this.appendValueInput(\"VOLTAGE\").setCheck('Number').appendField(\"阈值电压(V)\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4a90e2\");\n            this.setTooltip(\"当电池电压低于设定阈值时自动声光报警并切断动力，防止锂电池过放损坏\");\n        }",
+      "codegen": "const v = V(block, 'VOLTAGE', 6.8);\n        return call('enable_battery_guard', ['threshold_v=' + v]);"
+    },
+    "bf_car_diff_straight": {
+      "type": "bf_car_diff_straight",
+      "role": "statement",
+      "api": "robot.diffStraight(...)",
+      "colour": "#4caf50",
+      "categoryId": "02-diff",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"双轮直行 速度(%)\");\n            this.appendValueInput(\"SPEED\").setCheck('Number');\n            this.appendDummyInput().appendField(\"(正前负后)\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4caf50\");\n        }",
+      "codegen": "const speed = V(block, 'SPEED', 50);\n        return call('diffStraight', [speed]);"
+    },
+    "bf_car_diff_straight_dist": {
+      "type": "bf_car_diff_straight_dist",
+      "role": "statement",
+      "api": "robot.diffStraightDistance(...)",
+      "colour": "#4caf50",
+      "categoryId": "02-diff",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"双轮定距行驶 速度(%)\");\n            this.appendValueInput(\"SPEED\").setCheck('Number');\n            this.appendValueInput(\"DISTANCE\").setCheck('Number').appendField(\"距离(mm)\");\n            this.appendDummyInput()\n                .appendField(\"高精闭环\")\n                .appendField(new Blockly.FieldDropdown([[\"开启\", \"True\"], [\"关闭\", \"False\"]]), \"CLOSED\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4caf50\");\n        }",
+      "codegen": "const speed = V(block, 'SPEED', 50);\n        const dist = V(block, 'DISTANCE', 100);\n        const closed = F(block, 'CLOSED', 'True');\n        return call('diffStraightDistance', [speed, dist, closed]);"
+    },
+    "bf_car_diff_drive": {
+      "type": "bf_car_diff_drive",
+      "role": "statement",
+      "api": "robot.diffDrive(...)",
+      "colour": "#4caf50",
+      "categoryId": "02-diff",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"双轮差速转弯 左轮速度(%)\");\n            this.appendValueInput(\"LEFT\").setCheck('Number');\n            this.appendValueInput(\"RIGHT\").setCheck('Number').appendField(\"右轮速度(%)\");\n            this.appendDummyInput()\n                .appendField(\"航向锁\")\n                .appendField(new Blockly.FieldDropdown([[\"关闭\", \"False\"], [\"开启\", \"True\"]]), \"LOCK\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4caf50\");\n        }",
+      "codegen": "const left = V(block, 'LEFT', 50);\n        const right = V(block, 'RIGHT', 50);\n        const lock = F(block, 'LOCK', 'False');\n        return call('diffDrive', [left, right, lock]);"
+    },
+    "bf_car_diff_spin": {
+      "type": "bf_car_diff_spin",
+      "role": "statement",
+      "api": "robot.diffSpin(...)",
+      "colour": "#4caf50",
+      "categoryId": "02-diff",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"双轮原地自转 速度(%)\");\n            this.appendValueInput(\"SPEED\").setCheck('Number');\n            this.appendValueInput(\"ANGLE\").setCheck('Number').appendField(\"旋转角度(°)\");\n            this.appendDummyInput()\n                .appendField(\"闭环\")\n                .appendField(new Blockly.FieldDropdown([[\"开启\", \"True\"], [\"关闭\", \"False\"]]), \"CLOSED\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4caf50\");\n        }",
+      "codegen": "const speed = V(block, 'SPEED', 30);\n        const angle = V(block, 'ANGLE', 90);\n        const closed = F(block, 'CLOSED', 'True');\n        return call('diffSpin', [angle, speed, closed]);"
+    },
+    "bf_car_diff_spin_continuous": {
+      "type": "bf_car_diff_spin_continuous",
+      "role": "statement",
+      "api": "robot.diffSpinContinuous(...)",
+      "colour": "#4caf50",
+      "categoryId": "02-diff",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"双轮持续自转 速度(%)\");\n            this.appendValueInput(\"SPEED\").setCheck('Number');\n            this.appendDummyInput()\n                .appendField(\"方向\")\n                .appendField(new Blockly.FieldDropdown([[\"顺时针(右转)\", \"1\"], [\"逆时针(左转)\", \"-1\"]]), \"DIR\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4caf50\");\n        }",
+      "codegen": "const speed = V(block, 'SPEED', 40);\n        const dir = F(block, 'DIR', '1');\n        return call('diffSpinContinuous', [speed, dir]);"
+    },
+    "bf_car_diff_stop": {
+      "type": "bf_car_diff_stop",
+      "role": "statement",
+      "api": "robot.diffStop(...)",
+      "colour": "#4caf50",
+      "categoryId": "02-diff",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"双轮停止行驶\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4caf50\");\n        }",
+      "codegen": "return call('diffStop', []);"
+    },
+    "bf_car_diff_stop_mode": {
+      "type": "bf_car_diff_stop_mode",
+      "role": "statement",
+      "api": "robot.setStopMode(...)",
+      "colour": "#4caf50",
+      "categoryId": "02-diff",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"设置双轮停止模式为\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"刹车制动 (Brake)\", \"brake\"],\n                    [\"自由滑行 (Coast)\", \"coast\"]\n                ]), \"MODE\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4caf50\");\n            this.setTooltip(\"同时适配 AT8236 与 DRV8837：设置停止时是抱闸刹车还是高阻滑行\");\n        }",
+      "codegen": "const mode = F(block, 'MODE', 'brake');\n        return call('setStopMode', [\"'\" + mode + \"'\"]);"
+    },
+    "bf_car_diff_drive_heading": {
+      "type": "bf_car_diff_drive_heading",
+      "role": "statement",
+      "api": "robot.drive_heading(...)",
+      "colour": "#4caf50",
+      "categoryId": "02-diff",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"双轮锁定航向直行 速度(%)\");\n            this.appendValueInput(\"SPEED\").setCheck('Number');\n            this.appendValueInput(\"ANGLE\").setCheck('Number').appendField(\"目标航向角(°)\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4caf50\");\n            this.setTooltip(\"单步航向闭环纠偏直行（适合主循环迷宫/巡航调用，同时适配 AT8236 与 DRV8837）\");\n        }",
+      "codegen": "const spd = V(block, 'SPEED', 50);\n        const angle = V(block, 'ANGLE', 0);\n        return call('drive_heading', [spd, 'target_deg=' + angle]);"
+    },
+    "bf_car_diff_turn_to": {
+      "type": "bf_car_diff_turn_to",
+      "role": "statement",
+      "api": "robot.turn_to(...)",
+      "colour": "#4caf50",
+      "categoryId": "02-diff",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"双轮闭环转向到绝对角度(°)\");\n            this.appendValueInput(\"ANGLE\").setCheck('Number');\n            this.appendValueInput(\"SPEED\").setCheck('Number').appendField(\"速度(%)\");\n            this.appendValueInput(\"TOL\").setCheck('Number').appendField(\"容差(°)\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4caf50\");\n            this.setTooltip(\"通过 MPU6050 闭环旋转到指定绝对航向角度并刹车定位\");\n        }",
+      "codegen": "const angle = V(block, 'ANGLE', 90);\n        const spd = V(block, 'SPEED', 35);\n        const tol = V(block, 'TOL', 1.5);\n        return call('turn_to', [angle, 'speed_pct=' + spd, 'tol_deg=' + tol]);"
+    },
+    "bf_car_set_deadzone_comp": {
+      "type": "bf_car_set_deadzone_comp",
+      "role": "statement",
+      "api": "robot.setDeadzoneComp(...)",
+      "colour": "#4caf50",
+      "categoryId": "02-diff",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"双轮死区动力补偿\");\n            this.appendValueInput(\"LEFT\").setCheck('Number').appendField(\"左轮\");\n            this.appendValueInput(\"RIGHT\").setCheck('Number').appendField(\"右轮\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4caf50\");\n        }",
+      "codegen": "const left = V(block, 'LEFT', 0);\n        const right = V(block, 'RIGHT', 0);\n        return call('setDeadzoneComp', [left, right]);"
+    },
+    "bf_car_init_chassis": {
+      "type": "bf_car_init_chassis",
+      "role": "statement",
+      "api": "robot.configChassisGeometry(...)",
+      "colour": "#4caf50",
+      "categoryId": "02-diff",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"双轮底盘几何配置\");\n            this.appendValueInput(\"TRACK\").setCheck('Number').appendField(\"轮距(mm)\");\n            this.appendValueInput(\"CIRC\").setCheck('Number').appendField(\"轮面周长(mm)\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#4caf50\");\n        }",
+      "codegen": "const track = V(block, 'TRACK', 160);\n        const circ = V(block, 'CIRC', 300);\n        return call('configChassisGeometry', ['wheel_circumference=' + circ, 'wheel_track=' + track, \"chassis_type='diff'\"]);"
+    },
+    "bf_car_skid_straight": {
+      "type": "bf_car_skid_straight",
+      "role": "statement",
+      "api": "robot.skidStraight(...)",
+      "colour": "#ff9800",
+      "categoryId": "03-skid",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"四驱直行 速度(%)\");\n            this.appendValueInput(\"SPEED\").setCheck('Number');\n            this.appendDummyInput().appendField(\"(正前负后)\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#ff9800\");\n        }",
+      "codegen": "const speed = V(block, 'SPEED', 50);\n        return call('skidStraight', [speed]);"
+    },
+    "bf_car_skid_straight_dist": {
+      "type": "bf_car_skid_straight_dist",
+      "role": "statement",
+      "api": "robot.skidStraightDistance(...)",
+      "colour": "#ff9800",
+      "categoryId": "03-skid",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"四驱定距行驶 速度(%)\");\n            this.appendValueInput(\"SPEED\").setCheck('Number');\n            this.appendValueInput(\"DISTANCE\").setCheck('Number').appendField(\"距离(mm)\");\n            this.appendDummyInput()\n                .appendField(\"高精闭环\")\n                .appendField(new Blockly.FieldDropdown([[\"开启\", \"True\"], [\"关闭\", \"False\"]]), \"CLOSED\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#ff9800\");\n        }",
+      "codegen": "const speed = V(block, 'SPEED', 50);\n        const dist = V(block, 'DISTANCE', 100);\n        const closed = F(block, 'CLOSED', 'True');\n        return call('skidStraightDistance', [speed, dist, closed]);"
+    },
+    "bf_car_skid_drive": {
+      "type": "bf_car_skid_drive",
+      "role": "statement",
+      "api": "robot.skidDrive(...)",
+      "colour": "#ff9800",
+      "categoryId": "03-skid",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"四驱差速转弯 左侧速度(%)\");\n            this.appendValueInput(\"LEFT\").setCheck('Number');\n            this.appendValueInput(\"RIGHT\").setCheck('Number').appendField(\"右侧速度(%)\");\n            this.appendDummyInput()\n                .appendField(\"航向锁\")\n                .appendField(new Blockly.FieldDropdown([[\"关闭\", \"False\"], [\"开启\", \"True\"]]), \"LOCK\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#ff9800\");\n        }",
+      "codegen": "const left = V(block, 'LEFT', 50);\n        const right = V(block, 'RIGHT', 50);\n        const lock = F(block, 'LOCK', 'False');\n        return call('skidDrive', [left, right, lock]);"
+    },
+    "bf_car_skid_spin": {
+      "type": "bf_car_skid_spin",
+      "role": "statement",
+      "api": "robot.skidSpin(...)",
+      "colour": "#ff9800",
+      "categoryId": "03-skid",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"四驱原地自转 速度(%)\");\n            this.appendValueInput(\"SPEED\").setCheck('Number');\n            this.appendValueInput(\"ANGLE\").setCheck('Number').appendField(\"旋转角度(°)\");\n            this.appendDummyInput()\n                .appendField(\"闭环\")\n                .appendField(new Blockly.FieldDropdown([[\"开启\", \"True\"], [\"关闭\", \"False\"]]), \"CLOSED\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#ff9800\");\n        }",
+      "codegen": "const speed = V(block, 'SPEED', 30);\n        const angle = V(block, 'ANGLE', 90);\n        const closed = F(block, 'CLOSED', 'True');\n        return call('skidSpin', [angle, speed, closed]);"
+    },
+    "bf_car_skid_spin_continuous": {
+      "type": "bf_car_skid_spin_continuous",
+      "role": "statement",
+      "api": "robot.skidSpinContinuous(...)",
+      "colour": "#ff9800",
+      "categoryId": "03-skid",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"四驱持续自转 速度(%)\");\n            this.appendValueInput(\"SPEED\").setCheck('Number');\n            this.appendDummyInput()\n                .appendField(\"方向\")\n                .appendField(new Blockly.FieldDropdown([[\"顺时针(右转)\", \"1\"], [\"逆时针(左转)\", \"-1\"]]), \"DIR\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#ff9800\");\n        }",
+      "codegen": "const speed = V(block, 'SPEED', 40);\n        const dir = F(block, 'DIR', '1');\n        return call('skidSpinContinuous', [speed, dir]);"
+    },
+    "bf_car_skid_stop": {
+      "type": "bf_car_skid_stop",
+      "role": "statement",
+      "api": "robot.skidStop(...)",
+      "colour": "#ff9800",
+      "categoryId": "03-skid",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"四驱全部停止\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#ff9800\");\n        }",
+      "codegen": "return call('skidStop', []);"
+    },
+    "bf_car_mecanum_move": {
+      "type": "bf_car_mecanum_move",
+      "role": "statement",
+      "api": "robot.mecanumMove(...)",
+      "colour": "#00bcd4",
+      "categoryId": "04-mecanum",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"麦轮平移 方向\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"前进\", \"前进\"], [\"后退\", \"后退\"],\n                    [\"左平移\", \"左平移\"], [\"右平移\", \"右平移\"],\n                    [\"左前\", \"左前\"], [\"右前\", \"右前\"],\n                    [\"左后\", \"左后\"], [\"右后\", \"右后\"]\n                ]), \"DIR\")\n                .appendField(\"速度(%)\");\n            this.appendValueInput(\"SPEED\").setCheck('Number');\n            this.appendDummyInput()\n                .appendField(\"航向死锁\")\n                .appendField(new Blockly.FieldDropdown([[\"开启\", \"True\"], [\"关闭\", \"False\"]]), \"CLOSED\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#00bcd4\");\n        }",
+      "codegen": "const dir = F(block, 'DIR', '前进');\n        const speed = V(block, 'SPEED', 50);\n        const closed = F(block, 'CLOSED', 'True');\n        return call('mecanumMove', [\"'\" + dir + \"'\", speed, closed]);"
+    },
+    "bf_car_mecanum_move_dist": {
+      "type": "bf_car_mecanum_move_dist",
+      "role": "statement",
+      "api": "robot.mecanumMoveDistance(...)",
+      "colour": "#00bcd4",
+      "categoryId": "04-mecanum",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"麦轮全向定距 方向\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"前进\", \"前进\"], [\"后退\", \"后退\"],\n                    [\"左平移\", \"左平移\"], [\"右平移\", \"右平移\"],\n                    [\"左前\", \"左前\"], [\"右前\", \"右前\"],\n                    [\"左后\", \"左后\"], [\"右后\", \"右后\"]\n                ]), \"DIR\")\n                .appendField(\"速度(%)\");\n            this.appendValueInput(\"SPEED\").setCheck('Number');\n            this.appendValueInput(\"DISTANCE\").setCheck('Number').appendField(\"距离(mm)\");\n            this.appendDummyInput()\n                .appendField(\"高精闭环\")\n                .appendField(new Blockly.FieldDropdown([[\"开启\", \"True\"], [\"关闭\", \"False\"]]), \"CLOSED\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#00bcd4\");\n        }",
+      "codegen": "const dir = F(block, 'DIR', '前进');\n        const speed = V(block, 'SPEED', 50);\n        const dist = V(block, 'DISTANCE', 100);\n        const closed = F(block, 'CLOSED', 'True');\n        return call('mecanumMoveDistance', [\"'\" + dir + \"'\", speed, dist, closed]);"
+    },
+    "bf_car_mecanum_spin": {
+      "type": "bf_car_mecanum_spin",
+      "role": "statement",
+      "api": "robot.mecanumSpin(...)",
+      "colour": "#00bcd4",
+      "categoryId": "04-mecanum",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"麦轮原地自转 速度(%)\");\n            this.appendValueInput(\"SPEED\").setCheck('Number');\n            this.appendValueInput(\"ANGLE\").setCheck('Number').appendField(\"旋转角度(°)\");\n            this.appendDummyInput()\n                .appendField(\"闭环\")\n                .appendField(new Blockly.FieldDropdown([[\"开启\", \"True\"], [\"关闭\", \"False\"]]), \"CLOSED\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#00bcd4\");\n        }",
+      "codegen": "const speed = V(block, 'SPEED', 30);\n        const angle = V(block, 'ANGLE', 90);\n        const closed = F(block, 'CLOSED', 'True');\n        return call('mecanumSpin', [angle, speed, closed]);"
+    },
+    "bf_car_mecanum_spin_continuous": {
+      "type": "bf_car_mecanum_spin_continuous",
+      "role": "statement",
+      "api": "robot.mecanumSpinContinuous(...)",
+      "colour": "#00bcd4",
+      "categoryId": "04-mecanum",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"麦轮持续自转 速度(%)\");\n            this.appendValueInput(\"SPEED\").setCheck('Number');\n            this.appendDummyInput()\n                .appendField(\"方向\")\n                .appendField(new Blockly.FieldDropdown([[\"顺时针(右转)\", \"1\"], [\"逆时针(左转)\", \"-1\"]]), \"DIR\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#00bcd4\");\n        }",
+      "codegen": "const speed = V(block, 'SPEED', 40);\n        const dir = F(block, 'DIR', '1');\n        return call('mecanumSpinContinuous', [speed, dir]);"
+    },
+    "bf_car_mecanum_vector": {
+      "type": "bf_car_mecanum_vector",
+      "role": "statement",
+      "api": "robot.mecanumVectorMove(...)",
+      "colour": "#00bcd4",
+      "categoryId": "04-mecanum",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"麦轮全向矢量运动 前后(%)\");\n            this.appendValueInput(\"VY\").setCheck('Number');\n            this.appendValueInput(\"VX\").setCheck('Number').appendField(\"左右(%)\");\n            this.appendValueInput(\"VW\").setCheck('Number').appendField(\"自转角速度(%)\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#00bcd4\");\n        }",
+      "codegen": "const vy = V(block, 'VY', 0);\n        const vx = V(block, 'VX', 0);\n        const vw = V(block, 'VW', 0);\n        return call('mecanumVectorMove', [vy, vx, vw]);"
+    },
+    "bf_car_mecanum_set_accel": {
+      "type": "bf_car_mecanum_set_accel",
+      "role": "statement",
+      "api": "robot.setMecanumAccel(...)",
+      "colour": "#00bcd4",
+      "categoryId": "04-mecanum",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"设置麦轮平稳加速度\");\n            this.appendValueInput(\"ACCEL\").setCheck('Number');\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#00bcd4\");\n        }",
+      "codegen": "const accel = V(block, 'ACCEL', 8);\n        return call('setMecanumAccel', [accel]);"
+    },
+    "bf_car_mecanum_all_stop": {
+      "type": "bf_car_mecanum_all_stop",
+      "role": "statement",
+      "api": "robot.mecanumAllStop(...)",
+      "colour": "#00bcd4",
+      "categoryId": "04-mecanum",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"麦轮全部停止\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#00bcd4\");\n        }",
+      "codegen": "return call('mecanumAllStop', []);"
+    },
+    "bf_car_init_mpu6050": {
+      "type": "bf_car_init_mpu6050",
+      "role": "statement",
+      "api": "robot.initMPU6050(...)",
+      "colour": "#9c27b0",
+      "categoryId": "06-imu",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"初始化 MPU6050 陀螺仪\")\n                .appendField(new Blockly.FieldDropdown([[\"I2C0\", \"0\"], [\"I2C1\", \"1\"]]), \"I2C_ID\");\n            this.appendValueInput(\"SDA\").setCheck('Number').appendField(\"SDA\");\n            this.appendValueInput(\"SCL\").setCheck('Number').appendField(\"SCL\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#9c27b0\");\n            this.setTooltip(\"初始化六轴姿态传感器 MPU6050 并指定 I2C 总线与引脚\");\n        }",
+      "codegen": "const i2c_id = F(block, 'I2C_ID', '0');\n        const sda = V(block, 'SDA', 20);\n        const scl = V(block, 'SCL', 19);\n        return call('initMPU6050', ['sda=' + sda, 'scl=' + scl, 'i2c_id=' + i2c_id]);"
+    },
+    "bf_car_set_gyro_scale": {
+      "type": "bf_car_set_gyro_scale",
+      "role": "statement",
+      "api": "robot.setGyroScaleFactor(...)",
+      "colour": "#9c27b0",
+      "categoryId": "06-imu",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"设置陀螺仪比例系数 (Scale Factor)\");\n            this.appendValueInput(\"FACTOR\").setCheck('Number');\n            this.appendDummyInput()\n                .appendField(\"保存\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"仅本次生效\", \"none\"],\n                    [\"保存到当前底盘JSON\", \"current\"],\n                    [\"calib_diff.json\", \"calib_diff.json\"],\n                    [\"calib.json\", \"calib.json\"],\n                    [\"calib_skid.json\", \"calib_skid.json\"],\n                    [\"maze_calib.json\", \"maze_calib.json\"]\n                ]), \"SAVE_TARGET\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#9c27b0\");\n            this.setTooltip(\"设置不同车子/不同陀螺仪对应的物理标度系数，可选持久化保存到 JSON\");\n        }",
+      "codegen": "const factor = V(block, 'FACTOR', 1.0091);\n        const target = F(block, 'SAVE_TARGET', 'none');\n        if (target === 'none') {\n            return call('setGyroScaleFactor', [factor, 'save=False']);\n        }\n        if (target === 'current') {\n            return call('setGyroScaleFactor', [factor, 'save=True']);\n        }\n        return call('setGyroScaleFactor', [factor, 'save=True', \"calib_file='\" + target + \"'\"]);"
+    },
+    "bf_car_get_gyro_scale": {
+      "type": "bf_car_get_gyro_scale",
+      "role": "value",
+      "api": "robot.getGyroScaleFactor(...)",
+      "colour": "#9c27b0",
+      "categoryId": "06-imu",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"获取当前陀螺仪比例系数\");\n            this.setOutput(true, 'Number');\n            this.setColour(\"#9c27b0\");\n        }",
+      "codegen": "return value('getGyroScaleFactor', []);"
+    },
+    "bf_car_calib_gyro_interactive": {
+      "type": "bf_car_calib_gyro_interactive",
+      "role": "statement",
+      "api": "robot.calibrateGyroScaleInteractive(...)",
+      "colour": "#7b1fa2",
+      "categoryId": "06-imu",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"调试校准 交互式陀螺仪校准 · 绑定小车/驱动轮\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"跟随前置初始化 (前方已Init)\", \"current\"],\n                    [\"双轮差速 AT8236 (左M2右M1)\", \"diff\"],\n                    [\"迷宫双轮 DRV8837 (IO5-6/16-17)\", \"maze\"],\n                    [\"四轮麦轮 AT8236 (M1~M4)\", \"mecanum\"],\n                    [\"四轮普通 AT8236 (M1~M4)\", \"skid\"]\n                ]), \"CHASSIS\")\n                .appendField(\"模式\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"全矩阵 (±90/±180/±360°)\", \"full\"],\n                    [\"快速整圈 (±360°)\", \"quick\"]\n                ]), \"MODE\");\n            this.appendValueInput(\"ROUNDS\").setCheck('Number').appendField(\"轮数(0=多轮)\");\n            this.appendDummyInput()\n                .appendField(\"I2C\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"自动匹配车型(AT:20/19·迷宫:2/1)\", \"auto\"],\n                    [\"自定义 I2C0\", \"0\"],\n                    [\"自定义 I2C1\", \"1\"]\n                ]), \"I2C_ID\");\n            this.appendValueInput(\"SDA\").setCheck('Number').appendField(\"SDA\");\n            this.appendValueInput(\"SCL\").setCheck('Number').appendField(\"SCL\");\n            this.appendDummyInput()\n                .appendField(\"按键\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"自动匹配车型(AT:35/37·迷宫:38/39)\", \"auto\"],\n                    [\"自定义确认/取消IO\", \"custom\"]\n                ]), \"KEY_MODE\");\n            this.appendValueInput(\"OK_PIN\").setCheck('Number').appendField(\"确认IO\");\n            this.appendValueInput(\"CANCEL_PIN\").setCheck('Number').appendField(\"取消IO\");\n            this.appendDummyInput()\n                .appendField(\"保存至\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"自动匹配当前车型JSON\", \"current\"],\n                    [\"calib_diff.json\", \"calib_diff.json\"],\n                    [\"calib.json\", \"calib.json\"],\n                    [\"calib_skid.json\", \"calib_skid.json\"],\n                    [\"maze_calib.json\", \"maze_calib.json\"]\n                ]), \"TARGET_FILE\");\n            this.setInputsInline(false);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#7b1fa2\");\n            this.setTooltip(\"可单独拖出直接转轮校准：绑定车型/驱动轮后自动匹配轮位、I2C 与确认取消按键，按迷宫 OLS 6位小数拟合并累计存档到 *_gyro_runs.json\");\n        }",
+      "codegen": "const chassis = F(block, 'CHASSIS', 'current');\n        const mode = F(block, 'MODE', 'full');\n        const rounds = V(block, 'ROUNDS', 1);\n        const i2c_id = F(block, 'I2C_ID', 'auto');\n        const sda = V(block, 'SDA', 20);\n        const scl = V(block, 'SCL', 19);\n        const key_mode = F(block, 'KEY_MODE', 'auto');\n        const ok_pin = V(block, 'OK_PIN', 35);\n        const cancel_pin = V(block, 'CANCEL_PIN', 37);\n        const target = F(block, 'TARGET_FILE', 'current');\n        const args = [\n            \"mode='\" + mode + \"'\",\n            'rounds=' + rounds,\n        ];\n        if (chassis !== 'current') {\n            args.push(\"chassis='\" + chassis + \"'\");\n        }\n        if (i2c_id !== 'auto') {\n            args.push('i2c_id=' + i2c_id);\n            args.push('sda=' + sda);\n            args.push('scl=' + scl);\n        }\n        if (key_mode === 'custom') {\n            args.push('key_ok_pin=' + ok_pin);\n            args.push('key_cancel_pin=' + cancel_pin);\n        }\n        args.push('save=True');\n        if (target !== 'current') {\n            args.push(\"calib_file='\" + target + \"'\");\n        }\n        return call('calibrateGyroScaleInteractive', args);"
+    },
+    "bf_car_calib_gyro_calc": {
+      "type": "bf_car_calib_gyro_calc",
+      "role": "statement",
+      "api": "robot.calibrateGyroScaleFromAngle(...)",
+      "colour": "#7b1fa2",
+      "categoryId": "06-imu",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"调试校准 按实测角度换算陀螺仪系数 目标角(°)\");\n            this.appendValueInput(\"TARGET\").setCheck('Number');\n            this.appendValueInput(\"MEASURED\").setCheck('Number').appendField(\"实测角(°)\");\n            this.appendDummyInput()\n                .appendField(\"保存到\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"当前底盘默认JSON\", \"current\"],\n                    [\"calib_diff.json (AT8236双轮)\", \"calib_diff.json\"],\n                    [\"calib.json (AT8236麦轮)\", \"calib.json\"],\n                    [\"calib_skid.json (AT8236四轮)\", \"calib_skid.json\"],\n                    [\"maze_calib.json (DRV8837迷宫)\", \"maze_calib.json\"],\n                    [\"仅本次生效不保存\", \"none\"]\n                ]), \"SAVE_TARGET\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#7b1fa2\");\n            this.setTooltip(\"根据实际物理转角与陀螺仪实测角计算 6 位标度系数并直接保存到所选车型的 JSON 标定文件\");\n        }",
+      "codegen": "const tgt = V(block, 'TARGET', 360);\n        const meas = V(block, 'MEASURED', 356.8);\n        const target = F(block, 'SAVE_TARGET', 'current');\n        if (target === 'none') {\n            return call('calibrateGyroScaleFromAngle', [tgt, meas, 'save=False']);\n        }\n        if (target === 'current') {\n            return call('calibrateGyroScaleFromAngle', [tgt, meas, 'save=True']);\n        }\n        return call('calibrateGyroScaleFromAngle', [tgt, meas, 'save=True', \"calib_file='\" + target + \"'\"]);"
+    },
+    "bf_car_get_mpu6050_yaw": {
+      "type": "bf_car_get_mpu6050_yaw",
+      "role": "value",
+      "api": "robot.get_mpu6050_yaw(...)",
+      "colour": "#9c27b0",
+      "categoryId": "06-imu",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"读取航向偏航角 (Yaw Z)\")\n                .appendField(new Blockly.FieldDropdown([[\"-180° ~ 180°\", \"raw\"], [\"0° ~ 360°\", \"360\"]]), \"FORMAT\");\n            this.setOutput(true, 'Number');\n            this.setColour(\"#9c27b0\");\n        }",
+      "codegen": "const fmt = F(block, 'FORMAT', 'raw');\n        return value('get_mpu6050_yaw', [\"'\" + fmt + \"'\"]);"
+    },
+    "bf_car_reset_yaw": {
+      "type": "bf_car_reset_yaw",
+      "role": "statement",
+      "api": "robot.resetYaw(...)",
+      "colour": "#9c27b0",
+      "categoryId": "06-imu",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"重置航向偏航角 (Yaw) 为\");\n            this.appendValueInput(\"ANGLE\").setCheck('Number');\n            this.appendDummyInput().appendField(\"°\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#9c27b0\");\n            this.setTooltip(\"将当前车头朝向设为指定基准偏航角 (默认 0°)\");\n        }",
+      "codegen": "const angle = V(block, 'ANGLE', 0);\n        return call('resetYaw', [angle]);"
+    },
+    "bf_car_spin_to_angle": {
+      "type": "bf_car_spin_to_angle",
+      "role": "statement",
+      "api": "robot.spin_to_angle(...)",
+      "colour": "#9c27b0",
+      "categoryId": "06-imu",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"闭环自转到目标绝对角度\");\n            this.appendValueInput(\"ANGLE\").setCheck('Number').appendField(\"角度(°)\");\n            this.appendValueInput(\"SPEED\").setCheck('Number').appendField(\"速度(%)\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#9c27b0\");\n            this.setTooltip(\"陀螺仪高精度定角自转，到达目标角度自动反接制动刹停\");\n        }",
+      "codegen": "const angle = V(block, 'ANGLE', 90);\n        const spd = V(block, 'SPEED', 40);\n        return call('spin_to_angle', [angle, 'speed_pwm=' + spd + ' * 10']);"
+    },
+    "bf_car_drive_straight_heading": {
+      "type": "bf_car_drive_straight_heading",
+      "role": "statement",
+      "api": "robot.drive_straight_heading(...)",
+      "colour": "#9c27b0",
+      "categoryId": "06-imu",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"锁定当前航向直线巡航\");\n            this.appendValueInput(\"SPEED\").setCheck('Number').appendField(\"速度(%)\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#9c27b0\");\n            this.setTooltip(\"陀螺仪航向死锁抗偏直线巡航\");\n        }",
+      "codegen": "const spd = V(block, 'SPEED', 40);\n        return call('drive_straight_heading', [spd]);"
+    },
+    "bf_car_get_mpu6050_data": {
+      "type": "bf_car_get_mpu6050_data",
+      "role": "value",
+      "api": "(stmt)",
+      "colour": "#9c27b0",
+      "categoryId": "06-imu",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"读取姿态数据\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"X轴横滚角 (Roll)\", \"getAngleX\"],\n                    [\"Y轴俯仰角 (Pitch)\", \"getAngleY\"],\n                    [\"Z轴航向角 (Yaw)\", \"getAngleZ\"],\n                    [\"X轴角速度 (GyroX)\", \"getGyroX\"],\n                    [\"Y轴角速度 (GyroY)\", \"getGyroY\"],\n                    [\"Z轴角速度 (GyroZ)\", \"getGyroZ\"]\n                ]), \"TYPE\");\n            this.setOutput(true, 'Number');\n            this.setColour(\"#9c27b0\");\n        }",
+      "codegen": "const t = F(block, 'TYPE', 'getAngleZ');\n        return value(t, []);"
+    },
+    "bf_car_calibrate_mpu6050": {
+      "type": "bf_car_calibrate_mpu6050",
+      "role": "statement",
+      "api": "robot.calibrateMPU6050(...)",
+      "colour": "#9c27b0",
+      "categoryId": "06-imu",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"校准 MPU6050 陀螺仪零偏 (请保持小车静止)\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#9c27b0\");\n        }",
+      "codegen": "return call('calibrateMPU6050', []);"
+    },
+    "bf_car_update_mpu6050": {
+      "type": "bf_car_update_mpu6050",
+      "role": "statement",
+      "api": "robot.updateMPU6050(...)",
+      "colour": "#9c27b0",
+      "categoryId": "06-imu",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"更新 MPU6050 姿态数据\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#9c27b0\");\n        }",
+      "codegen": "return call('updateMPU6050', []);"
+    },
+    "bf_car_is_car_tilted": {
+      "type": "bf_car_is_car_tilted",
+      "role": "value",
+      "api": "robot.is_car_tilted(...)",
+      "colour": "#9c27b0",
+      "categoryId": "06-imu",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"车身是否发生倾倒翻车? (倾角>45°)\");\n            this.setOutput(true, 'Boolean');\n            this.setColour(\"#9c27b0\");\n        }",
+      "codegen": "return value('is_car_tilted', []);"
+    },
+    "bf_car_set_mpu6050_upside_down": {
+      "type": "bf_car_set_mpu6050_upside_down",
+      "role": "statement",
+      "api": "robot.setMPU6050UpsideDown(...)",
+      "colour": "#9c27b0",
+      "categoryId": "06-imu",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"设置 MPU6050 倒置安装\")\n                .appendField(new Blockly.FieldDropdown([[\"正常朝上\", \"False\"], [\"倒置安装\", \"True\"]]), \"MODE\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#9c27b0\");\n        }",
+      "codegen": "const mode = F(block, 'MODE', 'False');\n        return call('setMPU6050UpsideDown', [mode]);"
+    },
+    "bf_car_init_color_sensor": {
+      "type": "bf_car_init_color_sensor",
+      "role": "statement",
+      "api": "robot.initColorSensor(...)",
+      "colour": "#e91e63",
+      "categoryId": "07-color",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"初始化颜色传感器 (TCS34725)\");\n            this.appendValueInput(\"SDA\").setCheck('Number').appendField(\"SDA\");\n            this.appendValueInput(\"SCL\").setCheck('Number').appendField(\"SCL\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#e91e63\");\n            this.setTooltip(\"初始化 TCS34725 颜色传感器，自动载入白平衡校准文件\");\n        }",
+      "codegen": "const sda = V(block, 'SDA', 20);\n        const scl = V(block, 'SCL', 19);\n        return call('initColorSensor', ['sda=' + sda, 'scl=' + scl]);"
+    },
+    "bf_car_is_color": {
+      "type": "bf_car_is_color",
+      "role": "value",
+      "api": "robot.is_color(...)",
+      "colour": "#e91e63",
+      "categoryId": "07-color",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"识别到颜色是\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"红色\", \"红色\"],\n                    [\"绿色\", \"绿色\"],\n                    [\"蓝色\", \"蓝色\"],\n                    [\"黄色\", \"黄色\"],\n                    [\"白色\", \"白色\"],\n                    [\"黑色/暗态\", \"黑色\"],\n                    [\"橙色\", \"橙色\"],\n                    [\"紫色\", \"紫色\"],\n                    [\"青色\", \"青色\"]\n                ]), \"COLOR\")\n                .appendField(\"?\");\n            this.setOutput(true, 'Boolean');\n            this.setColour(\"#e91e63\");\n            this.setTooltip(\"检测当前传感器探测到的颜色是否匹配指定色彩\");\n        }",
+      "codegen": "const c = F(block, 'COLOR', '红色');\n        return value('is_color', [\"'\" + c + \"'\"]);"
+    },
+    "bf_car_get_color_name": {
+      "type": "bf_car_get_color_name",
+      "role": "value",
+      "api": "robot.get_color_name(...)",
+      "colour": "#e91e63",
+      "categoryId": "07-color",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"获取当前识别颜色名称 (语言:\")\n                .appendField(new Blockly.FieldDropdown([[\"中文\", \"cn\"], [\"英文\", \"en\"]]), \"LANG\")\n                .appendField(\")\");\n            this.setOutput(true, 'String');\n            this.setColour(\"#e91e63\");\n            this.setTooltip(\"返回当前识别到的色彩名称字符串 (例如 '红色' 或 'Red')\");\n        }",
+      "codegen": "const lang = F(block, 'LANG', 'cn');\n        return value('get_color_name', [\"lang='\" + lang + \"'\"]);"
+    },
+    "bf_car_get_color_param": {
+      "type": "bf_car_get_color_param",
+      "role": "value",
+      "api": "robot.get_color_param(...)",
+      "colour": "#e91e63",
+      "categoryId": "07-color",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"获取颜色参数\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"色相 (H: 0~360°)\", \"h\"],\n                    [\"饱和度 (S: 0~1.0)\", \"s\"],\n                    [\"明度 (V: 0~1.0)\", \"v\"],\n                    [\"红色分量 (R: 0~255)\", \"r\"],\n                    [\"绿色分量 (G: 0~255)\", \"g\"],\n                    [\"蓝色分量 (B: 0~255)\", \"b\"],\n                    [\"环境光强度 (Clear)\", \"c\"]\n                ]), \"PARAM\");\n            this.setOutput(true, 'Number');\n            this.setColour(\"#e91e63\");\n            this.setTooltip(\"读取色彩空间的各物理分量数值\");\n        }",
+      "codegen": "const p = F(block, 'PARAM', 'h');\n        return value('get_color_param', [\"'\" + p + \"'\"]);"
+    },
+    "bf_car_sync_color_to_rgb": {
+      "type": "bf_car_sync_color_to_rgb",
+      "role": "statement",
+      "api": "robot.sync_color_to_rgb(...)",
+      "colour": "#e91e63",
+      "categoryId": "07-color",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"将识别到的颜色同步显示到车身 RGB 灯\");\n            this.appendValueInput(\"BRIGHTNESS\").setCheck('Number').appendField(\"亮度(%)\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#e91e63\");\n            this.setTooltip(\"识别到什么颜色，车身板载 WS2812 RGB 氛围灯就同步点亮什么颜色\");\n        }",
+      "codegen": "const br = V(block, 'BRIGHTNESS', 20);\n        return call('sync_color_to_rgb', ['brightness=' + br + ' / 100.0']);"
+    },
+    "bf_car_calibrate_color_white": {
+      "type": "bf_car_calibrate_color_white",
+      "role": "statement",
+      "api": "robot.calibrate_color_white(...)",
+      "colour": "#e91e63",
+      "categoryId": "07-color",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"启动白平衡校准 (请将探头正对白纸)\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#e91e63\");\n            this.setTooltip(\"对白纸进行采样校正，自动计算增益并保存到配置文件\");\n        }",
+      "codegen": "return call('calibrate_color_white', []);"
+    },
+    "bf_car_teleop_pad_update": {
+      "type": "bf_car_teleop_pad_update",
+      "role": "statement",
+      "api": "(stmt)",
+      "colour": "#2196f3",
+      "categoryId": "08-radio",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"手柄遥控底盘 将手柄摇杆实时映射到\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"四轮麦轮全向底盘\", \"mecanum\"],\n                    [\"四轮普通驱动底盘\", \"skid\"],\n                    [\"双轮差速驱动底盘\", \"diff\"]\n                ]), \"CHASSIS_TYPE\");\n            this.appendValueInput(\"MAX_SPEED\").setCheck('Number').appendField(\"最高限速(%)\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#2196f3\");\n            this.setTooltip(\"放于主循环中：摇杆自动全向平移与自转，按键联动\");\n        }",
+      "codegen": "const chassis = F(block, 'CHASSIS_TYPE', 'mecanum');\n        const max_spd = V(block, 'MAX_SPEED', 60);\n        return 'robot.teleop_pad_update(ble, \"' + chassis + '\", ' + max_spd + ')\\n';"
+    },
+    "bf_car_ble_stick_init": {
+      "type": "bf_car_ble_stick_init",
+      "role": "statement",
+      "api": "(stmt)",
+      "colour": "#2196f3",
+      "categoryId": "08-radio",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"初始化连接蓝牙手柄 MAC\");\n            this.appendValueInput(\"MAC\").setCheck('String');\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#2196f3\");\n        }",
+      "codegen": "const mac = V(block, 'MAC', '\"16:00:00:00:03:86\"');\n        return 'print(\"[BLE] init...\")\\n' +\n            'ble.init()\\n' +\n            'print(\"[BLE] connecting:\", ' + mac + ')\\n' +\n            'ble.connect(' + mac + ', 5000)\\n' +\n            'print(\"[BLE] connected:\", ble.wait_connect(12000))\\n';"
+    },
+    "bf_car_ble_stick_connect_by_buttons": {
+      "type": "bf_car_ble_stick_connect_by_buttons",
+      "role": "statement",
+      "api": "(stmt)",
+      "colour": "#2196f3",
+      "categoryId": "08-radio",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"蓝牙手柄 按键组合广播配对连接\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#2196f3\");\n        }",
+      "codegen": "return 'print(\"[BLE] init...\")\\n' +\n            'ble.init()\\n' +\n            'print(\"[BLE] scanning by button mask...\")\\n' +\n            \"ble.scan_and_connect(['START', 'A'])\\n\" +\n            'print(\"[BLE] connected:\", ble.wait_connect(12000))\\n';"
+    },
+    "bf_car_ble_stick_is_connected": {
+      "type": "bf_car_ble_stick_is_connected",
+      "role": "value",
+      "api": "(stmt)",
+      "colour": "#2196f3",
+      "categoryId": "08-radio",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"蓝牙手柄是否已连接?\");\n            this.setOutput(true, 'Boolean');\n            this.setColour(\"#2196f3\");\n        }",
+      "codegen": "return ['ble.is_connected()', ATOMIC];"
+    },
+    "bf_car_ble_stick_button": {
+      "type": "bf_car_ble_stick_button",
+      "role": "value",
+      "api": "(stmt)",
+      "colour": "#2196f3",
+      "categoryId": "08-radio",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"手柄按键\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"A\", \"A\"], [\"B\", \"B\"], [\"X\", \"X\"], [\"Y\", \"Y\"],\n                    [\"L1\", \"L1\"], [\"R1\", \"R1\"], [\"L2\", \"L2\"], [\"R2\", \"R2\"],\n                    [\"SELECT\", \"SELECT\"], [\"START\", \"START\"]\n                ]), \"BUTTON\")\n                .appendField(\"被按下?\");\n            this.setOutput(true, 'Boolean');\n            this.setColour(\"#2196f3\");\n        }",
+      "codegen": "const btn = F(block, 'BUTTON', 'A');\n        return ['ble.button_state(\"' + btn + '\")', ATOMIC];"
+    },
+    "bf_car_ble_stick_analog": {
+      "type": "bf_car_ble_stick_analog",
+      "role": "value",
+      "api": "(stmt)",
+      "colour": "#2196f3",
+      "categoryId": "08-radio",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"读取手柄摇杆\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"左摇杆X (左右)\", \"LX\"],\n                    [\"左摇杆Y (前后)\", \"LY\"],\n                    [\"右摇杆X (自转)\", \"RX\"],\n                    [\"右摇杆Y\", \"RY\"]\n                ]), \"AXIS\");\n            this.setOutput(true, 'Number');\n            this.setColour(\"#2196f3\");\n        }",
+      "codegen": "const axis = F(block, 'AXIS', 'LX');\n        return ['ble.axis_value(\"' + axis + '\")', ATOMIC];"
+    },
+    "bf_car_espnow_init": {
+      "type": "bf_car_espnow_init",
+      "role": "statement",
+      "api": "robot.espnowInit(...)",
+      "colour": "#2196f3",
+      "categoryId": "08-radio",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"ESP-NOW 点对点初始化 配对MAC\");\n            this.appendValueInput(\"MAC\").setCheck('String');\n            this.appendValueInput(\"CHANNEL\").setCheck('Number').appendField(\"通道\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#2196f3\");\n        }",
+      "codegen": "const mac = V(block, 'MAC', '\"FF:FF:FF:FF:FF:FF\"');\n        const ch = V(block, 'CHANNEL', 1);\n        return call('espnowInit', [mac, ch]);"
+    },
+    "bf_car_espnow_send_string": {
+      "type": "bf_car_espnow_send_string",
+      "role": "statement",
+      "api": "robot.espnowSend(...)",
+      "colour": "#2196f3",
+      "categoryId": "08-radio",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"ESP-NOW 发送数据\");\n            this.appendValueInput(\"DATA\").setCheck('String');\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#2196f3\");\n        }",
+      "codegen": "const data = V(block, 'DATA', '\"\"');\n        return call('espnowSend', [data]);"
+    },
+    "bf_car_espnow_available": {
+      "type": "bf_car_espnow_available",
+      "role": "value",
+      "api": "robot.espnowAvailable(...)",
+      "colour": "#2196f3",
+      "categoryId": "08-radio",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"ESP-NOW 是否收到新数据?\");\n            this.setOutput(true, 'Boolean');\n            this.setColour(\"#2196f3\");\n        }",
+      "codegen": "return value('espnowAvailable', []);"
+    },
+    "bf_car_espnow_read": {
+      "type": "bf_car_espnow_read",
+      "role": "value",
+      "api": "robot.espnowGetReceivedData(...)",
+      "colour": "#2196f3",
+      "categoryId": "08-radio",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"ESP-NOW 读取收到的字符串数据\");\n            this.setOutput(true, 'String');\n            this.setColour(\"#2196f3\");\n        }",
+      "codegen": "return value('espnowGetReceivedData', []);"
+    },
+    "bf_car_espnow_broadcast_master_init": {
+      "type": "bf_car_espnow_broadcast_master_init",
+      "role": "statement",
+      "api": "robot.espnowInitBroadcastMaster(...)",
+      "colour": "#2196f3",
+      "categoryId": "08-radio",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"ESP-NOW 广播主机初始化 通道\");\n            this.appendValueInput(\"CHANNEL\").setCheck('Number');\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#2196f3\");\n        }",
+      "codegen": "const ch = V(block, 'CHANNEL', 6);\n        return call('espnowInitBroadcastMaster', [ch]);"
+    },
+    "bf_car_espnow_broadcast_send": {
+      "type": "bf_car_espnow_broadcast_send",
+      "role": "statement",
+      "api": "robot.espnowSendBroadcast(...)",
+      "colour": "#2196f3",
+      "categoryId": "08-radio",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"ESP-NOW 广播发送数据\");\n            this.appendValueInput(\"DATA\").setCheck('String');\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#2196f3\");\n        }",
+      "codegen": "const data = V(block, 'DATA', '\"\"');\n        return call('espnowSendBroadcast', [data]);"
+    },
+    "bf_car_espnow_broadcast_slave_init": {
+      "type": "bf_car_espnow_broadcast_slave_init",
+      "role": "statement",
+      "api": "robot.espnowInitBroadcastSlave(...)",
+      "colour": "#2196f3",
+      "categoryId": "08-radio",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"ESP-NOW 广播从机初始化 通道\");\n            this.appendValueInput(\"CHANNEL\").setCheck('Number');\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#2196f3\");\n        }",
+      "codegen": "const ch = V(block, 'CHANNEL', 6);\n        return call('espnowInitBroadcastSlave', [ch]);"
+    },
+    "bf_car_motor_run_open": {
+      "type": "bf_car_motor_run_open",
+      "role": "statement",
+      "api": "robot.motorRunPct(...)",
+      "colour": "#607d8b",
+      "categoryId": "09-motor",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"电机\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"M1\", \"1\"], [\"M2\", \"2\"], [\"M3\", \"3\"], [\"M4\", \"4\"],\n                    [\"MD1(直流1)\", \"5\"], [\"MD2(直流2)\", \"6\"]\n                ]), \"id\")\n                .appendField(\"速度(%)\");\n            this.appendValueInput(\"SPEED\").setCheck('Number');\n            this.appendDummyInput().appendField(\"(正前负后)\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#607d8b\");\n            this.setTooltip(\"控制单个电机按百分比动力运转 (-100% ~ 100%)，支持外接机械臂或风扇\");\n        }",
+      "codegen": "const id = F(block, 'id', '1');\n        const speed = V(block, 'SPEED', 50);\n        return call('motorRunPct', [id, speed]);"
+    },
+    "bf_car_motor_run_pid": {
+      "type": "bf_car_motor_run_pid",
+      "role": "statement",
+      "api": "robot.motorRunSpeedPID(...)",
+      "colour": "#607d8b",
+      "categoryId": "09-motor",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"电机\")\n                .appendField(new Blockly.FieldDropdown([[\"M1\", \"1\"], [\"M2\", \"2\"], [\"M3\", \"3\"], [\"M4\", \"4\"]]), \"id\")\n                .appendField(\"闭环恒速(%)\");\n            this.appendValueInput(\"SPEED\").setCheck('Number');\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#607d8b\");\n            this.setTooltip(\"后台 100Hz 编码器 PID 闭环恒速运转\");\n        }",
+      "codegen": "const id = F(block, 'id', '1');\n        const speed = V(block, 'SPEED', 50);\n        return call('motorRunSpeedPID', [id, speed]);"
+    },
+    "bf_car_motor_run_dist_open": {
+      "type": "bf_car_motor_run_dist_open",
+      "role": "statement",
+      "api": "robot.motorRunDistance(...)",
+      "colour": "#607d8b",
+      "categoryId": "09-motor",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"电机\")\n                .appendField(new Blockly.FieldDropdown([[\"M1\", \"1\"], [\"M2\", \"2\"], [\"M3\", \"3\"], [\"M4\", \"4\"]]), \"id\")\n                .appendField(\"速度(%)\");\n            this.appendValueInput(\"SPEED\").setCheck('Number');\n            this.appendValueInput(\"DISTANCE\").setCheck('Number').appendField(\"运行距离(mm)\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#607d8b\");\n        }",
+      "codegen": "const id = F(block, 'id', '1');\n        const speed = V(block, 'SPEED', 50);\n        const dist = V(block, 'DISTANCE', 100);\n        return call('motorRunDistance', [id, speed, dist]);"
+    },
+    "bf_car_motor_stop_open": {
+      "type": "bf_car_motor_stop_open",
+      "role": "statement",
+      "api": "robot.motorStop(...)",
+      "colour": "#607d8b",
+      "categoryId": "09-motor",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"停止电机\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"M1\", \"1\"], [\"M2\", \"2\"], [\"M3\", \"3\"], [\"M4\", \"4\"],\n                    [\"MD1\", \"5\"], [\"MD2\", \"6\"]\n                ]), \"id\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#607d8b\");\n        }",
+      "codegen": "const id = F(block, 'id', '1');\n        return call('motorStop', [id]);"
+    },
+    "bf_car_all_stop_open": {
+      "type": "bf_car_all_stop_open",
+      "role": "statement",
+      "api": "robot.allStop(...)",
+      "colour": "#607d8b",
+      "categoryId": "09-motor",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"停止全部电机动力\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#607d8b\");\n        }",
+      "codegen": "return call('allStop', []);"
+    },
+    "bf_car_get_encoder_count": {
+      "type": "bf_car_get_encoder_count",
+      "role": "value",
+      "api": "robot.getEncoderCount(...)",
+      "colour": "#607d8b",
+      "categoryId": "09-motor",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"获取电机\")\n                .appendField(new Blockly.FieldDropdown([[\"M1\", \"1\"], [\"M2\", \"2\"], [\"M3\", \"3\"], [\"M4\", \"4\"]]), \"id\")\n                .appendField(\"编码器计数值\");\n            this.setOutput(true, 'Number');\n            this.setColour(\"#607d8b\");\n        }",
+      "codegen": "const id = F(block, 'id', '1');\n        return value('getEncoderCount', [id]);"
+    },
+    "bf_car_clear_encoder_count": {
+      "type": "bf_car_clear_encoder_count",
+      "role": "statement",
+      "api": "robot.clearEncoderCount(...)",
+      "colour": "#607d8b",
+      "categoryId": "09-motor",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"清零电机\")\n                .appendField(new Blockly.FieldDropdown([[\"M1\", \"1\"], [\"M2\", \"2\"], [\"M3\", \"3\"], [\"M4\", \"4\"]]), \"id\")\n                .appendField(\"编码器计数\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#607d8b\");\n        }",
+      "codegen": "const id = F(block, 'id', '1');\n        return call('clearEncoderCount', [id]);"
+    },
+    "bf_car_init_motor": {
+      "type": "bf_car_init_motor",
+      "role": "statement",
+      "api": "(stmt)",
+      "colour": "#607d8b",
+      "categoryId": "09-motor",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"配置电机参数\")\n                .appendField(new Blockly.FieldDropdown([[\"M1\", \"1\"], [\"M2\", \"2\"], [\"M3\", \"3\"], [\"M4\", \"4\"]]), \"id\")\n                .appendField(\"方向\")\n                .appendField(new Blockly.FieldDropdown([[\"正转\", \"1\"], [\"反转\", \"-1\"]]), \"DIR\");\n            this.appendValueInput(\"PPR\").setCheck('Number').appendField(\"对极(PPR)\");\n            this.appendValueInput(\"RATIO\").setCheck('Number').appendField(\"减速比\");\n            this.appendDummyInput()\n                .appendField(\"倒置编码\")\n                .appendField(new Blockly.FieldCheckbox(\"FALSE\"), \"INVERT_ENCODER\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#607d8b\");\n        }",
+      "codegen": "const id = F(block, 'id', '1');\n        const dir = F(block, 'DIR', '1');\n        const ppr = V(block, 'PPR', 13);\n        const ratio = V(block, 'RATIO', 20.4);\n        const inv = B(block, 'INVERT_ENCODER');\n        return 'robot.initMotor(' + id + ', ' + dir + ', ' + ppr + ', ' + ratio + ', ' + inv + ')\\n';"
+    },
+    "bf_car_freertos_create_task": {
+      "type": "bf_car_freertos_create_task",
+      "role": "statement",
+      "api": "(multi-line setup)",
+      "colour": "#607d8b",
+      "categoryId": "09-motor",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"FreeRTOS 创建任务\")\n                .appendField(new Blockly.FieldTextInput(\"task1\"), \"NAME\")\n                .appendField(\"优先级\")\n                .appendField(new Blockly.FieldDropdown([[\"1 (普通)\", \"1\"], [\"2 (较高)\", \"2\"], [\"3 (紧急)\", \"3\"]]), \"PRIORITY\")\n                .appendField(\"核心\")\n                .appendField(new Blockly.FieldDropdown([[\"核心1\", \"1\"], [\"核心0\", \"0\"], [\"任意核心\", \"any\"]]), \"CORE\");\n            this.appendStatementInput(\"DO\").appendField(\"执行\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#607d8b\");\n        }",
+      "codegen": "const name = F(block, 'NAME', 'task1');\n        const prio = F(block, 'PRIORITY', '1');\n        const core = F(block, 'CORE', '1');\n        const branch = branchOf(this, 'DO');\n        const coreArg = core === 'any' ? \"'tskNO_AFFINITY'\" : core;\n        return 'def ' + name + '_fn():\\n' +\n            branch +\n            'robot.taskStart(' + name + '_fn, name=\"' + name + '\", priority=' + prio + ', core=' + coreArg + ')\\n';"
+    },
+    "bf_car_freertos_delete_task": {
+      "type": "bf_car_freertos_delete_task",
+      "role": "statement",
+      "api": "robot.taskStopCurrent(...)",
+      "colour": "#607d8b",
+      "categoryId": "09-motor",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"FreeRTOS 删除当前任务\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#607d8b\");\n        }",
+      "codegen": "return call('taskStopCurrent', []);"
+    },
+    "bf_car_freertos_delay": {
+      "type": "bf_car_freertos_delay",
+      "role": "statement",
+      "api": "(stmt)",
+      "colour": "#607d8b",
+      "categoryId": "09-motor",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"FreeRTOS 任务延时(ms)\");\n            this.appendValueInput(\"Time\").setCheck('Number');\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#607d8b\");\n        }",
+      "codegen": "const ms = V(block, 'Time', 100);\n        return 'time.sleep_ms(' + ms + ')\\n';"
+    },
+    "bf_car_freertos_get_tick": {
+      "type": "bf_car_freertos_get_tick",
+      "role": "value",
+      "api": "(stmt)",
+      "colour": "#607d8b",
+      "categoryId": "09-motor",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"FreeRTOS 获取系统滴嗒 (ms)\");\n            this.setOutput(true, 'Number');\n            this.setColour(\"#607d8b\");\n        }",
+      "codegen": "return ['time.ticks_ms()', ATOMIC];"
+    },
+    "bf_car_freertos_create_mutex": {
+      "type": "bf_car_freertos_create_mutex",
+      "role": "statement",
+      "api": "robot.mutexCreate(...)",
+      "colour": "#607d8b",
+      "categoryId": "09-motor",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"FreeRTOS 创建互斥锁\")\n                .appendField(new Blockly.FieldTextInput(\"mutex1\"), \"NAME\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#607d8b\");\n        }",
+      "codegen": "const name = F(block, 'NAME', 'mutex1');\n        return call('mutexCreate', [\"'\" + name + \"'\"]);"
+    },
+    "bf_car_freertos_take_mutex": {
+      "type": "bf_car_freertos_take_mutex",
+      "role": "value",
+      "api": "robot.mutexTake(...)",
+      "colour": "#607d8b",
+      "categoryId": "09-motor",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"FreeRTOS 获取互斥锁\")\n                .appendField(new Blockly.FieldTextInput(\"mutex1\"), \"NAME\");\n            this.setOutput(true, 'Boolean');\n            this.setColour(\"#607d8b\");\n        }",
+      "codegen": "const name = F(block, 'NAME', 'mutex1');\n        return value('mutexTake', [\"'\" + name + \"'\"]);"
+    },
+    "bf_car_freertos_give_mutex": {
+      "type": "bf_car_freertos_give_mutex",
+      "role": "statement",
+      "api": "robot.mutexGive(...)",
+      "colour": "#607d8b",
+      "categoryId": "09-motor",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"FreeRTOS 释放互斥锁\")\n                .appendField(new Blockly.FieldTextInput(\"mutex1\"), \"NAME\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#607d8b\");\n        }",
+      "codegen": "const name = F(block, 'NAME', 'mutex1');\n        return call('mutexGive', [\"'\" + name + \"'\"]);"
+    },
+    "bf_car_freertos_create_timer": {
+      "type": "bf_car_freertos_create_timer",
+      "role": "statement",
+      "api": "(stmt)",
+      "colour": "#607d8b",
+      "categoryId": "09-motor",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"FreeRTOS 创建定时器\")\n                .appendField(new Blockly.FieldTextInput(\"timer1\"), \"NAME\")\n                .appendField(\"周期(ms)\")\n                .appendField(new Blockly.FieldTextInput(\"1000\"), \"PERIOD\")\n                .appendField(\"自动重载\")\n                .appendField(new Blockly.FieldCheckbox(\"TRUE\"), \"AUTO_RELOAD\");\n            this.appendStatementInput(\"DO\").appendField(\"执行回调\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#607d8b\");\n        }",
+      "codegen": "const name = F(block, 'NAME', 'timer1');\n        const period = F(block, 'PERIOD', '1000');\n        const autoReload = B(block, 'AUTO_RELOAD');\n        const branch = branchOf(this, 'DO');\n        return 'def ' + name + '_cb(tm):\\n' +\n            branch +\n            'robot.timerCreate(\"' + name + '\", ' + period + ', ' + autoReload + ', ' + name + '_cb)\\n';"
+    },
+    "bf_car_freertos_timer_control": {
+      "type": "bf_car_freertos_timer_control",
+      "role": "statement",
+      "api": "robot.timerControl(...)",
+      "colour": "#607d8b",
+      "categoryId": "09-motor",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"FreeRTOS 定时器\")\n                .appendField(new Blockly.FieldTextInput(\"timer1\"), \"NAME\")\n                .appendField(new Blockly.FieldDropdown([[\"启动\", \"start\"], [\"停止\", \"stop\"]]), \"ACTION\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#607d8b\");\n        }",
+      "codegen": "const name = F(block, 'NAME', 'timer1');\n        const action = F(block, 'ACTION', 'start');\n        return call('timerControl', [\"'\" + name + \"'\", \"'\" + action + \"'\"]);"
+    },
+    "bf_car_init_oled": {
+      "type": "bf_car_init_oled",
+      "role": "statement",
+      "api": "(stmt)",
+      "colour": "#009688",
+      "categoryId": "10-oled",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"初始化 启动 OLED 动态 UI 系统\");\n            this.appendValueInput(\"SDA\").setCheck('Number').appendField(\"SDA\");\n            this.appendValueInput(\"SCL\").setCheck('Number').appendField(\"SCL\");\n            this.appendValueInput(\"KEY_LEFT\").setCheck('Number').appendField(\"左按键\");\n            this.appendValueInput(\"KEY_OK\").setCheck('Number').appendField(\"确认键\");\n            this.appendValueInput(\"KEY_RIGHT\").setCheck('Number').appendField(\"右按键\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#009688\");\n            this.setTooltip(\"启动 SSD1306 (128x64) 动态 UI 引擎（后台多线程运行），支持 6 大核心功能卡片与外部三按键\");\n        }",
+      "codegen": "const sda = V(block, 'SDA', 20);\n        const scl = V(block, 'SCL', 19);\n        const kl = V(block, 'KEY_LEFT', 35);\n        const kok = V(block, 'KEY_OK', 36);\n        const kr = V(block, 'KEY_RIGHT', 37);\n        return 'robot.init_oled(sda=' + sda + ', scl=' + scl + ', key_pins=(' + kl + ', ' + kok + ', ' + kr + '))\\n';"
+    },
+    "bf_car_config_oled_keys": {
+      "type": "bf_car_config_oled_keys",
+      "role": "statement",
+      "api": "robot.config_oled_keys(...)",
+      "colour": "#009688",
+      "categoryId": "10-oled",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"配置 OLED 外部按键引脚\");\n            this.appendValueInput(\"PIN_LEFT\").setCheck('Number').appendField(\"左键(35)\");\n            this.appendValueInput(\"PIN_OK\").setCheck('Number').appendField(\"确认键(36)\");\n            this.appendValueInput(\"PIN_RIGHT\").setCheck('Number').appendField(\"右键(37)\");\n            this.appendDummyInput()\n                .appendField(\"触发电平\")\n                .appendField(new Blockly.FieldDropdown([[\"低电平有效 (默认)\", \"0\"], [\"高电平有效\", \"1\"]]), \"ACTIVE_LEVEL\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#009688\");\n            this.setTooltip(\"自定义连接到 ESP32-S3 的三个实体按键 GPIO 及其按下有效电平\");\n        }",
+      "codegen": "const kl = V(block, 'PIN_LEFT', 35);\n        const kok = V(block, 'PIN_OK', 36);\n        const kr = V(block, 'PIN_RIGHT', 37);\n        const act = F(block, 'ACTIVE_LEVEL', '0');\n        return call('config_oled_keys', ['pin_left=' + kl, 'pin_ok=' + kok, 'pin_right=' + kr, 'active_level=' + act]);"
+    },
+    "bf_car_oled_key": {
+      "type": "bf_car_oled_key",
+      "role": "statement",
+      "api": "robot.oled_key(...)",
+      "colour": "#009688",
+      "categoryId": "10-oled",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"OLED 软件注入按键\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"确认 / 进入详情 (OK)\", \"ok\"],\n                    [\"向左翻页 / 减值 (LEFT)\", \"left\"],\n                    [\"向右翻页 / 加值 (RIGHT)\", \"right\"],\n                    [\"长按确认 (OK_LONG)\", \"ok_long\"],\n                    [\"返回主菜单 / 急停 (LEFT_LONG)\", \"left_long\"],\n                    [\"退出详情 / 返回 (ESC)\", \"esc\"]\n                ]), \"KEY\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#009688\");\n            this.setTooltip(\"通过代码、摇杆、蓝牙或无线消息模拟 OLED 屏幕按键输入\");\n        }",
+      "codegen": "const key = F(block, 'KEY', 'ok');\n        return call('oled_key', [\"'\" + key + \"'\"]);"
+    },
+    "bf_car_sync_oled_auto": {
+      "type": "bf_car_sync_oled_auto",
+      "role": "statement",
+      "api": "robot.sync_oled(...)",
+      "colour": "#009688",
+      "categoryId": "10-oled",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"自动同步小车实际车况到 OLED 仪表盘 (车速/偏航/颜色/电量)\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#009688\");\n            this.setTooltip(\"自动从小车已初始化的电机、MPU6050、颜色传感器与电池读取真实数据并刷新到 OLED 屏幕\");\n        }",
+      "codegen": "return call('sync_oled', []);"
+    },
+    "bf_car_sync_oled_manual": {
+      "type": "bf_car_sync_oled_manual",
+      "role": "statement",
+      "api": "robot.sync_oled(...)",
+      "colour": "#009688",
+      "categoryId": "10-oled",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"手动更新 OLED 仪表盘\")\n                .appendField(\"运行状态\")\n                .appendField(new Blockly.FieldDropdown([[\"运行\", \"True\"], [\"停止\", \"False\"]]), \"RUNNING\");\n            this.appendValueInput(\"SPEED\").setCheck('Number').appendField(\"速度(%)\");\n            this.appendValueInput(\"YAW\").setCheck('Number').appendField(\"偏航角(°)\");\n            this.appendValueInput(\"COLOR\").setCheck('String').appendField(\"颜色\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#009688\");\n            this.setTooltip(\"手动向 OLED 仪表盘填入指定状态、速度、航向角与颜色数据\");\n        }",
+      "codegen": "const run = F(block, 'RUNNING', 'True');\n        const spd = V(block, 'SPEED', 50);\n        const yaw = V(block, 'YAW', 0);\n        const clr = V(block, 'COLOR', \"'RED'\");\n        return call('sync_oled', ['running=' + run, 'speed=' + spd, 'yaw=' + yaw, 'color=' + clr]);"
+    },
+    "bf_car_get_oled_drive_param": {
+      "type": "bf_car_get_oled_drive_param",
+      "role": "value",
+      "api": "robot.get_oled_drive_mode(...)",
+      "colour": "#009688",
+      "categoryId": "10-oled",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"读取 OLED 行驶设置\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"行驶模式 (OPEN / CLOSED)\", \"mode\"],\n                    [\"设定速度 (10 ~ 100%)\", \"speed\"],\n                    [\"航向锁定 (True / False)\", \"lock_yaw\"]\n                ]), \"PARAM\");\n            this.setOutput(true, null);\n            this.setColour(\"#009688\");\n            this.setTooltip(\"获取用户在 OLED 屏幕 DRIVE 菜单中选定的行驶参数\");\n        }",
+      "codegen": "const param = F(block, 'PARAM', 'mode');\n        if (param === 'mode') {\n            return value('get_oled_drive_mode', []);\n        } else if (param === 'speed') {\n            return value('get_oled_drive_speed', []);\n        } else {\n            return value('get_oled_lock_yaw', []);\n        }"
+    },
+    "bf_car_get_oled_color_target": {
+      "type": "bf_car_get_oled_color_target",
+      "role": "value",
+      "api": "robot.get_oled_color_target(...)",
+      "colour": "#009688",
+      "categoryId": "10-oled",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"读取 OLED 界面设定的目标识别颜色\");\n            this.setOutput(true, 'String');\n            this.setColour(\"#009688\");\n            this.setTooltip(\"获取用户在 OLED 屏幕 COLOR 菜单中设定的目标颜色 (RED/GREEN/BLUE...)\");\n        }",
+      "codegen": "return value('get_oled_color_target', []);"
+    },
+    "bf_car_is_oled_user_action": {
+      "type": "bf_car_is_oled_user_action",
+      "role": "value",
+      "api": "robot.is_oled_user_action(...)",
+      "colour": "#009688",
+      "categoryId": "10-oled",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"OLED 界面是否触发用户任务\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"寻迹任务 (LINE TRACK)\", \"LINE_TRACK\"],\n                    [\"颜色追踪任务 (COLOR TRACK)\", \"COLOR_TRACK\"],\n                    [\"迷宫地图任务 (MAZE MAP)\", \"MAZE_MAP\"],\n                    [\"全部停止 (STOP ALL)\", \"STOP_ALL\"]\n                ]), \"ACTION\");\n            this.setOutput(true, 'Boolean');\n            this.setColour(\"#009688\");\n            this.setTooltip(\"判断学生是否在 OLED 的 USER 菜单中点击执行了该项任务\");\n        }",
+      "codegen": "const act = F(block, 'ACTION', 'LINE_TRACK');\n        return value('is_oled_user_action', [\"'\" + act + \"'\"]);"
+    },
+    "bf_car_get_oled_user_action": {
+      "type": "bf_car_get_oled_user_action",
+      "role": "value",
+      "api": "robot.get_oled_user_action(...)",
+      "colour": "#009688",
+      "categoryId": "10-oled",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"获取 OLED 界面当前触发的任务名称\");\n            this.setOutput(true, 'String');\n            this.setColour(\"#009688\");\n            this.setTooltip(\"返回当前被点击的任务名称，若未触发则为空字符串\");\n        }",
+      "codegen": "return value('get_oled_user_action', []);"
+    },
+    "bf_car_clear_oled_user_action": {
+      "type": "bf_car_clear_oled_user_action",
+      "role": "statement",
+      "api": "robot.clear_oled_user_action(...)",
+      "colour": "#009688",
+      "categoryId": "10-oled",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"清除 OLED 界面任务触发标志\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#009688\");\n            this.setTooltip(\"执行完任务后清除触发标志，等待下一次点击\");\n        }",
+      "codegen": "return call('clear_oled_user_action', []);"
+    },
+    "bf_car_oled_rezero_yaw": {
+      "type": "bf_car_oled_rezero_yaw",
+      "role": "statement",
+      "api": "robot.oled_rezero_yaw(...)",
+      "colour": "#009688",
+      "categoryId": "10-oled",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"OLED 偏航角零点重置 (以当前航向为0°)\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#009688\");\n            this.setTooltip(\"将当前 MPU6050 角度记录为起点零点，屏幕 YAW 显示为 +0.0°\");\n        }",
+      "codegen": "return call('oled_rezero_yaw', []);"
+    },
+    "bf_car_set_oled_custom_line": {
+      "type": "bf_car_set_oled_custom_line",
+      "role": "statement",
+      "api": "robot.set_oled_custom_line(...)",
+      "colour": "#009688",
+      "categoryId": "10-oled",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"设置 OLED 自定义展示文本 第\")\n                .appendField(new Blockly.FieldDropdown([[\"1\", \"1\"], [\"2\", \"2\"], [\"3\", \"3\"]]), \"LINE\")\n                .appendField(\"行 内容\");\n            this.appendValueInput(\"TEXT\").setCheck('String');\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#009688\");\n            this.setTooltip(\"设置 OLED 屏幕 USER 页面预留的自定义文本行（比赛展示/计分使用）\");\n        }",
+      "codegen": "const line = F(block, 'LINE', '1');\n        const txt = V(block, 'TEXT', \"''\");\n        return call('set_oled_custom_line', [line, txt]);"
+    },
+    "bf_car_tof_init": {
+      "type": "bf_car_tof_init",
+      "role": "statement",
+      "api": "(stmt)",
+      "colour": "#ff5722",
+      "categoryId": "11-tof",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"初始化 TOF050C 激光测距\")\n                .appendField(new Blockly.FieldDropdown([[\"I2C1\", \"1\"], [\"I2C0\", \"0\"]]), \"I2C_ID\");\n            this.appendValueInput(\"SDA\").setCheck('Number').appendField(\"SDA\");\n            this.appendValueInput(\"SCL\").setCheck('Number').appendField(\"SCL\");\n            this.appendValueInput(\"ADDR\").setCheck('String').appendField(\"地址\");\n            this.appendDummyInput()\n                .appendField(\"量程\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"2x (50cm 默认)\", \"2\"],\n                    [\"1x (20cm 高精)\", \"1\"],\n                    [\"3x (60cm 远距)\", \"3\"]\n                ]), \"SCALING\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#ff5722\");\n            this.setTooltip(\"初始化 TOF050C (VL6180X) 激光测距传感器，支持自定义 I2C 总线、引脚、从机地址与量程倍率\");\n        }",
+      "codegen": "const i2c_id = F(block, 'I2C_ID', '1');\n        const sda = V(block, 'SDA', 9);\n        const scl = V(block, 'SCL', 8);\n        const addr = V(block, 'ADDR', \"'0x29'\");\n        const scaling = F(block, 'SCALING', '2');\n        return 'robot.init_tof(i2c_id=' + i2c_id + ', sda=' + sda + ', scl=' + scl + ', addr=' + addr + ', scaling=' + scaling + ')\\n';"
+    },
+    "bf_car_tof_change_addr": {
+      "type": "bf_car_tof_change_addr",
+      "role": "statement",
+      "api": "robot.tof_change_address(...)",
+      "colour": "#ff5722",
+      "categoryId": "11-tof",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"修改 TOF050C I2C 地址为\");\n            this.appendValueInput(\"ADDR\").setCheck('String');\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#ff5722\");\n            this.setTooltip(\"动态修改 TOF050C 从机地址（避免与同为 0x29 的颜色传感器冲突，断电后恢复默认 0x29）\");\n        }",
+      "codegen": "const addr = V(block, 'ADDR', \"'0x30'\");\n        return call('tof_change_address', [addr]);"
+    },
+    "bf_car_tof_set_scaling": {
+      "type": "bf_car_tof_set_scaling",
+      "role": "statement",
+      "api": "robot.tof_set_scaling(...)",
+      "colour": "#ff5722",
+      "categoryId": "11-tof",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"设置 TOF050C 量程倍率为\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"1x (0~20cm)\", \"1\"],\n                    [\"2x (0~50cm)\", \"2\"],\n                    [\"3x (0~60cm)\", \"3\"]\n                ]), \"SCALING\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#ff5722\");\n        }",
+      "codegen": "const sc = F(block, 'SCALING', '2');\n        return call('tof_set_scaling', [sc]);"
+    },
+    "bf_car_tof_set_offset": {
+      "type": "bf_car_tof_set_offset",
+      "role": "statement",
+      "api": "robot.tof_set_offset(...)",
+      "colour": "#ff5722",
+      "categoryId": "11-tof",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"设置 TOF050C 测距零点偏移(mm)\");\n            this.appendValueInput(\"OFFSET\").setCheck('Number');\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#ff5722\");\n        }",
+      "codegen": "const offset = V(block, 'OFFSET', 0);\n        return call('tof_set_offset', [offset]);"
+    },
+    "bf_car_tof_read_mm": {
+      "type": "bf_car_tof_read_mm",
+      "role": "value",
+      "api": "robot.tof_read_mm(...)",
+      "colour": "#ff5722",
+      "categoryId": "11-tof",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"TOF050C 单次测距 (mm)\")\n                .appendField(new Blockly.FieldDropdown([[\"异常返回-1\", \"False\"], [\"忽略状态强读\", \"True\"]]), \"IGNORE_ERR\");\n            this.setOutput(true, 'Number');\n            this.setColour(\"#ff5722\");\n        }",
+      "codegen": "const ig = F(block, 'IGNORE_ERR', 'False');\n        return value('tof_read_mm', ['ignore_error=' + ig]);"
+    },
+    "bf_car_tof_read_cm": {
+      "type": "bf_car_tof_read_cm",
+      "role": "value",
+      "api": "robot.tof_read_cm(...)",
+      "colour": "#ff5722",
+      "categoryId": "11-tof",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"TOF050C 单次测距 (cm)\")\n                .appendField(new Blockly.FieldDropdown([[\"异常返回-1\", \"False\"], [\"忽略状态强读\", \"True\"]]), \"IGNORE_ERR\");\n            this.setOutput(true, 'Number');\n            this.setColour(\"#ff5722\");\n        }",
+      "codegen": "const ig = F(block, 'IGNORE_ERR', 'False');\n        return value('tof_read_cm', ['ignore_error=' + ig]);"
+    },
+    "bf_car_tof_start_continuous": {
+      "type": "bf_car_tof_start_continuous",
+      "role": "statement",
+      "api": "robot.tof_start_continuous(...)",
+      "colour": "#ff5722",
+      "categoryId": "11-tof",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"启动 TOF050C 连续测距 周期(ms)\");\n            this.appendValueInput(\"PERIOD\").setCheck('Number');\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#ff5722\");\n        }",
+      "codegen": "const period = V(block, 'PERIOD', 40);\n        return call('tof_start_continuous', ['period_ms=' + period]);"
+    },
+    "bf_car_tof_is_ready": {
+      "type": "bf_car_tof_is_ready",
+      "role": "value",
+      "api": "robot.tof_is_ready(...)",
+      "colour": "#ff5722",
+      "categoryId": "11-tof",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"TOF050C 连续测距新数据就绪?\");\n            this.setOutput(true, 'Boolean');\n            this.setColour(\"#ff5722\");\n        }",
+      "codegen": "return value('tof_is_ready', []);"
+    },
+    "bf_car_tof_read_continuous": {
+      "type": "bf_car_tof_read_continuous",
+      "role": "value",
+      "api": "robot.tof_read_continuous_mm(...)",
+      "colour": "#ff5722",
+      "categoryId": "11-tof",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"读取 TOF050C 连续测距结果 (mm)\");\n            this.setOutput(true, 'Number');\n            this.setColour(\"#ff5722\");\n        }",
+      "codegen": "return value('tof_read_continuous_mm', []);"
+    },
+    "bf_car_tof_stop_continuous": {
+      "type": "bf_car_tof_stop_continuous",
+      "role": "statement",
+      "api": "robot.tof_stop_continuous(...)",
+      "colour": "#ff5722",
+      "categoryId": "11-tof",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"停止 TOF050C 连续测距\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#ff5722\");\n        }",
+      "codegen": "return call('tof_stop_continuous', []);"
+    },
+    "bf_car_tof_is_valid": {
+      "type": "bf_car_tof_is_valid",
+      "role": "value",
+      "api": "robot.tof_is_valid(...)",
+      "colour": "#ff5722",
+      "categoryId": "11-tof",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"TOF050C 最近一次测距是否有效?\");\n            this.setOutput(true, 'Boolean');\n            this.setColour(\"#ff5722\");\n        }",
+      "codegen": "return value('tof_is_valid', []);"
+    },
+    "bf_car_tof_status_msg": {
+      "type": "bf_car_tof_status_msg",
+      "role": "value",
+      "api": "robot.tof_status_message(...)",
+      "colour": "#ff5722",
+      "categoryId": "11-tof",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"获取 TOF050C 测距状态说明\")\n                .appendField(new Blockly.FieldDropdown([[\"中文\", \"zh\"], [\"英文\", \"en\"]]), \"LANG\");\n            this.setOutput(true, 'String');\n            this.setColour(\"#ff5722\");\n        }",
+      "codegen": "const lang = F(block, 'LANG', 'zh');\n        return value('tof_status_message', [\"lang='\" + lang + \"'\"]);"
+    },
+    "bf_car_tof_read_lux": {
+      "type": "bf_car_tof_read_lux",
+      "role": "value",
+      "api": "robot.tof_read_lux(...)",
+      "colour": "#ff5722",
+      "categoryId": "11-tof",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"读取 TOF050C 环境光照度 (Lux) 增益\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"5x (默认)\", \"2\"], [\"1x\", \"6\"], [\"2.5x\", \"3\"], [\"10x\", \"1\"], [\"20x\", \"0\"], [\"40x\", \"7\"]\n                ]), \"GAIN\");\n            this.setOutput(true, 'Number');\n            this.setColour(\"#ff5722\");\n        }",
+      "codegen": "const gain = F(block, 'GAIN', '2');\n        return value('tof_read_lux', ['gain=' + gain]);"
+    },
+    "bf_car_ring_init": {
+      "type": "bf_car_ring_init",
+      "role": "statement",
+      "api": "(stmt)",
+      "colour": "#ec407a",
+      "categoryId": "12-ring",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"初始化圆形 RGB 灯环\");\n            this.appendValueInput(\"PIN\").setCheck('Number').appendField(\"引脚\");\n            this.appendValueInput(\"NUM_LEDS\").setCheck('Number').appendField(\"灯珠数\");\n            this.appendValueInput(\"BRIGHTNESS\").setCheck('Number').appendField(\"亮度(%)\");\n            this.appendValueInput(\"OFFSET\").setCheck('Number').appendField(\"零点偏移\");\n            this.appendDummyInput()\n                .appendField(\"方向\")\n                .appendField(new Blockly.FieldDropdown([[\"顺时针\", \"True\"], [\"逆时针\", \"False\"]]), \"CW\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#ec407a\");\n            this.setTooltip(\"初始化 WS2812B 圆形排列 RGB 灯环（默认 16 颗灯珠，引脚 21 或 5）\");\n        }",
+      "codegen": "const pin = V(block, 'PIN', 21);\n        const num = V(block, 'NUM_LEDS', 16);\n        const br = V(block, 'BRIGHTNESS', 50);\n        const off = V(block, 'OFFSET', 0);\n        const cw = F(block, 'CW', 'True');\n        return 'robot.init_ring(pin=' + pin + ', num_leds=' + num + ', brightness=' + br + ', offset=' + off + ', clockwise=' + cw + ')\\n';"
+    },
+    "bf_car_ring_set_brightness": {
+      "type": "bf_car_ring_set_brightness",
+      "role": "statement",
+      "api": "robot.ring_set_brightness(...)",
+      "colour": "#ec407a",
+      "categoryId": "12-ring",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"设置圆形灯环亮度(%)\");\n            this.appendValueInput(\"BRIGHTNESS\").setCheck('Number');\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#ec407a\");\n        }",
+      "codegen": "const br = V(block, 'BRIGHTNESS', 50);\n        return call('ring_set_brightness', [br]);"
+    },
+    "bf_car_ring_clear": {
+      "type": "bf_car_ring_clear",
+      "role": "statement",
+      "api": "robot.ring_clear(...)",
+      "colour": "#ec407a",
+      "categoryId": "12-ring",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"熄灭圆形灯环全部灯珠\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#ec407a\");\n        }",
+      "codegen": "return call('ring_clear', []);"
+    },
+    "bf_car_ring_fill_preset": {
+      "type": "bf_car_ring_fill_preset",
+      "role": "statement",
+      "api": "robot.ring_fill(...)",
+      "colour": "#ec407a",
+      "categoryId": "12-ring",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"圆形灯环全亮预设颜色\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"红色\", \"red\"], [\"绿色\", \"green\"], [\"蓝色\", \"blue\"],\n                    [\"黄色\", \"yellow\"], [\"青色\", \"cyan\"], [\"紫色\", \"purple\"],\n                    [\"橙色\", \"orange\"], [\"粉色\", \"pink\"], [\"白色\", \"white\"], [\"关闭\", \"off\"]\n                ]), \"COLOR\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#ec407a\");\n        }",
+      "codegen": "const c = F(block, 'COLOR', 'red');\n        return call('ring_fill', [\"'\" + c + \"'\"]);"
+    },
+    "bf_car_ring_fill_rgb": {
+      "type": "bf_car_ring_fill_rgb",
+      "role": "statement",
+      "api": "robot.ring_fill_rgb(...)",
+      "colour": "#ec407a",
+      "categoryId": "12-ring",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"圆形灯环全亮 RGB\");\n            this.appendValueInput(\"R\").setCheck('Number').appendField(\"红\");\n            this.appendValueInput(\"G\").setCheck('Number').appendField(\"绿\");\n            this.appendValueInput(\"B\").setCheck('Number').appendField(\"蓝\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#ec407a\");\n        }",
+      "codegen": "const r = V(block, 'R', 0);\n        const g = V(block, 'G', 180);\n        const b = V(block, 'B', 255);\n        return call('ring_fill_rgb', [r, g, b]);"
+    },
+    "bf_car_ring_set_pixel": {
+      "type": "bf_car_ring_set_pixel",
+      "role": "statement",
+      "api": "robot.ring_set_pixel(...)",
+      "colour": "#ec407a",
+      "categoryId": "12-ring",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"点亮灯环第\");\n            this.appendValueInput(\"INDEX\").setCheck('Number');\n            this.appendValueInput(\"R\").setCheck('Number').appendField(\"颗 红\");\n            this.appendValueInput(\"G\").setCheck('Number').appendField(\"绿\");\n            this.appendValueInput(\"B\").setCheck('Number').appendField(\"蓝\");\n            this.appendDummyInput()\n                .appendField(new Blockly.FieldDropdown([[\"保持其余灯\", \"False\"], [\"熄灭其余灯\", \"True\"]]), \"CLEAR\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#ec407a\");\n        }",
+      "codegen": "const idx = V(block, 'INDEX', 0);\n        const r = V(block, 'R', 255);\n        const g = V(block, 'G', 0);\n        const b = V(block, 'B', 0);\n        const clr = F(block, 'CLEAR', 'False');\n        return call('ring_set_pixel', [idx, r, g, b, 'clear_others=' + clr]);"
+    },
+    "bf_car_ring_set_sector": {
+      "type": "bf_car_ring_set_sector",
+      "role": "statement",
+      "api": "robot.ring_set_sector(...)",
+      "colour": "#ec407a",
+      "categoryId": "12-ring",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"点亮灯环扇区 从第\");\n            this.appendValueInput(\"START\").setCheck('Number');\n            this.appendValueInput(\"END\").setCheck('Number').appendField(\"颗到第\");\n            this.appendValueInput(\"R\").setCheck('Number').appendField(\"颗 红\");\n            this.appendValueInput(\"G\").setCheck('Number').appendField(\"绿\");\n            this.appendValueInput(\"B\").setCheck('Number').appendField(\"蓝\");\n            this.appendDummyInput()\n                .appendField(new Blockly.FieldDropdown([[\"保持其余灯\", \"False\"], [\"熄灭其余灯\", \"True\"]]), \"CLEAR\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#ec407a\");\n            this.setTooltip(\"支持跨 0 号灯珠首尾环绕的圆形扇区点亮\");\n        }",
+      "codegen": "const s = V(block, 'START', 0);\n        const e = V(block, 'END', 7);\n        const r = V(block, 'R', 0);\n        const g = V(block, 'G', 255);\n        const b = V(block, 'B', 0);\n        const clr = F(block, 'CLEAR', 'False');\n        return call('ring_set_sector', [s, e, r, g, b, 'clear_others=' + clr]);"
+    },
+    "bf_car_ring_set_angle": {
+      "type": "bf_car_ring_set_angle",
+      "role": "statement",
+      "api": "robot.ring_set_angle(...)",
+      "colour": "#ec407a",
+      "categoryId": "12-ring",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"按圆周角度点亮 角度(0~360°)\");\n            this.appendValueInput(\"ANGLE\").setCheck('Number');\n            this.appendValueInput(\"WIDTH\").setCheck('Number').appendField(\"宽度(颗)\");\n            this.appendValueInput(\"R\").setCheck('Number').appendField(\"红\");\n            this.appendValueInput(\"G\").setCheck('Number').appendField(\"绿\");\n            this.appendValueInput(\"B\").setCheck('Number').appendField(\"蓝\");\n            this.appendDummyInput()\n                .appendField(new Blockly.FieldDropdown([[\"熄灭其余灯\", \"True\"], [\"保持其余灯\", \"False\"]]), \"CLEAR\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#ec407a\");\n            this.setTooltip(\"根据圆周角度点亮对应方向扇区，适合指示障碍物或转向方位\");\n        }",
+      "codegen": "const ang = V(block, 'ANGLE', 0);\n        const w = V(block, 'WIDTH', 3);\n        const r = V(block, 'R', 255);\n        const g = V(block, 'G', 200);\n        const b = V(block, 'B', 0);\n        const clr = F(block, 'CLEAR', 'True');\n        return call('ring_set_angle', [ang, r, g, b, 'width=' + w, 'clear_others=' + clr]);"
+    },
+    "bf_car_ring_set_half": {
+      "type": "bf_car_ring_set_half",
+      "role": "statement",
+      "api": "robot.ring_set_half(...)",
+      "colour": "#ec407a",
+      "categoryId": "12-ring",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"点亮方向半环\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"前半环 (车头)\", \"front\"],\n                    [\"后半环 (车尾/刹车)\", \"back\"],\n                    [\"左半环 (左转)\", \"left\"],\n                    [\"右半环 (右转)\", \"right\"],\n                    [\"全环\", \"all\"]\n                ]), \"SIDE\")\n                .appendField(\"颜色\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"红色\", \"red\"], [\"绿色\", \"green\"], [\"蓝色\", \"blue\"],\n                    [\"黄色\", \"yellow\"], [\"青色\", \"cyan\"], [\"紫色\", \"purple\"],\n                    [\"橙色\", \"orange\"], [\"白色\", \"white\"], [\"关闭\", \"off\"]\n                ]), \"COLOR\")\n                .appendField(new Blockly.FieldDropdown([[\"熄灭其余灯\", \"True\"], [\"保持其余灯\", \"False\"]]), \"CLEAR\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#ec407a\");\n        }",
+      "codegen": "const side = F(block, 'SIDE', 'front');\n        const col = F(block, 'COLOR', 'white');\n        const clr = F(block, 'CLEAR', 'True');\n        return call('ring_set_half', [\"'\" + side + \"'\", \"'\" + col + \"'\", 'clear_others=' + clr]);"
+    },
+    "bf_car_ring_bar_meter": {
+      "type": "bf_car_ring_bar_meter",
+      "role": "statement",
+      "api": "robot.ring_bar_meter(...)",
+      "colour": "#ec407a",
+      "categoryId": "12-ring",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"灯环进度光柱 当前值\");\n            this.appendValueInput(\"VAL\").setCheck('Number');\n            this.appendValueInput(\"MAX\").setCheck('Number').appendField(\"最大值\");\n            this.appendDummyInput()\n                .appendField(\"配色\")\n                .appendField(new Blockly.FieldDropdown([[\"绿→黄→红自动渐变\", \"True\"], [\"自定义RGB单色\", \"False\"]]), \"AUTO_COLOR\");\n            this.appendValueInput(\"R\").setCheck('Number').appendField(\"红\");\n            this.appendValueInput(\"G\").setCheck('Number').appendField(\"绿\");\n            this.appendValueInput(\"B\").setCheck('Number').appendField(\"蓝\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#ec407a\");\n            this.setTooltip(\"将数值比例映射为环形进度条（可直接接入 TOF050C 测距值）\");\n        }",
+      "codegen": "const val = V(block, 'VAL', 250);\n        const maxv = V(block, 'MAX', 500);\n        const auto_c = F(block, 'AUTO_COLOR', 'True');\n        const r = V(block, 'R', 0);\n        const g = V(block, 'G', 255);\n        const b = V(block, 'B', 0);\n        return call('ring_bar_meter', [val, maxv, 'auto_color=' + auto_c, 'r=' + r, 'g=' + g, 'b=' + b]);"
+    },
+    "bf_car_ring_effect": {
+      "type": "bf_car_ring_effect",
+      "role": "statement",
+      "api": "robot.ring_effect(...)",
+      "colour": "#ec407a",
+      "categoryId": "12-ring",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"播放灯环特效\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"环形彩虹流动\", \"rainbow_cycle\"],\n                    [\"全环同步彩虹\", \"rainbow\"],\n                    [\"单色流水填充\", \"color_wipe\"],\n                    [\"柔和呼吸灯\", \"breathe\"],\n                    [\"剧场跑马追逐\", \"theater_chase\"]\n                ]), \"EFFECT\");\n            this.appendValueInput(\"R\").setCheck('Number').appendField(\"红\");\n            this.appendValueInput(\"G\").setCheck('Number').appendField(\"绿\");\n            this.appendValueInput(\"B\").setCheck('Number').appendField(\"蓝\");\n            this.appendValueInput(\"WAIT_MS\").setCheck('Number').appendField(\"步进间隔(ms)\");\n            this.appendValueInput(\"ITERATIONS\").setCheck('Number').appendField(\"循环次数\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#ec407a\");\n        }",
+      "codegen": "const eff = F(block, 'EFFECT', 'rainbow_cycle');\n        const r = V(block, 'R', 0);\n        const g = V(block, 'G', 200);\n        const b = V(block, 'B', 255);\n        const w = V(block, 'WAIT_MS', 25);\n        const it = V(block, 'ITERATIONS', 1);\n        return call('ring_effect', [\"'\" + eff + \"'\", 'r=' + r, 'g=' + g, 'b=' + b, 'wait_ms=' + w, 'iterations=' + it]);"
+    },
+    "bf_car_ring_spinner_step": {
+      "type": "bf_car_ring_spinner_step",
+      "role": "statement",
+      "api": "robot.ring_spinner_step(...)",
+      "colour": "#ec407a",
+      "categoryId": "12-ring",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"旋转雷达彗星灯单步刷新\");\n            this.appendValueInput(\"R\").setCheck('Number').appendField(\"红\");\n            this.appendValueInput(\"G\").setCheck('Number').appendField(\"绿\");\n            this.appendValueInput(\"B\").setCheck('Number').appendField(\"蓝\");\n            this.appendValueInput(\"TAIL\").setCheck('Number').appendField(\"拖尾灯数\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#ec407a\");\n            this.setTooltip(\"非阻塞单步推进一帧旋转光环动画，放进主循环不卡顿底盘控制\");\n        }",
+      "codegen": "const r = V(block, 'R', 0);\n        const g = V(block, 'G', 180);\n        const b = V(block, 'B', 255);\n        const tail = V(block, 'TAIL', 4);\n        return call('ring_spinner_step', ['r=' + r, 'g=' + g, 'b=' + b, 'tail_len=' + tail]);"
+    },
+    "bf_car_ring_rainbow_step": {
+      "type": "bf_car_ring_rainbow_step",
+      "role": "statement",
+      "api": "robot.ring_rainbow_step(...)",
+      "colour": "#ec407a",
+      "categoryId": "12-ring",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"环形彩虹流光单步刷新 步进\");\n            this.appendValueInput(\"STEP\").setCheck('Number');\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#ec407a\");\n            this.setTooltip(\"非阻塞单步推进一帧彩虹环动画，放进主循环不卡顿\");\n        }",
+      "codegen": "const step = V(block, 'STEP', 4);\n        return call('ring_rainbow_step', ['step=' + step]);"
+    },
+    "bf_car_maze_init": {
+      "type": "bf_car_maze_init",
+      "role": "statement",
+      "api": "(multi-line setup)",
+      "colour": "#00897b",
+      "categoryId": "05-maze",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"初始化迷宫双轮 (DRV8837)\");\n            this.appendValueInput(\"L_IN1\").setCheck('Number').appendField(\"左IN1\");\n            this.appendValueInput(\"L_IN2\").setCheck('Number').appendField(\"左IN2\");\n            this.appendDummyInput()\n                .appendField(\"左向\")\n                .appendField(new Blockly.FieldDropdown([[\"反(-1)\", \"-1\"], [\"正(1)\", \"1\"]]), \"L_DIR\");\n            this.appendValueInput(\"R_IN1\").setCheck('Number').appendField(\"右IN1\");\n            this.appendValueInput(\"R_IN2\").setCheck('Number').appendField(\"右IN2\");\n            this.appendDummyInput()\n                .appendField(\"右向\")\n                .appendField(new Blockly.FieldDropdown([[\"正(1)\", \"1\"], [\"反(-1)\", \"-1\"]]), \"R_DIR\")\n                .appendField(\"I2C\")\n                .appendField(new Blockly.FieldDropdown([[\"I2C0\", \"0\"], [\"I2C1\", \"1\"]]), \"I2C_ID\");\n            this.appendValueInput(\"SDA\").setCheck('Number').appendField(\"SDA\");\n            this.appendValueInput(\"SCL\").setCheck('Number').appendField(\"SCL\");\n            this.appendDummyInput()\n                .appendField(\"衰减\")\n                .appendField(new Blockly.FieldDropdown([[\"慢衰减(推荐)\", \"True\"], [\"快衰减\", \"False\"]]), \"DECAY\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#00897b\");\n            this.setTooltip(\"专用初始化 DRV8837 迷宫双轮底盘 + MPU6050 (默认 SCL=1, SDA=2) + KEY1~5 (IO35~39)\");\n        }",
+      "codegen": "const l1 = V(block, 'L_IN1', 5);\n        const l2 = V(block, 'L_IN2', 6);\n        const ld = F(block, 'L_DIR', '-1');\n        const r1 = V(block, 'R_IN1', 16);\n        const r2 = V(block, 'R_IN2', 17);\n        const rd = F(block, 'R_DIR', '1');\n        const i2c_id = F(block, 'I2C_ID', '0');\n        const sda = V(block, 'SDA', 2);\n        const scl = V(block, 'SCL', 1);\n        const decay = F(block, 'DECAY', 'True');\n        return 'robot.maze_init(left_in1=' + l1 + ', left_in2=' + l2 +\n            ', right_in1=' + r1 + ', right_in2=' + r2 +\n            ', left_dir=' + ld + ', right_dir=' + rd +\n            ', slow_decay=' + decay +\n            ', i2c_id=' + i2c_id + ', sda=' + sda + ', scl=' + scl + ')\\n';"
+    },
+    "bf_car_maze_calib_gyro": {
+      "type": "bf_car_maze_calib_gyro",
+      "role": "statement",
+      "api": "robot.maze_calibrate_gyro(...)",
+      "colour": "#00897b",
+      "categoryId": "05-maze",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"迷宫双轮 静止校准陀螺仪并归零\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#00897b\");\n            this.setTooltip(\"保持迷宫小车静止约 0.5 秒校准陀螺仪零偏，并将航向重置为 0°\");\n        }",
+      "codegen": "return call('maze_calibrate_gyro', []);"
+    },
+    "bf_car_maze_reset_yaw": {
+      "type": "bf_car_maze_reset_yaw",
+      "role": "statement",
+      "api": "robot.maze_reset_yaw(...)",
+      "colour": "#00897b",
+      "categoryId": "05-maze",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"迷宫双轮 重置航向角为\");\n            this.appendValueInput(\"ANGLE\").setCheck('Number');\n            this.appendDummyInput().appendField(\"°\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#00897b\");\n        }",
+      "codegen": "const ang = V(block, 'ANGLE', 0);\n        return call('maze_reset_yaw', [ang]);"
+    },
+    "bf_car_maze_get_yaw": {
+      "type": "bf_car_maze_get_yaw",
+      "role": "value",
+      "api": "robot.maze_get_yaw(...)",
+      "colour": "#00897b",
+      "categoryId": "05-maze",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"迷宫双轮 读取航向角 (度, 逆时针+)\");\n            this.setOutput(true, 'Number');\n            this.setColour(\"#00897b\");\n        }",
+      "codegen": "return value('maze_get_yaw', []);"
+    },
+    "bf_car_maze_turn_to": {
+      "type": "bf_car_maze_turn_to",
+      "role": "statement",
+      "api": "robot.maze_turn_to(...)",
+      "colour": "#00897b",
+      "categoryId": "05-maze",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"迷宫双轮 转至绝对角度\");\n            this.appendValueInput(\"ANGLE\").setCheck('Number');\n            this.appendDummyInput().appendField(\"°\");\n            this.appendValueInput(\"MAX_PCT\").setCheck('Number').appendField(\"最大速度%\");\n            this.appendValueInput(\"MIN_PCT\").setCheck('Number').appendField(\"最小启动%\");\n            this.appendValueInput(\"TOL\").setCheck('Number').appendField(\"容差°\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#00897b\");\n            this.setTooltip(\"迷宫 PD 减速 + 防静摩擦卡死踢出 + 动态大角度超时 + 11 H桥刹车转至绝对角 (逆时针+, 顺时针-)\");\n        }",
+      "codegen": "const ang = V(block, 'ANGLE', 90);\n        const maxp = V(block, 'MAX_PCT', 100);\n        const minp = V(block, 'MIN_PCT', 62);\n        const tol = V(block, 'TOL', 0.5);\n        return call('maze_turn_to', [ang, 'max_pct=' + maxp, 'min_pct=' + minp, 'tol_deg=' + tol]);"
+    },
+    "bf_car_maze_turn_strict": {
+      "type": "bf_car_maze_turn_strict",
+      "role": "statement",
+      "api": "robot.maze_turn_strict(...)",
+      "colour": "#00897b",
+      "categoryId": "05-maze",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"迷宫双轮 严格转向到\");\n            this.appendValueInput(\"ANGLE\").setCheck('Number');\n            this.appendDummyInput().appendField(\"°\");\n            this.appendValueInput(\"TOL\").setCheck('Number').appendField(\"容差°\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#00897b\");\n            this.setTooltip(\"先按设定容差转向，若偶发未完全收敛则自动放宽至 >=1.0° 补调一次\");\n        }",
+      "codegen": "const ang = V(block, 'ANGLE', 90);\n        const tol = V(block, 'TOL', 0.5);\n        return call('maze_turn_strict', [ang, 'tol_deg=' + tol]);"
+    },
+    "bf_car_maze_turn_by": {
+      "type": "bf_car_maze_turn_by",
+      "role": "statement",
+      "api": "robot.maze_turn_by(...)",
+      "colour": "#00897b",
+      "categoryId": "05-maze",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"迷宫双轮 相对转向\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"逆时针左转 (+)\", \"1\"],\n                    [\"顺时针右转 (-)\", \"-1\"]\n                ]), \"DIR\");\n            this.appendValueInput(\"ANGLE\").setCheck('Number').appendField(\"角度\");\n            this.appendDummyInput().appendField(\"°\");\n            this.appendValueInput(\"MAX_PCT\").setCheck('Number').appendField(\"最大速度%\");\n            this.appendValueInput(\"MIN_PCT\").setCheck('Number').appendField(\"最小启动%\");\n            this.appendValueInput(\"TOL\").setCheck('Number').appendField(\"容差°\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#00897b\");\n            this.setTooltip(\"在当前航向基础上相对转向指定角度，带静摩擦踢出与 11 H桥刹车\");\n        }",
+      "codegen": "const dir = F(block, 'DIR', '1');\n        const ang = V(block, 'ANGLE', 90);\n        const maxp = V(block, 'MAX_PCT', 100);\n        const minp = V(block, 'MIN_PCT', 62);\n        const tol = V(block, 'TOL', 0.5);\n        const delta = (dir === '-1') ? ('-abs(' + ang + ')') : ('abs(' + ang + ')');\n        return call('maze_turn_by', [delta, 'max_pct=' + maxp, 'min_pct=' + minp, 'tol_deg=' + tol]);"
+    },
+    "bf_car_maze_snap_cardinal": {
+      "type": "bf_car_maze_snap_cardinal",
+      "role": "value",
+      "api": "robot.maze_snap_cardinal(...)",
+      "colour": "#00897b",
+      "categoryId": "05-maze",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"对齐正交主方向(0/90/180/-90°)\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"基于当前偏航角\", \"current\"],\n                    [\"基于输入角度\", \"custom\"]\n                ]), \"SOURCE\");\n            this.appendValueInput(\"ANGLE\").setCheck('Number');\n            this.appendDummyInput().appendField(\"°\");\n            this.setInputsInline(true);\n            this.setOutput(true, 'Number');\n            this.setColour(\"#00897b\");\n            this.setTooltip(\"将偏航角吸附到最接近的迷宫正交方向 (0° / 90° / 180° / -90°)，抑制累计跑偏\");\n        }",
+      "codegen": "const src = F(block, 'SOURCE', 'current');\n        const ang = V(block, 'ANGLE', 0);\n        return value('maze_snap_cardinal', src === 'custom' ? [ang] : []);"
+    },
+    "bf_car_maze_drive_heading": {
+      "type": "bf_car_maze_drive_heading",
+      "role": "statement",
+      "api": "robot.maze_drive_heading(...)",
+      "colour": "#00897b",
+      "categoryId": "05-maze",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"迷宫双轮 单步航向锁直行 速度(%)\");\n            this.appendValueInput(\"SPEED\").setCheck('Number');\n            this.appendDummyInput()\n                .appendField(\"目标角\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"沿用当前锁定目标\", \"current\"],\n                    [\"使用指定角度\", \"custom\"]\n                ]), \"MODE\");\n            this.appendValueInput(\"TARGET\").setCheck('Number');\n            this.appendDummyInput().appendField(\"°\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#00897b\");\n            this.setTooltip(\"放进循环里高频调用的单步航向锁直行纠偏 (默认 Kp=1.5, 最大纠偏=25%)\");\n        }",
+      "codegen": "const spd = V(block, 'SPEED', 100);\n        const mode = F(block, 'MODE', 'current');\n        const tgt = V(block, 'TARGET', 0);\n        const tgtArg = (mode === 'custom') ? ('target_deg=' + tgt) : 'target_deg=None';\n        return call('maze_drive_heading', [spd, tgtArg]);"
+    },
+    "bf_car_maze_approach_wall": {
+      "type": "bf_car_maze_approach_wall",
+      "role": "statement",
+      "api": "robot.maze_approach_wall(...)",
+      "colour": "#00897b",
+      "categoryId": "05-maze",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"迷宫 TOF 闭环对中停靠 距前墙\");\n            this.appendValueInput(\"TARGET_MM\").setCheck('Number');\n            this.appendValueInput(\"SPEED\").setCheck('Number').appendField(\"mm 速度%\");\n            this.appendValueInput(\"TOL_MM\").setCheck('Number').appendField(\"容差mm\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#00897b\");\n            this.setTooltip(\"两段式 TOF 慢速前后微调，稳稳停在格子正中 (如 180mm 格配 TOF=55mm)，按 KEY5 可急停\");\n        }",
+      "codegen": "const target_mm = V(block, 'TARGET_MM', 55);\n        const speed = V(block, 'SPEED', 58);\n        const tol_mm = V(block, 'TOL_MM', 4);\n        return call('maze_approach_wall', ['target_mm=' + target_mm, 'approach_pct=' + speed, 'tol_mm=' + tol_mm]);"
+    },
+    "bf_car_maze_read_tof_stable": {
+      "type": "bf_car_maze_read_tof_stable",
+      "role": "value",
+      "api": "robot.maze_read_tof_stable(...)",
+      "colour": "#00897b",
+      "categoryId": "05-maze",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"迷宫 TOF 静止多帧中值测距(mm) 采样\");\n            this.appendValueInput(\"SAMPLES\").setCheck('Number');\n            this.appendDummyInput().appendField(\"次\");\n            this.setInputsInline(true);\n            this.setOutput(true, 'Number');\n            this.setColour(\"#00897b\");\n            this.setTooltip(\"连续采样取中值滤波，超出量程/无遮挡时安全返回 999 (表示通道畅通)\");\n        }",
+      "codegen": "const samples = V(block, 'SAMPLES', 3);\n        return value('maze_read_tof_stable', ['samples=' + samples]);"
+    },
+    "bf_car_maze_move": {
+      "type": "bf_car_maze_move",
+      "role": "statement",
+      "api": "robot.maze_move(...)",
+      "colour": "#00897b",
+      "categoryId": "05-maze",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"迷宫双轮\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"前进\", \"forward\"],\n                    [\"后退\", \"backward\"],\n                    [\"原地左转\", \"left\"],\n                    [\"原地右转\", \"right\"]\n                ]), \"ACTION\");\n            this.appendValueInput(\"SPEED\").setCheck('Number').appendField(\"速度(%)\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#00897b\");\n        }",
+      "codegen": "const act = F(block, 'ACTION', 'forward');\n        const spd = V(block, 'SPEED', 40);\n        return call('maze_move', [\"'\" + act + \"'\", spd]);"
+    },
+    "bf_car_maze_drive": {
+      "type": "bf_car_maze_drive",
+      "role": "statement",
+      "api": "robot.maze_drive(...)",
+      "colour": "#00897b",
+      "categoryId": "05-maze",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput().appendField(\"迷宫双轮 差速 左轮(%)\");\n            this.appendValueInput(\"LEFT\").setCheck('Number');\n            this.appendValueInput(\"RIGHT\").setCheck('Number').appendField(\"右轮(%)\");\n            this.setInputsInline(true);\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#00897b\");\n        }",
+      "codegen": "const l = V(block, 'LEFT', 50);\n        const r = V(block, 'RIGHT', 50);\n        return call('maze_drive', [l, r]);"
+    },
+    "bf_car_maze_stop": {
+      "type": "bf_car_maze_stop",
+      "role": "statement",
+      "api": "robot.maze_stop(...)",
+      "colour": "#00897b",
+      "categoryId": "05-maze",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"迷宫双轮 停止方式\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"立即刹车 (11 Brake)\", \"True\"],\n                    [\"自由滑行 (00 Coast)\", \"False\"]\n                ]), \"BRAKE\");\n            this.setPreviousStatement(true, null);\n            this.setNextStatement(true, null);\n            this.setColour(\"#00897b\");\n        }",
+      "codegen": "const brk = F(block, 'BRAKE', 'True');\n        return call('maze_stop', ['brake=' + brk]);"
+    },
+    "bf_car_maze_key_pressed": {
+      "type": "bf_car_maze_key_pressed",
+      "role": "value",
+      "api": "robot.key_is_pressed(...)",
+      "colour": "#00897b",
+      "categoryId": "05-maze",
+      "blocklyInit": "\n        init: function () {\n            this.appendDummyInput()\n                .appendField(\"迷宫按键\")\n                .appendField(new Blockly.FieldDropdown([\n                    [\"KEY1 (IO35)\", \"1\"],\n                    [\"KEY2 (IO36)\", \"2\"],\n                    [\"KEY3 (IO37)\", \"3\"],\n                    [\"KEY4 (IO38)\", \"4\"],\n                    [\"KEY5 (IO39)\", \"5\"]\n                ]), \"KEY\")\n                .appendField(\"被按下?\");\n            this.setOutput(true, 'Boolean');\n            this.setColour(\"#00897b\");\n        }",
+      "codegen": "const k = F(block, 'KEY', '1');\n        return value('key_is_pressed', [k]);"
+    }
+  }
+}

@@ -1,0 +1,136 @@
+<!-- yugege v2.0 DRV8837 迷宫履带车库 -->
+<!-- type="company" block="block/yugege_maze.js" generator="generator/yugege_maze.js" lib="yugege_maze" -->
+<link rel="stylesheet" type="text/css" href="./css/yugege_maze.css"></link>
+<script type="text/javascript" src="./block/yugege_maze.js"></script>
+<script type="text/javascript" src="./generator/yugege_maze.js"></script>
+
+<category id="YG_MAZE_CAT_MAIN" name="Yugege Maze 迷宫导航" colour="#00897b">
+
+    <category id="YG_MAZE_HW" name="Setup 硬件初始化" colour="#00897b">
+        <label text="DRV8837四态控制：L(5,6 dir=-1) / R(16,17 dir=+1) 实车预设"></label>
+        <block type="yg_maze_init_track">
+            <field name="SIDE">L</field>
+            <value name="IN1"><shadow type="math_number"><field name="NUM">5</field></shadow></value>
+            <value name="IN2"><shadow type="math_number"><field name="NUM">6</field></shadow></value>
+            <field name="DIR">-1</field>
+            <field name="DECAY">slow</field>
+        </block>
+        <block type="yg_maze_init_track">
+            <field name="SIDE">R</field>
+            <value name="IN1"><shadow type="math_number"><field name="NUM">16</field></shadow></value>
+            <value name="IN2"><shadow type="math_number"><field name="NUM">17</field></shadow></value>
+            <field name="DIR">1</field>
+            <field name="DECAY">slow</field>
+        </block>
+        <block type="yg_maze_bind_imu"></block>
+        <block type="yg_maze_deinit"></block>
+    </category>
+
+    <category id="YG_MAZE_CALIB" name="Params 参数与标定" colour="#00796b">
+        <block type="yg_maze_init_default_params"></block>
+        <block type="yg_maze_set_straight_comp">
+            <value name="MINL"><shadow type="math_number"><field name="NUM">38</field></shadow></value>
+            <value name="MINR"><shadow type="math_number"><field name="NUM">34</field></shadow></value>
+            <value name="SCLL"><shadow type="math_number"><field name="NUM">1.0</field></shadow></value>
+            <value name="SCLR"><shadow type="math_number"><field name="NUM">0.92</field></shadow></value>
+            <value name="BASE"><shadow type="math_number"><field name="NUM">60</field></shadow></value>
+            <value name="RAMP"><shadow type="math_number"><field name="NUM">120</field></shadow></value>
+        </block>
+        <block type="yg_maze_set_heading_pid">
+            <value name="KP"><shadow type="math_number"><field name="NUM">2.0</field></shadow></value>
+            <value name="KI"><shadow type="math_number"><field name="NUM">0.4</field></shadow></value>
+            <value name="KD"><shadow type="math_number"><field name="NUM">0.05</field></shadow></value>
+            <value name="ICLP"><shadow type="math_number"><field name="NUM">15</field></shadow></value>
+            <value name="MCLR"><shadow type="math_number"><field name="NUM">30</field></shadow></value>
+        </block>
+        <block type="yg_maze_set_turn_comp">
+            <value name="MINL"><shadow type="math_number"><field name="NUM">45</field></shadow></value>
+            <value name="MINR"><shadow type="math_number"><field name="NUM">45</field></shadow></value>
+            <value name="SCLL"><shadow type="math_number"><field name="NUM">1.0</field></shadow></value>
+            <value name="SCLR"><shadow type="math_number"><field name="NUM">0.93</field></shadow></value>
+            <value name="MAXP"><shadow type="math_number"><field name="NUM">68</field></shadow></value>
+            <value name="RAMP"><shadow type="math_number"><field name="NUM">180</field></shadow></value>
+        </block>
+        <block type="yg_maze_set_turn_pd">
+            <value name="KP"><shadow type="math_number"><field name="NUM">2.3</field></shadow></value>
+            <value name="KD"><shadow type="math_number"><field name="NUM">0.12</field></shadow></value>
+            <value name="TOL"><shadow type="math_number"><field name="NUM">1.0</field></shadow></value>
+            <value name="SETMS"><shadow type="math_number"><field name="NUM">150</field></shadow></value>
+            <value name="TMO"><shadow type="math_number"><field name="NUM">4500</field></shadow></value>
+        </block>
+        <block type="yg_maze_set_antistall">
+            <value name="GZTH"><shadow type="math_number"><field name="NUM">5.0</field></shadow></value>
+            <value name="GZRC"><shadow type="math_number"><field name="NUM">10.0</field></shadow></value>
+            <value name="TRMS"><shadow type="math_number"><field name="NUM">80</field></shadow></value>
+            <value name="STEP"><shadow type="math_number"><field name="NUM">4.0</field></shadow></value>
+            <value name="INTV"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+            <value name="MAXB"><shadow type="math_number"><field name="NUM">22.0</field></shadow></value>
+        </block>
+        <block type="yg_maze_set_tof_stop">
+            <value name="STPMM"><shadow type="math_number"><field name="NUM">21</field></shadow></value>
+            <value name="DECMM"><shadow type="math_number"><field name="NUM">140</field></shadow></value>
+            <value name="CRSP"><shadow type="math_number"><field name="NUM">60</field></shadow></value>
+            <value name="HITS"><shadow type="math_number"><field name="NUM">2</field></shadow></value>
+            <value name="CLRMM"><shadow type="math_number"><field name="NUM">18</field></shadow></value>
+            <value name="BKMM"><shadow type="math_number"><field name="NUM">20</field></shadow></value>
+            <value name="BKP"><shadow type="math_number"><field name="NUM">44</field></shadow></value>
+        </block>
+        <block type="yg_maze_load_calib"></block>
+        <block type="yg_maze_save_calib"></block>
+    </category>
+
+    <category id="YG_MAZE_OPEN" name="Open-Loop 开环直驱" colour="#26a69a">
+        <block type="yg_maze_open_drive">
+            <value name="LPCT"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+            <value name="RPCT"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+        </block>
+        <block type="yg_maze_open_move">
+            <value name="PCT"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+        </block>
+        <block type="yg_maze_stop"></block>
+    </category>
+
+    <category id="YG_MAZE_TURN" name="Yaw Loop 航向闭环" colour="#00acc1">
+        <block type="yg_maze_drive_heading_time">
+            <value name="PCT"><shadow type="math_number"><field name="NUM">60</field></shadow></value>
+            <value name="MS"><shadow type="math_number"><field name="NUM">1000</field></shadow></value>
+        </block>
+        <block type="yg_maze_turn">
+            <value name="ANG"><shadow type="math_number"><field name="NUM">90</field></shadow></value>
+            <value name="MAXP"><shadow type="math_number"><field name="NUM">68</field></shadow></value>
+        </block>
+        <block type="yg_maze_snap_cardinal">
+            <value name="MAXP"><shadow type="math_number"><field name="NUM">68</field></shadow></value>
+        </block>
+        <block type="yg_maze_step_heading">
+            <value name="PCT"><shadow type="math_number"><field name="NUM">60</field></shadow></value>
+            <value name="YAW"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+        </block>
+        <block type="yg_maze_reset_heading_i"></block>
+    </category>
+
+    <category id="YG_MAZE_TOF" name="TOF Nav 测距联动" colour="#5c6bc0">
+        <block type="yg_maze_drive_until_tof">
+            <value name="PCT"><shadow type="math_number"><field name="NUM">60</field></shadow></value>
+            <value name="STPMM"><shadow type="math_number"><field name="NUM">21</field></shadow></value>
+            <value name="DECMM"><shadow type="math_number"><field name="NUM">140</field></shadow></value>
+        </block>
+        <block type="yg_maze_ensure_clearance">
+            <value name="CLRMM"><shadow type="math_number"><field name="NUM">18</field></shadow></value>
+            <value name="BKMM"><shadow type="math_number"><field name="NUM">20</field></shadow></value>
+            <value name="BKP"><shadow type="math_number"><field name="NUM">44</field></shadow></value>
+        </block>
+    </category>
+
+    <category id="YG_MAZE_TEST" name="Debug 校准与调试" colour="#ef6c00">
+        <block type="yg_maze_scan_deadzone">
+            <value name="START"><shadow type="math_number"><field name="NUM">20</field></shadow></value>
+            <value name="STEP"><shadow type="math_number"><field name="NUM">5</field></shadow></value>
+            <value name="MAXP"><shadow type="math_number"><field name="NUM">70</field></shadow></value>
+        </block>
+        <block type="yg_maze_test_track_open">
+            <value name="PCT"><shadow type="math_number"><field name="NUM">40</field></shadow></value>
+        </block>
+    </category>
+
+</category>

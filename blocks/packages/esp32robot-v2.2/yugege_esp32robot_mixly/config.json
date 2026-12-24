@@ -1,0 +1,11 @@
+{
+    "name": "yugege_esp32robot",
+    "version": "2.2.0",
+    "description": "🤖 宇哥哥esp32robot 机器人 Mixly 图形积木与 MicroPython 驱动库（12大分类 + 迷宫双轮DRV8837原生转向 + KEY1~5(IO35~39) + TOF050C测距 + 圆形RGB灯环 + boot安全启动与陀螺仪校准）",
+    "author": "宇哥哥",
+    "board": [
+        "esp32s3",
+        "mixgo_ce",
+        "mixgo_car"
+    ]
+}

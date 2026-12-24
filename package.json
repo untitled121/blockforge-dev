@@ -14,14 +14,23 @@
     "start:dev": "electron . --dev",
     "web": "python -m http.server 8899",
     "gen:boards": "node build/gen-boards.js",
-    "test:sync": "node test/code-sync.test.mjs",
+    "gen:car-blocks": "node scripts/gen-car-blocks.mjs",
+    "import:block-sdk-config": "node scripts/import-block-sdk-config.mjs",
+    "ingest:mixly-zips": "node scripts/ingest-mixly-zips.mjs",
+    "gen:sdk-blocks": "node scripts/gen-from-block-sdk-config.mjs",
+    "unpack:block-zips": "node scripts/unpack-block-zips.mjs",
+    "gen:block-modules": "node scripts/gen-block-modules.mjs",
+    "gen:ai-manifest": "node scripts/gen-ai-manifest.mjs",
+    "gen:ai-blocks": "node scripts/gen-ai-manifest.mjs",
+    "sync-sdk": "node scripts/gen-from-block-sdk-config.mjs && node scripts/verify-car-blocks.mjs",
+    "test:sync": "node test/unit/code-sync.test.mjs",
     "setup:toolchain": "node scripts/setup-toolchain.js",
     "vendor:codemirror": "node scripts/vendor-codemirror.js",
     "pack:web": "node build/pack-web.js",
     "serve:web": "node build/pack-web.js && python -m http.server 8901 --bind 127.0.0.1 --directory dist",
     "deploy:demo": "node build/pack-web.js && node build/minify.js && node build/publish-api.js --dir dist --branch gh-pages --repo untitled121/bf-demo --message 在线体验版",
     "minify": "node build/minify.js",
-    "dist": "electron-builder --win --x64"
+    "dist": "node scripts/verify-dist-prereqs.js && electron-builder --win --x64"
   },
   "dependencies": {
     "blockly": "^11.2.2"
@@ -40,24 +49,27 @@
     "productName": "BlockForge",
     "files": [
       "src/**/*",
+      "blocks/**/*",
       "boards/**/*",
       "profiles/**/*",
       "packages/**/*",
       "package.json"
     ],
     "extraResources": [
-      { "from": "GuJian", "to": "GuJian" },
+      {
+        "from": "firmware",
+        "to": "firmware",
+        "filter": ["**/*", "!archive/**", "!**/__pycache__/**", "!**/*.pyc"]
+      },
       { "from": "vendor/runtime", "to": "vendor/runtime" }
     ],
     "directories": {
       "output": "dist"
     },
     "win": {
-      "target": [
-        "nsis",
-        "portable"
-      ],
-      "icon": "build/icon.ico"
+      "target": "nsis",
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
     },
     "nsis": {
       "oneClick": false,

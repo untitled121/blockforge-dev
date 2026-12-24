@@ -1,0 +1,44 @@
+/* 🤖 宇哥哥esp32robot 分类样式优化 */
+[id^="YGG_ROBOT_"] .blocklyTreeIcon,
+[id^="ESP32S3R_"] .blocklyTreeIcon {
+    display: none !important;
+    width: 0 !important;
+    margin: 0 !important;
+}
+
+[id^="YGG_ROBOT_"].blocklyTreeRow,
+[id^="ESP32S3R_"].blocklyTreeRow {
+    display: flex !important;
+    align-items: center !important;
+    min-height: 40px !important;
+    border-radius: 0 20px 20px 0;
+    cursor: pointer;
+    margin-bottom: 2px;
+}
+
+[id="YGG_ROBOT_MAIN"].blocklyTreeRow,
+[id="ESP32S3R_MAIN"].blocklyTreeRow {
+    background: #4a90e2 !important;
+    color: #ffffff !important;
+    min-height: 48px !important;
+    border-left: 5px solid #2c3e50 !important;
+}
+
+[id="YGG_ROBOT_MAIN"] .blocklyTreeLabel,
+[id="ESP32S3R_MAIN"] .blocklyTreeLabel {
+    font-size: 16px !important;
+    font-weight: bold !important;
+}
+
+[id^="YGG_ROBOT_"]:not([id="YGG_ROBOT_MAIN"]) .blocklyTreeLabel,
+[id^="ESP32S3R_"]:not([id="ESP32S3R_MAIN"]) .blocklyTreeLabel {
+    padding-left: 0px !important;
+    font-size: 18px !important;
+    color: #333 !important;
+}
+
+[id^="YGG_ROBOT_"]:not([id="YGG_ROBOT_MAIN"]):hover,
+[id^="ESP32S3R_"]:not([id="ESP32S3R_MAIN"]):hover {
+    background-color: #e3f2fd !important;
+    border-left: 4px solid #4a90e2 !important;
+}

@@ -1,0 +1,12 @@
+{
+    "name": "yugege_diff",
+    "title": "Yugege Diff 双轮差速",
+    "version": "2.0.0",
+    "description": "Yugege Diff 双轮差速 v2.0（370 M3/M4 默认双通道 / M1M2 闲置通道锁定 / 一键默认参数 / 开环·PWM闭环·RPM闭环全分层）",
+    "author": "宇哥哥",
+    "board": [
+        "esp32s3",
+        "mixgo_ce",
+        "mixgo_car"
+    ]
+}

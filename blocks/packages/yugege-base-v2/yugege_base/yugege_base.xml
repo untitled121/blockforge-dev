@@ -1,0 +1,242 @@
+<!-- yugege v2.0 公共基础与外设库 -->
+<!-- type="company" block="block/yugege_base.js" generator="generator/yugege_base.js" lib="yugege_base" -->
+<link rel="stylesheet" type="text/css" href="./css/yugege_base.css"></link>
+<script type="text/javascript" src="./block/yugege_base.js"></script>
+<script type="text/javascript" src="./generator/yugege_base.js"></script>
+
+<category id="YG_BASE_CAT_MAIN" name="Yugege Base 核心外设" colour="#3f51b5">
+
+    <category id="YG_BASE_CAT_RTOS" name="System 系统与多任务" colour="#7e57c2">
+        <block type="yg_base_set_debug"></block>
+        <block type="yg_base_sleep_ms">
+            <value name="MS"><shadow type="math_number"><field name="NUM">100</field></shadow></value>
+        </block>
+        <block type="yg_base_ticks_ms"></block>
+        <block type="yg_base_rtos_init"></block>
+        <block type="yg_base_rtos_task">
+            <value name="STACK"><shadow type="math_number"><field name="NUM">8192</field></shadow></value>
+        </block>
+        <block type="yg_base_rtos_queue_create">
+            <value name="SZ"><shadow type="math_number"><field name="NUM">16</field></shadow></value>
+        </block>
+        <block type="yg_base_rtos_queue_send">
+            <value name="VAL"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+            <value name="MS"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+        </block>
+        <block type="yg_base_rtos_queue_recv">
+            <value name="MS"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+        </block>
+    </category>
+
+    <category id="YG_BASE_CAT_BUS" name="I2C 总线与复用" colour="#5c6bc0">
+        <label text="PCA9546ADR 4通道复用与GPIO守卫"></label>
+        <block type="yg_base_mux_init">
+            <value name="SDA"><shadow type="math_number"><field name="NUM">20</field></shadow></value>
+            <value name="SCL"><shadow type="math_number"><field name="NUM">19</field></shadow></value>
+        </block>
+        <block type="yg_base_mux_select"></block>
+        <block type="yg_base_mux_disable"></block>
+        <block type="yg_base_mux_channel"></block>
+        <block type="yg_base_gpio_allocations"></block>
+    </category>
+
+    <category id="YG_BASE_CAT_IO" name="Board 板载交互" colour="#26a69a">
+        <label text="物理按键状态机与命名急停"></label>
+        <block type="yg_base_keys_init"></block>
+        <block type="yg_base_keys_cfg">
+            <value name="DEB"><shadow type="math_number"><field name="NUM">30</field></shadow></value>
+            <value name="DBL"><shadow type="math_number"><field name="NUM">280</field></shadow></value>
+            <value name="LNG"><shadow type="math_number"><field name="NUM">800</field></shadow></value>
+        </block>
+        <block type="yg_base_keys_is_down"></block>
+        <block type="yg_base_keys_is_pressed"></block>
+        <block type="yg_base_keys_check_event"></block>
+        <block type="yg_base_keys_wait_press"></block>
+
+        <label text="板载RGB与无源蜂鸣器"></label>
+        <block type="yg_base_rgb_init">
+            <value name="PIN"><shadow type="math_number"><field name="NUM">48</field></shadow></value>
+            <value name="CNT"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+        </block>
+        <block type="yg_base_rgb_preset">
+            <value name="BRI"><shadow type="math_number"><field name="NUM">100</field></shadow></value>
+        </block>
+        <block type="yg_base_rgb_color">
+            <value name="R"><shadow type="math_number"><field name="NUM">255</field></shadow></value>
+            <value name="G"><shadow type="math_number"><field name="NUM">120</field></shadow></value>
+            <value name="B"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+            <value name="BRI"><shadow type="math_number"><field name="NUM">100</field></shadow></value>
+        </block>
+        <block type="yg_base_buz_init">
+            <value name="PIN"><shadow type="math_number"><field name="NUM">14</field></shadow></value>
+            <value name="FREQ"><shadow type="math_number"><field name="NUM">3000</field></shadow></value>
+        </block>
+        <block type="yg_base_buz_beep">
+            <value name="FREQ"><shadow type="math_number"><field name="NUM">2800</field></shadow></value>
+            <value name="MS"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+        </block>
+        <block type="yg_base_buz_preset"></block>
+    </category>
+
+    <category id="YG_BASE_CAT_POWER" name="Power 电源监测" colour="#66bb6a">
+        <block type="yg_base_bat_init_ph"></block>
+        <block type="yg_base_bat_init_adc">
+            <value name="PIN"><shadow type="math_number"><field name="NUM">7</field></shadow></value>
+            <value name="DIV"><shadow type="math_number"><field name="NUM">4.0</field></shadow></value>
+            <value name="LOW_V"><shadow type="math_number"><field name="NUM">6.8</field></shadow></value>
+        </block>
+        <block type="yg_base_bat_voltage"></block>
+        <block type="yg_base_bat_is_low"></block>
+    </category>
+
+    <category id="YG_BASE_CAT_IMU" name="MPU6050 姿态陀螺仪" colour="#ab47bc">
+        <block type="yg_base_imu_init">
+            <value name="SDA"><shadow type="math_number"><field name="NUM">20</field></shadow></value>
+            <value name="SCL"><shadow type="math_number"><field name="NUM">19</field></shadow></value>
+        </block>
+        <block type="yg_base_imu_init_mux"></block>
+        <block type="yg_base_imu_cfg">
+            <value name="SCALE"><shadow type="math_number"><field name="NUM">1.0</field></shadow></value>
+            <value name="COEF"><shadow type="math_number"><field name="NUM">0.98</field></shadow></value>
+        </block>
+        <block type="yg_base_imu_zero">
+            <value name="SAMPLES"><shadow type="math_number"><field name="NUM">500</field></shadow></value>
+        </block>
+        <block type="yg_base_imu_reset_yaw">
+            <value name="ANGLE"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+        </block>
+        <block type="yg_base_imu_update"></block>
+        <block type="yg_base_imu_get"></block>
+        <block type="yg_base_imu_calib_manual">
+            <value name="TARGET"><shadow type="math_number"><field name="NUM">360</field></shadow></value>
+        </block>
+        <block type="yg_base_imu_file_io"></block>
+    </category>
+
+    <category id="YG_BASE_CAT_TOF" name="TOF050C 激光测距" colour="#29b6f6">
+        <block type="yg_base_tof_init">
+            <value name="SDA"><shadow type="math_number"><field name="NUM">9</field></shadow></value>
+            <value name="SCL"><shadow type="math_number"><field name="NUM">8</field></shadow></value>
+        </block>
+        <block type="yg_base_tof_init_mux"></block>
+        <block type="yg_base_tof_cfg">
+            <value name="OFF"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+        </block>
+        <block type="yg_base_tof_read_mm"></block>
+        <block type="yg_base_tof_read_sample"></block>
+        <block type="yg_base_tof_flag"></block>
+    </category>
+
+    <category id="YG_BASE_CAT_COLOR" name="TCS34725 颜色识别" colour="#ec407a">
+        <block type="yg_base_color_init">
+            <value name="SDA"><shadow type="math_number"><field name="NUM">20</field></shadow></value>
+            <value name="SCL"><shadow type="math_number"><field name="NUM">19</field></shadow></value>
+            <value name="LED"><shadow type="math_number"><field name="NUM">-1</field></shadow></value>
+        </block>
+        <block type="yg_base_color_init_mux">
+            <value name="LED"><shadow type="math_number"><field name="NUM">-1</field></shadow></value>
+        </block>
+        <block type="yg_base_color_cfg">
+            <value name="KR"><shadow type="math_number"><field name="NUM">1.0</field></shadow></value>
+            <value name="KG"><shadow type="math_number"><field name="NUM">1.0</field></shadow></value>
+            <value name="KB"><shadow type="math_number"><field name="NUM">1.0</field></shadow></value>
+        </block>
+        <block type="yg_base_color_calib_white">
+            <value name="SAMPLES"><shadow type="math_number"><field name="NUM">5</field></shadow></value>
+        </block>
+        <block type="yg_base_color_read"></block>
+        <block type="yg_base_color_is"></block>
+    </category>
+
+    <category id="YG_BASE_CAT_RING" name="WS2812 圆形灯环" colour="#ffa726">
+        <block type="yg_base_ring_init">
+            <value name="PIN"><shadow type="math_number"><field name="NUM">21</field></shadow></value>
+            <value name="CNT"><shadow type="math_number"><field name="NUM">16</field></shadow></value>
+        </block>
+        <block type="yg_base_ring_cfg">
+            <value name="BRI"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+            <value name="OFF"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+        </block>
+        <block type="yg_base_ring_fill"></block>
+        <block type="yg_base_ring_angle">
+            <value name="ANG"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+            <value name="W"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+        </block>
+        <block type="yg_base_ring_half"></block>
+        <block type="yg_base_ring_bar">
+            <value name="VAL"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+            <value name="MAX"><shadow type="math_number"><field name="NUM">100</field></shadow></value>
+        </block>
+        <block type="yg_base_ring_step">
+            <value name="STEP"><shadow type="math_number"><field name="NUM">2</field></shadow></value>
+        </block>
+    </category>
+
+    <category id="YG_BASE_CAT_OLED" name="OLED 显示屏" colour="#78909c">
+        <block type="yg_base_oled_init">
+            <value name="SDA"><shadow type="math_number"><field name="NUM">20</field></shadow></value>
+            <value name="SCL"><shadow type="math_number"><field name="NUM">19</field></shadow></value>
+        </block>
+        <block type="yg_base_oled_init_mux"></block>
+        <block type="yg_base_oled_cfg">
+            <value name="BRI"><shadow type="math_number"><field name="NUM">128</field></shadow></value>
+        </block>
+        <block type="yg_base_oled_ctrl"></block>
+        <block type="yg_base_oled_lines">
+            <value name="L1"><shadow type="text"><field name="TEXT">READY</field></shadow></value>
+            <value name="L2"><shadow type="text"><field name="TEXT">yugege v2.0</field></shadow></value>
+            <value name="L3"><shadow type="text"><field name="TEXT"></field></shadow></value>
+        </block>
+        <block type="yg_base_oled_sync">
+            <value name="VBAT"><shadow type="math_number"><field name="NUM">7.4</field></shadow></value>
+            <value name="YAW"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+            <value name="SPD"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+        </block>
+    </category>
+
+    <category id="YG_BASE_CAT_EXT_MOTOR" name="Actuator 外接执行器" colour="#ef5350">
+        <block type="yg_base_ext_init">
+            <value name="IN1"><shadow type="math_number"><field name="NUM">10</field></shadow></value>
+            <value name="IN2"><shadow type="math_number"><field name="NUM">11</field></shadow></value>
+            <value name="EA"><shadow type="math_number"><field name="NUM">-1</field></shadow></value>
+            <value name="EB"><shadow type="math_number"><field name="NUM">-1</field></shadow></value>
+        </block>
+        <block type="yg_base_ext_cfg">
+            <value name="TPR"><shadow type="math_number"><field name="NUM">1060.8</field></shadow></value>
+            <value name="DZ"><shadow type="math_number"><field name="NUM">25</field></shadow></value>
+            <value name="FK"><shadow type="math_number"><field name="NUM">2.4</field></shadow></value>
+        </block>
+        <block type="yg_base_ext_run_pct">
+            <value name="PCT"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+        </block>
+        <block type="yg_base_ext_stop"></block>
+        <block type="yg_base_ext_calib_ff"></block>
+        <block type="yg_base_ext_run_rpm">
+            <value name="RPM"><shadow type="math_number"><field name="NUM">60</field></shadow></value>
+            <value name="MS"><shadow type="math_number"><field name="NUM">1000</field></shadow></value>
+        </block>
+        <block type="yg_base_ext_ticks"></block>
+    </category>
+
+    <category id="YG_BASE_CAT_WIRELESS" name="Wireless 无线与遥控" colour="#42a5f5">
+        <label text="BLE 低功耗手柄"></label>
+        <block type="yg_base_pad_init"></block>
+        <block type="yg_base_pad_connect">
+            <value name="MS"><shadow type="math_number"><field name="NUM">5000</field></shadow></value>
+        </block>
+        <block type="yg_base_pad_connected"></block>
+        <block type="yg_base_pad_btn"></block>
+        <block type="yg_base_pad_axis"></block>
+
+        <label text="ESP-NOW 无线通信"></label>
+        <block type="yg_base_espnow_init">
+            <value name="CH"><shadow type="math_number"><field name="NUM">1</field></shadow></value>
+        </block>
+        <block type="yg_base_espnow_send">
+            <value name="DATA"><shadow type="text"><field name="TEXT">GO</field></shadow></value>
+        </block>
+        <block type="yg_base_espnow_avail"></block>
+        <block type="yg_base_espnow_read"></block>
+    </category>
+
+</category>

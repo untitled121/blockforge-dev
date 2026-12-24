@@ -1,0 +1,12 @@
+{
+    "name": "yugege_base",
+    "title": "Yugege Base 核心外设",
+    "version": "2.0.0",
+    "description": "Yugege Base 核心外设 v2.0（System调试与RTOS / GPIO冲突守卫 / PCA9546四路复用 / 按键RGB蜂鸣器 / 电池 / MPU6050 / TOF050C / TCS34725 / WS2812 / 按需OLED / 外接电机 / BLE与ESPNOW）",
+    "author": "宇哥哥",
+    "board": [
+        "esp32s3",
+        "mixgo_ce",
+        "mixgo_car"
+    ]
+}

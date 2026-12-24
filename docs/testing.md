@@ -7,6 +7,11 @@
 ## 三步验证
 
 ```bash
+# 0) 无界面单元测试（code-sync、AI 解析/清洗）
+npm run test:sync
+node test/unit/ai-parse.test.mjs
+node test/unit/ai-sanitize.test.mjs
+
 # 1) 板卡 JSON 汇总（动了 boards/ 下的文件必须执行）
 npm run gen:boards
 

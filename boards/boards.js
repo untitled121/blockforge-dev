@@ -59,20 +59,16 @@ window.BF_BOARDS = [
       "encoder",
       "line",
       "color",
-      "oled"
+      "oled",
+      "mecanum",
+      "skid",
+      "diff",
+      "maze",
+      "tof",
+      "ring"
     ],
     "categories": [
-      "car_structure",
-      "car_motion",
-      "car_motor",
-      "car_line",
-      "car_input",
-      "car_led",
-      "car_sound",
-      "car_sense",
-      "car_color",
-      "car_oled",
-      "car_debug",
+      "car_sdk",
       "control",
       "logic",
       "math",
@@ -84,6 +80,6 @@ window.BF_BOARDS = [
       "syncBoardLibs": false
     },
     "pinLabel": "GPIO",
-    "notes": "需已刷入伙伴提供的 MicroPython 固件。USB 19/20 勿作普通 GPIO。见 docs/firmware-contract.md"
+    "notes": "需已烧录 firmware/firmware_sc.bin（内置加密 API）。USB 19/20 勿作普通 GPIO。见 docs/firmware-contract.md"
   }
 ];

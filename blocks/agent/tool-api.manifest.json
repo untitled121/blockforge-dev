@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "kind": "tool",
+  "description": "IDE/桌面端工具类能力，不生成 bf_car 积木，仅供 Agent 避免与驱动类混淆",
+  "entries": [
+    {
+      "id": "license_apply",
+      "title": "主控激活",
+      "python": "import mydemo; mydemo.license_apply(\"MYD1....\")",
+      "where": "BlockForge 顶栏「激活主控」",
+      "agentRule": "勿生成激活积木；用户需在 IDE 完成，main.py 通常不写"
+    },
+    {
+      "id": "firmware_flash",
+      "title": "初始化固件",
+      "where": "顶栏 / flash_auto.py",
+      "agentRule": "烧录 firmware_8.bin / firmware_16.bin，不是用户程序"
+    },
+    {
+      "id": "upload_main",
+      "title": "上传 main.py",
+      "where": "顶栏上传",
+      "agentRule": "传输用户 Python，与 API 清单无关"
+    },
+    {
+      "id": "bare_micropython",
+      "title": "裸机 MicroPython",
+      "python": "machine.Pin + neopixel.NeoPixel（板载灯常见 GPIO48）",
+      "agentRule": "用户说「不调用库」时输出 JSON 字段 code，勿用 yugege 积木"
+    }
+  ]
+}

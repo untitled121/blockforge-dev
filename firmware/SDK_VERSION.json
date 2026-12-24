@@ -1,0 +1,14 @@
+{
+  "name": "yugege_esp32robot",
+  "version": "2.2.0",
+  "label": "ESP32-S3 竞赛小车 SDK（API 内置于固件）",
+  "firmwareFile": "firmware_16.bin",
+  "firmwareByFlashMb": {
+    "8": ["firmware_8.bin", "firmware_sc_8.bin"],
+    "16": ["firmware_16.bin", "firmware_sc.bin"]
+  },
+  "flashLayoutNote": "8MB Flash 烧 firmware_8.bin；16MB 烧 firmware_16.bin。「初始化固件」会读芯片 Flash 容量自动选择；二者分区表不可混刷。",
+  "libraryDelivery": "embedded-encrypted",
+  "released": "",
+  "notes": "仓库不再分发明文 .py；刷入对应布局固件后即可 import yugege_robot。"
+}

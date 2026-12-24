@@ -1,0 +1,135 @@
+<!-- yugege v2.0 双轮差速底盘库 -->
+<!-- type="company" block="block/yugege_diff.js" generator="generator/yugege_diff.js" lib="yugege_diff" -->
+<link rel="stylesheet" type="text/css" href="./css/yugege_diff.css"></link>
+<script type="text/javascript" src="./block/yugege_diff.js"></script>
+<script type="text/javascript" src="./generator/yugege_diff.js"></script>
+
+<category id="YG_DIFF_CAT_MAIN" name="Yugege Diff 双轮差速" colour="#2e7d32">
+
+    <category id="YG_DIFF_HW" name="Setup 硬件初始化" colour="#2e7d32">
+        <label text="摆放B：请分别初始化 左轮(L) 与 右轮(R)"></label>
+        <block type="yg_diff_init_wheel">
+            <field name="SIDE">L</field>
+            <value name="IN1"><shadow type="math_number"><field name="NUM">15</field></shadow></value>
+            <value name="IN2"><shadow type="math_number"><field name="NUM">16</field></shadow></value>
+            <field name="DIR">1</field>
+            <value name="EA"><shadow type="math_number"><field name="NUM">17</field></shadow></value>
+            <value name="EB"><shadow type="math_number"><field name="NUM">18</field></shadow></value>
+            <field name="EINV">-1</field>
+        </block>
+        <block type="yg_diff_init_wheel">
+            <field name="SIDE">R</field>
+            <value name="IN1"><shadow type="math_number"><field name="NUM">4</field></shadow></value>
+            <value name="IN2"><shadow type="math_number"><field name="NUM">5</field></shadow></value>
+            <field name="DIR">-1</field>
+            <value name="EA"><shadow type="math_number"><field name="NUM">6</field></shadow></value>
+            <value name="EB"><shadow type="math_number"><field name="NUM">7</field></shadow></value>
+            <field name="EINV">-1</field>
+        </block>
+        <block type="yg_diff_lock_idle"></block>
+        <block type="yg_diff_bind_imu"></block>
+        <block type="yg_diff_deinit"></block>
+    </category>
+
+    <category id="YG_DIFF_CALIB" name="Params 参数与标定" colour="#388e3c">
+        <block type="yg_diff_init_default_params"></block>
+        <block type="yg_diff_set_geometry">
+            <value name="CIRC"><shadow type="math_number"><field name="NUM">210</field></shadow></value>
+            <value name="TRACK"><shadow type="math_number"><field name="NUM">172</field></shadow></value>
+            <value name="TPR"><shadow type="math_number"><field name="NUM">937</field></shadow></value>
+        </block>
+        <block type="yg_diff_set_pwm_tuning">
+            <value name="MIN"><shadow type="math_number"><field name="NUM">9</field></shadow></value>
+            <value name="ACC"><shadow type="math_number"><field name="NUM">35</field></shadow></value>
+            <value name="DEC"><shadow type="math_number"><field name="NUM">25</field></shadow></value>
+            <value name="HKP"><shadow type="math_number"><field name="NUM">2.0</field></shadow></value>
+        </block>
+        <block type="yg_diff_set_rpm_ff">
+            <value name="DZ"><shadow type="math_number"><field name="NUM">30.84</field></shadow></value>
+            <value name="FK"><shadow type="math_number"><field name="NUM">1.764</field></shadow></value>
+            <value name="MAXR"><shadow type="math_number"><field name="NUM">182.4</field></shadow></value>
+        </block>
+        <block type="yg_diff_set_rpm_pi">
+            <value name="KP"><shadow type="math_number"><field name="NUM">1.5</field></shadow></value>
+            <value name="KI"><shadow type="math_number"><field name="NUM">13.0</field></shadow></value>
+            <value name="IB"><shadow type="math_number"><field name="NUM">25</field></shadow></value>
+            <value name="RAMP"><shadow type="math_number"><field name="NUM">200</field></shadow></value>
+            <value name="YKP"><shadow type="math_number"><field name="NUM">2.2</field></shadow></value>
+            <value name="YFL"><shadow type="math_number"><field name="NUM">0.4</field></shadow></value>
+        </block>
+        <block type="yg_diff_set_yaw_turn">
+            <value name="TKP"><shadow type="math_number"><field name="NUM">2.0</field></shadow></value>
+            <value name="MAXR"><shadow type="math_number"><field name="NUM">100</field></shadow></value>
+            <value name="MINR"><shadow type="math_number"><field name="NUM">10</field></shadow></value>
+            <value name="TOL"><shadow type="math_number"><field name="NUM">0.7</field></shadow></value>
+            <value name="SETMS"><shadow type="math_number"><field name="NUM">150</field></shadow></value>
+        </block>
+        <block type="yg_diff_load_calib"></block>
+        <block type="yg_diff_save_calib"></block>
+    </category>
+
+    <category id="YG_DIFF_OPEN" name="Open-Loop 开环直驱" colour="#43a047">
+        <block type="yg_diff_open_drive">
+            <value name="LPCT"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+            <value name="RPCT"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+        </block>
+        <block type="yg_diff_open_move">
+            <value name="PCT"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+        </block>
+        <block type="yg_diff_teleop_pad">
+            <value name="MAXP"><shadow type="math_number"><field name="NUM">60</field></shadow></value>
+        </block>
+        <block type="yg_diff_stop"></block>
+    </category>
+
+    <category id="YG_DIFF_PWM" name="PWM Loop PWM闭环" colour="#00897b">
+        <block type="yg_diff_pwm_move">
+            <value name="PCT"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+            <value name="MS"><shadow type="math_number"><field name="NUM">1000</field></shadow></value>
+        </block>
+        <block type="yg_diff_pwm_distance">
+            <value name="PCT"><shadow type="math_number"><field name="NUM">50</field></shadow></value>
+            <value name="DIST"><shadow type="math_number"><field name="NUM">500</field></shadow></value>
+        </block>
+        <block type="yg_diff_pwm_step_heading">
+            <value name="PCT"><shadow type="math_number"><field name="NUM">45</field></shadow></value>
+            <value name="YAW"><shadow type="math_number"><field name="NUM">0</field></shadow></value>
+        </block>
+        <block type="yg_diff_pwm_turn">
+            <value name="ANG"><shadow type="math_number"><field name="NUM">90</field></shadow></value>
+            <value name="MAXP"><shadow type="math_number"><field name="NUM">45</field></shadow></value>
+        </block>
+    </category>
+
+    <category id="YG_DIFF_RPM" name="RPM Loop RPM闭环" colour="#5c6bc0">
+        <block type="yg_diff_rpm_move">
+            <value name="RPM"><shadow type="math_number"><field name="NUM">120</field></shadow></value>
+            <value name="MS"><shadow type="math_number"><field name="NUM">1500</field></shadow></value>
+        </block>
+        <block type="yg_diff_rpm_distance">
+            <value name="RPM"><shadow type="math_number"><field name="NUM">100</field></shadow></value>
+            <value name="DIST"><shadow type="math_number"><field name="NUM">500</field></shadow></value>
+        </block>
+        <block type="yg_diff_rpm_turn">
+            <value name="ANG"><shadow type="math_number"><field name="NUM">90</field></shadow></value>
+            <value name="MAXR"><shadow type="math_number"><field name="NUM">100</field></shadow></value>
+        </block>
+    </category>
+
+    <category id="YG_DIFF_TEST" name="Debug 校准与调试" colour="#ef6c00">
+        <block type="yg_diff_calib_ff"></block>
+        <block type="yg_diff_verify_ppr">
+            <value name="SEC"><shadow type="math_number"><field name="NUM">10</field></shadow></value>
+        </block>
+        <block type="yg_diff_test_wheel_open">
+            <value name="PCT"><shadow type="math_number"><field name="NUM">40</field></shadow></value>
+        </block>
+        <block type="yg_diff_test_wheel_rpm">
+            <value name="RPM"><shadow type="math_number"><field name="NUM">100</field></shadow></value>
+            <value name="MS"><shadow type="math_number"><field name="NUM">1500</field></shadow></value>
+        </block>
+        <block type="yg_diff_get_encoder"></block>
+        <block type="yg_diff_clear_encoder"></block>
+    </category>
+
+</category>

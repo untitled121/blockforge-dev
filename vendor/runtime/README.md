@@ -4,7 +4,7 @@
 
 | 组件 | 用途 |
 |------|------|
-| 嵌入式 Python 3.12 | 运行 GuJian `flash_auto.py` |
+| 嵌入式 Python 3.12 | 运行 `firmware/tools/flash_auto.py` |
 | mpremote | 日常上传 `main.py` |
 | esptool | 初始化固件烧录 |
 | pyserial | 串口 |

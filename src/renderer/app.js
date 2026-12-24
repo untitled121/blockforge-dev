@@ -30,6 +30,9 @@
     return 'auto';
   }
 
+  var boardChangeListeners = [];
+  var aiPreviewWorkspace = null;
+
   var state = {
     board: null,
     workspace: null,
@@ -131,6 +134,8 @@
     btnVerify: $('btnVerify'),
     btnUpload: $('btnUpload'),
     btnInitFirmware: $('btnInitFirmware'),
+    btnLicenseDevice: $('btnLicenseDevice'),
+    btnDeviceCheck: $('btnDeviceCheck'),
     btnSyncDrivers: $('btnSyncDrivers'),
     btnSyncFromBlocks: $('btnSyncFromBlocks'),
     codeSyncModeSelect: $('codeSyncModeSelect'),
@@ -149,6 +154,7 @@
     btnSerialClear: $('btnSerialClear'),
     serialInput: $('serialInput'),
     serialAutoScroll: $('serialAutoScroll'),
+    serialNoReset: $('serialNoReset'),
     statusText: $('statusText'),
     toolchainInfo: $('toolchainInfo'),
     btnWinMin: $('btnWinMin'),
@@ -238,6 +244,11 @@
     el.logView.textContent += line;
     el.logView.scrollTop = el.logView.scrollHeight;
     activityFeed(line);
+  }
+
+  function switchSideTab(tabName) {
+    var tab = document.querySelector('.tab[data-tab="' + tabName + '"]');
+    if (tab) tab.click();
   }
 
   function mpyCodeFromBlocks() {
@@ -365,6 +376,16 @@
     });
   }
 
+  function setMpyTopbarVisible(mpy) {
+    var disp = mpy ? '' : 'none';
+    document.querySelectorAll('.btn-mpy-only').forEach(function (node) {
+      node.style.display = disp;
+    });
+    if (el.btnInitFirmware) el.btnInitFirmware.style.display = disp;
+    if (el.btnLicenseDevice) el.btnLicenseDevice.style.display = disp;
+    if (el.btnDeviceCheck) el.btnDeviceCheck.style.display = disp;
+  }
+
   function updateCodePanelMode() {
     var mpy = isMicroPythonBoard();
     var mode = editorModeForBoard();
@@ -376,8 +397,8 @@
       refreshEditorLayout();
     }
     if (el.btnVerify) el.btnVerify.style.display = mpy ? 'none' : '';
-    if (el.btnInitFirmware) el.btnInitFirmware.style.display = mpy ? '' : 'none';
-    if (el.btnSyncDrivers) el.btnSyncDrivers.style.display = mpy ? '' : 'none';
+    setMpyTopbarVisible(mpy);
+    if (el.btnSyncDrivers) el.btnSyncDrivers.style.display = 'none';
     if (el.btnUpload) el.btnUpload.textContent = '上传';
   }
 
@@ -646,6 +667,140 @@
     }
   }
 
+  function notifyBoardChange() {
+    boardChangeListeners.forEach(function (cb) {
+      try { cb(state.board); } catch (e) { /* ignore */ }
+    });
+  }
+
+  function ensureAiPreviewWorkspace() {
+    if (aiPreviewWorkspace) return aiPreviewWorkspace;
+    var host = document.getElementById('aiPreviewBlockly');
+    if (!host) return null;
+    try {
+      aiPreviewWorkspace = Blockly.inject(host, {
+        toolbox: { kind: 'flyout', contents: [] },
+        readOnly: true,
+        scrollbars: false,
+        sounds: false,
+        renderer: 'zelos'
+      });
+    } catch (e) {
+      aiPreviewWorkspace = Blockly.inject(host, {
+        toolbox: { kind: 'flyout', contents: [] },
+        readOnly: true,
+        scrollbars: false,
+        sounds: false,
+        renderer: 'geras'
+      });
+    }
+    return aiPreviewWorkspace;
+  }
+
+  function previewWorkspace(workspaceJson) {
+    var ws = ensureAiPreviewWorkspace();
+    var result = {
+      ok: false,
+      loadOk: false,
+      code: '',
+      issues: [],
+      blockCount: 0,
+      error: ''
+    };
+    if (!ws) {
+      result.error = '预览工作区未初始化';
+      return result;
+    }
+    if (state.board) BF.currentBoard = state.board;
+    ws.clear();
+    try {
+      var toLoad = workspaceJson || {};
+      if (BF.aiWorkspaceSanitize && BF.aiWorkspaceSanitize.sanitizeWorkspace) {
+        toLoad = BF.aiWorkspaceSanitize.sanitizeWorkspace(toLoad);
+      }
+      Blockly.serialization.workspaces.load(toLoad, ws);
+      result.loadOk = true;
+      result.blockCount = ws.getAllBlocks(false).length;
+      if (isMicroPythonBoard()) {
+        result.code = mpyCodeFromBlocksPreview(ws);
+      } else if (BF.generator && BF.generator.workspaceToCode) {
+        result.code = BF.generator.workspaceToCode(ws);
+      }
+      result.issues = preflight(ws, state.board);
+      result.ok = result.loadOk;
+    } catch (err) {
+      result.error = err.message || String(err);
+    }
+    return result;
+  }
+
+  function mpyCodeFromBlocksPreview(workspace) {
+    if (BF.mpyGenerator && BF.mpyGenerator.workspaceToCode) {
+      try {
+        return BF.mpyGenerator.workspaceToCode(workspace);
+      } catch (err) {
+        return '# 代码生成失败：' + err.message;
+      }
+    }
+    return '';
+  }
+
+  function applyAiRawCode(code, summary) {
+    var t = String(code || '').trim();
+    if (!t) return;
+    state.codeSyncMode = 'manual';
+    if (el.codeSyncModeSelect) el.codeSyncModeSelect.value = 'manual';
+    setEditorText(t, { focus: true });
+    state.codeDirty = true;
+    markEditorDirty(true);
+    setStatus(summary || '裸机代码已写入编辑器', 'is-ok');
+  }
+
+  function applyWorkspace(workspaceJson, options) {
+    options = options || {};
+    if (!state.workspace) return;
+
+    function doApply() {
+      var toLoad = workspaceJson || {};
+      if (BF.aiWorkspaceSanitize && BF.aiWorkspaceSanitize.sanitizeWorkspace) {
+        toLoad = BF.aiWorkspaceSanitize.sanitizeWorkspace(toLoad);
+      }
+      state.workspace.clear();
+      Blockly.serialization.workspaces.load(toLoad, state.workspace);
+      state.projectPath = null;
+      state.codeDirty = false;
+      markEditorDirty(false);
+      refreshCode({ force: true });
+      autosave();
+      Blockly.svgResize(state.workspace);
+      setStatus('AI 生成的积木已应用到画布', 'is-ok');
+      if (options.onDone) options.onDone();
+    }
+
+    if (options.skipConfirm || !state.workspace.getAllBlocks(false).length) {
+      doApply();
+    } else {
+      bfConfirm('将用 AI 生成的积木替换当前画布内容，确定吗？', function (ok) {
+        if (ok) doApply();
+      });
+    }
+  }
+
+  function getEditorContext() {
+    var blocks = state.workspace ? state.workspace.getAllBlocks(false) : [];
+    var types = [];
+    blocks.forEach(function (b) {
+      if (types.indexOf(b.type) < 0) types.push(b.type);
+    });
+    var code = getActiveCodeText();
+    if (code.length > 2000) code = code.slice(0, 2000) + '\n…';
+    return {
+      board: state.board,
+      blockTypes: types,
+      codeSnippet: code
+    };
+  }
+
   function applyBoard(board, rebuildToolbox) {
     state.board = board || defaultBoard();
     BF.currentBoard = state.board;
@@ -655,12 +810,13 @@
     if (el.boardSelect && state.board) el.boardSelect.value = state.board.id;
 
     if (state.workspace && rebuildToolbox !== false) {
-      state.workspace.updateToolbox(BF.buildToolbox(board));
+      state.workspace.updateToolbox(BF.buildToolbox(state.board));
     }
     refreshPinFields();
     refreshCode();
     updateCodePanelMode();
     detectToolchain();
+    notifyBoardChange();
   }
 
   /** 板卡切换后，把已放置在画布上的引脚下拉项换成新板卡的引脚 */
@@ -747,6 +903,7 @@
       Blockly.svgResize(state.workspace);
       refreshEditorLayout();
     });
+
   }
 
   function restoreOrExample() {
@@ -774,7 +931,7 @@
     applyBoard(defaultBoard(), true);
     el.boardSelect.value = state.board.id;
     refreshCode();
-    setStatus('竞赛小车 · 拖积木或在右侧编辑 Python 后上传', 'is-ok');
+    setStatus('就绪', 'is-ok');
   }
 
   /* ================= 文件操作 ================= */
@@ -866,12 +1023,11 @@
     }
     var port = el.portSelect.value;
     if (!port) {
-      setStatus('请先选择 UART 串口（CH340 一侧）', 'is-err');
+      setStatus('请先选择串口', 'is-err');
       return;
     }
-    var msg = kind === 'init'
-      ? '将全片擦除并烧录 GuJian 固件，并预装 drivers。\n请关闭 Thonny，确认继续？'
-      : '将覆盖板载底层驱动（chassis.py 等），不修改 main.py。\n确认继续？';
+    if (kind !== 'init') return;
+    var msg = '将按板载 Flash 容量自动烧录固件，会清除激活信息与程序。继续？';
     var ok = await new Promise(function (resolve) {
       bfConfirm(msg, function (r) { resolve(r); });
     });
@@ -879,22 +1035,61 @@
 
     state.compiling = true;
     setBusyButtons(true);
-    setStatus(kind === 'init' ? '正在初始化固件…' : '正在同步驱动…', 'is-busy');
-    var actKind = kind === 'init' ? 'firmware-init' : 'firmware-sync';
-    activityBegin(actKind, kind === 'init' ? '正在初始化固件' : '正在同步底层驱动');
-    log('=== ' + (kind === 'init' ? '初始化固件' : '同步驱动') + ' @ ' + new Date().toLocaleTimeString() + ' ===');
+    setStatus('正在初始化固件…', 'is-busy');
+    activityBegin('firmware-init', '正在初始化固件');
+    log('=== 初始化固件 @ ' + new Date().toLocaleTimeString() + ' ===');
 
     try {
-      var res = kind === 'init'
-        ? await bridge.firmware.init(port)
-        : await bridge.firmware.syncDrivers(port);
+      var res = await bridge.firmware.init(port);
       if (res.output) {
         log(res.output);
         activityFeed(res.output);
       }
-      var okMsg = kind === 'init' ? '固件流程已结束，可尝试上传 main.py' : '驱动已同步到板载';
+      var okMsg = '固件已写入';
       setStatus(res.ok ? '操作完成' : (res.error || '失败'), res.ok ? 'is-ok' : 'is-err');
-      activityEnd(!!res.ok, res.ok ? okMsg : (res.error || '请查看完整日志'));
+      activityEnd(!!res.ok, res.ok ? okMsg : (res.error || '失败'));
+    } catch (e) {
+      setStatus(e.message, 'is-err');
+      activityEnd(false, e.message);
+    } finally {
+      state.compiling = false;
+      setBusyButtons(false);
+    }
+  }
+
+  async function runDeviceCheck() {
+    if (!bridge || !bridge.transport || !bridge.transport.healthCheck) {
+      setStatus('请使用桌面客户端', 'is-err');
+      return;
+    }
+    if (!isMicroPythonBoard()) {
+      setStatus('仅 MicroPython 竞赛小车支持自检', 'is-err');
+      return;
+    }
+    var port = el.portSelect.value;
+    if (!port) {
+      setStatus('请先选择串口', 'is-err');
+      return;
+    }
+    if (state.serialOpen && bridge.serial) {
+      try { await bridge.serial.close(); } catch (_) { /* noop */ }
+      state.serialOpen = false;
+      if (el.btnSerialToggle) el.btnSerialToggle.textContent = '打开串口';
+      if (el.serialInput) el.serialInput.disabled = true;
+    }
+    state.compiling = true;
+    setBusyButtons(true);
+    switchSideTab('log');
+    setStatus('正在设备自检…', 'is-busy');
+    activityBegin('upload', '设备自检');
+    try {
+      var res = await bridge.transport.healthCheck(port);
+      var ok = !!(res && res.ok);
+      setStatus(
+        ok ? '自检完成' : (res.error || '自检未通过'),
+        ok ? 'is-ok' : 'is-err'
+      );
+      activityEnd(ok, ok ? '见日志结论' : (res.error || '自检失败'));
     } catch (e) {
       setStatus(e.message, 'is-err');
       activityEnd(false, e.message);
@@ -908,6 +1103,8 @@
     el.btnVerify.disabled = disabled;
     el.btnUpload.disabled = disabled;
     if (el.btnInitFirmware) el.btnInitFirmware.disabled = disabled;
+    if (el.btnLicenseDevice) el.btnLicenseDevice.disabled = disabled;
+    if (el.btnDeviceCheck) el.btnDeviceCheck.disabled = disabled;
     if (el.btnSyncDrivers) el.btnSyncDrivers.disabled = disabled;
   }
 
@@ -934,16 +1131,36 @@
         setStatus('需要更新桌面端（transport 模块）', 'is-err');
         return;
       }
-      var codeM = getActiveCodeText();
+      /* 竞赛小车：以上传时「Python 代码」编辑器为准，避免未点手改却传积木生成件 */
+      var codeM = getEditorText();
+      if (!codeM.trim()) {
+        codeM = getActiveCodeText();
+      }
       if (!codeM.trim()) {
         setStatus('代码为空', 'is-err');
         return;
+      }
+      if (!state.codeDirty && codeM !== codeFromBlocks()) {
+        appendBuildLog('[提示] 上传内容与积木不一致\n');
+      }
+      if (state.serialOpen && bridge.serial) {
+        try {
+          await bridge.serial.close();
+        } catch (_) { /* noop */ }
+        state.serialOpen = false;
+        state.serialPort = '';
+        if (el.btnSerialToggle) el.btnSerialToggle.textContent = '打开串口';
+        if (el.serialInput) el.serialInput.disabled = true;
       }
       state.compiling = true;
       setBusyButtons(true);
       setStatus('正在上传 main.py…', 'is-busy');
       activityBegin('upload', '正在上传 main.py');
-      log('=== 上传 MicroPython @ ' + new Date().toLocaleTimeString() + ' ===');
+      appendBuildLog('\n=== 上传 MicroPython @ ' + new Date().toLocaleTimeString() + ' ===\n');
+      var codeUtf8Bytes = (typeof TextEncoder !== 'undefined')
+        ? new TextEncoder().encode(codeM).length
+        : codeM.length;
+      appendBuildLog('[本地] ' + codeUtf8Bytes + ' 字节\n');
       try {
         var entry = (state.board.upload && state.board.upload.entry) || 'main.py';
         var resM = await bridge.transport.upload({
@@ -951,12 +1168,23 @@
           port: port,
           entry: entry
         });
-        if (resM.output) {
-          log(resM.output);
-          activityFeed(resM.output);
+        if (resM.output && !resM.streamed) {
+          appendBuildLog(resM.output);
         }
-        setStatus(resM.ok ? '上传成功' : (resM.error || '上传失败'), resM.ok ? 'is-ok' : 'is-err');
-        activityEnd(!!resM.ok, resM.ok ? '设备已复位并开始运行脚本' : (resM.error || '上传失败'));
+        if (resM.ok) {
+          if (resM.warning) {
+            setStatus(resM.warning, 'is-err');
+          } else {
+            setStatus('上传成功', 'is-ok');
+          }
+        } else {
+          var errMsg = resM.error || '上传失败';
+          if (!/\[FAIL\]|OSError/.test(el.logView.textContent || '')) {
+            appendBuildLog('\n[!] ' + errMsg + '\n');
+          }
+          setStatus(errMsg, 'is-err');
+        }
+        activityEnd(!!resM.ok, resM.ok ? '已写入 main.py 并复位' : (resM.error || '上传失败'));
       } catch (err) {
         setStatus(err.message, 'is-err');
         activityEnd(false, err.message);
@@ -1061,17 +1289,14 @@
     if (!port) { setStatus('请先选择串口', 'is-err'); return; }
 
     var baud = parseInt(el.serialBaud.value, 10) || 115200;
-    var res = await bridge.serial.open(port, baud);
+    var noReset = el.serialNoReset && el.serialNoReset.checked;
+    var res = await bridge.serial.open(port, baud, { skipHwReset: noReset });
     if (res && res.ok) {
       state.serialOpen = true;
       state.serialPort = port;
       el.btnSerialToggle.textContent = '关闭串口';
       el.serialInput.disabled = false;
-      appendSerial(
-        '── 已连接 ' + port + ' · ' + baud + ' ──\n' +
-        '提示：只有代码里写了 print() 才会有文字；打开串口时会自动复位板子以刷新输出。\n' +
-        '若仍空白，请在上传前打开串口，或给循环里加 print。\n\n'
-      );
+      appendSerial('── ' + port + ' · ' + baud + ' ──\n');
       setStatus('串口已打开：' + port, 'is-ok');
     } else {
       setStatus('打开串口失败：' + ((res && res.error) || '未知'), 'is-err');
@@ -1104,7 +1329,7 @@
       }
       var tr = await bridge.transport.detect();
       var mp = tr.mpremote;
-      var gj = tr.gujianPath || 'GuJian';
+      var gj = tr.firmwarePath || 'firmware';
       if (mp && mp.found) {
         var tag = mp.bundled ? '内置' : '系统';
         el.toolchainInfo.textContent = tag + ' mpremote ' + mp.version + ' · ' + gj;
@@ -1112,14 +1337,16 @@
         el.toolchainInfo.style.cursor = '';
         el.toolchainInfo.onclick = null;
       } else {
-        el.toolchainInfo.textContent = '内置工具链未安装 · 见 setup-windows.md';
+        var packaged = tr.bundledToolchain && tr.bundledToolchain.packaged;
+        el.toolchainInfo.textContent = packaged ? '工具链异常' : '工具链未安装';
         el.toolchainInfo.className = 'muted is-err';
         el.toolchainInfo.style.cursor = 'pointer';
         el.toolchainInfo.onclick = function () {
-          bfAlert('离线版需内置 Python 工具链（mpremote / esptool / pyserial）。\n\n' +
-                '开发者在项目根目录执行一次：\n  npm run setup:toolchain\n\n' +
-                '完成后重启 BlockForge。\n' +
-                '最终用户应使用已打包的安装程序，无需 pip。');
+          if (packaged) {
+            bfAlert('未找到内置 Python 工具链。请检查安装包是否完整，或联系发行方。');
+          } else {
+            bfAlert('请运行 npm run setup:toolchain 后重启应用。');
+          }
         };
       }
       return;
@@ -1132,12 +1359,11 @@
       el.toolchainInfo.className = 'muted is-ok';
       el.toolchainInfo.onclick = null;
     } else {
-      el.toolchainInfo.textContent = 'Arduino 板需 arduino-cli（小车请换 ESP32-S3 竞赛小车板）';
+      el.toolchainInfo.textContent = '需要 arduino-cli';
       el.toolchainInfo.className = 'muted is-err';
       el.toolchainInfo.style.cursor = 'pointer';
       el.toolchainInfo.onclick = function () {
-        bfAlert('当前是 Arduino/C++ 板卡模式，需要安装 arduino-cli。\n\n' +
-              '若做 ESP32-S3 竞赛小车：请在顶栏「板卡」中选择\n「ESP32-S3 竞赛小车 (MicroPython)」，无需 arduino-cli。');
+        bfAlert('Arduino 模式需 arduino-cli。竞赛小车请选 ESP32-S3 竞赛小车板卡。');
       };
     }
   }
@@ -1259,7 +1485,7 @@
   /* ================= UI 绑定 ================= */
 
   function bindTabs() {
-    var tabs = document.querySelectorAll('.tab');
+    var tabs = document.querySelectorAll('.tab[data-tab]');
     var panes = document.querySelectorAll('.tab-pane');
     tabs.forEach(function (tab) {
       tab.addEventListener('click', function () {
@@ -1290,9 +1516,10 @@
         var b = boardById(el.boardSelect.value);
         if (!b) return;
         applyBoard(b, true);
-        setStatus('已切换到 ' + b.name + '，请核对引脚编号', 'is-ok');
+        setStatus('已切换板卡：' + b.name, 'is-ok');
       });
     }
+
 
     // 示例下拉：选项来自 examples.js，主程序不写死任何示例
     EXAMPLES.forEach(function (ex) {
@@ -1320,24 +1547,31 @@
     if (el.btnInitFirmware) {
       el.btnInitFirmware.addEventListener('click', function () { runFirmwareAction('init'); });
     }
-    if (el.btnSyncDrivers) {
-      el.btnSyncDrivers.addEventListener('click', function () { runFirmwareAction('sync'); });
+    if (el.btnLicenseDevice) {
+      el.btnLicenseDevice.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (window.BFLicense && BFLicense.openModal) {
+          BFLicense.openModal();
+        } else {
+          setStatus('激活模块未加载，请重启 BlockForge', 'is-err');
+          bfAlert('激活模块未加载，请重启应用。');
+        }
+      });
+    }
+    if (el.btnDeviceCheck) {
+      el.btnDeviceCheck.addEventListener('click', function () { runDeviceCheck(); });
     }
     if (el.codeSyncModeSelect) {
       applyCodeSyncModeUi();
       el.codeSyncModeSelect.addEventListener('change', function () {
         setCodeSyncMode(el.codeSyncModeSelect.value);
-        setStatus(
-          state.codeSyncMode === 'manual'
-            ? '已切换：改积木后请点「从积木刷新」更新代码'
-            : '已切换：积木变更将自动更新代码区',
-          'is-ok'
-        );
+        setStatus(state.codeSyncMode === 'manual' ? '积木→代码：手动' : '积木→代码：自动', 'is-ok');
       });
     }
 
     if (el.btnSyncFromBlocks) {
-      el.btnSyncFromBlocks.title = '用当前积木重新生成代码（会覆盖手改内容）';
+      el.btnSyncFromBlocks.title = '从积木刷新代码';
       el.btnSyncFromBlocks.setAttribute('type', 'button');
       el.btnSyncFromBlocks.addEventListener('click', function () {
         function doRefresh() {
@@ -1406,7 +1640,7 @@
           else if (action === 'upload') runBuild(true);
           else if (action === 'refresh-ports') refreshPorts();
           else if (action === 'init-firmware') runFirmwareAction('init');
-          else if (action === 'sync-drivers') runFirmwareAction('sync');
+          else if (action === 'license-refresh' && window.BFLicense) BFLicense.openModal();
           else if (action && action.indexOf('edit-') === 0) handleEditMenuAction(action);
         });
       }
@@ -1422,6 +1656,7 @@
   /* ================= 启动 ================= */
 
   async function boot() {
+    BF.setStatus = setStatus;
     if (!BOARDS.length) {
       document.body.innerHTML = '<p style="padding:40px">未找到板卡描述文件 boards/boards.js，请检查目录结构。</p>';
       return;
@@ -1443,6 +1678,16 @@
     restoreSideWidth();
     bindPanelResize();
     bindUI();
+    if (window.BFLicenseInit) {
+      BFLicenseInit({
+        bridge: bridge,
+        getPort: function () { return el.portSelect && el.portSelect.value; },
+        isMicroPythonBoard: isMicroPythonBoard,
+        setStatus: setStatus,
+        alert: bfAlert,
+        log: function (t) { log(t); }
+      });
+    }
     applyCodeSyncModeUi();
     el.boardSelect.value = state.board.id;
     BF.currentBoard = state.board;
@@ -1452,6 +1697,8 @@
     restoreOrExample();
     detectToolchain();
     refreshPorts();
+
+    if (BF.aiPanel && BF.aiPanel.init) BF.aiPanel.init();
 
     setInterval(function () {
       if (bridge && bridge.serial) refreshPorts();
@@ -1469,4 +1716,12 @@
   BF.preflight = preflight;
   // 对当前画布做一次检查（自动化测试用，也可给未来的"问题面板"复用）
   BF.diagnose = function () { return preflight(state.workspace, state.board); };
+  BF.getEditorContext = getEditorContext;
+  BF.previewWorkspace = previewWorkspace;
+  BF.applyWorkspace = applyWorkspace;
+  BF.applyAiRawCode = applyAiRawCode;
+  BF.onBoardChange = function (cb) {
+    if (typeof cb === 'function') boardChangeListeners.push(cb);
+  };
+  BF.appendBuildLog = appendBuildLog;
 })();

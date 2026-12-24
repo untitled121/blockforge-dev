@@ -1,0 +1,13 @@
+{
+  "description": "【工具类 API】板端激活契约，由 IDE「激活主控」调用，不属于驱动/积木 robot.*",
+  "module": "mydemo",
+  "moduleCandidates": ["mydemo"],
+  "methods": {
+    "apply": "license_apply",
+    "activated": "activated",
+    "mac": "mac",
+    "version": "version"
+  },
+  "licenseTokenPrefix": "MYD1.",
+  "unactivatedHint": "设备未激活"
+}

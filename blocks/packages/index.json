@@ -1,0 +1,55 @@
+{
+  "updated": "2026-12-14",
+  "packages": [
+    {
+      "id": "esp32robot-v2.2",
+      "role": "primary",
+      "blockPrefix": "bf_car_",
+      "sourceDir": "esp32robot-v2.2/yugege_esp32robot_mixly",
+      "toolboxXml": "yugege_esp32robot.xml",
+      "notes": "全量竞赛小车积木，导入 block-sdk.config 的主源"
+    },
+    {
+      "id": "maze-v2",
+      "role": "reference",
+      "blockPrefix": "yg_maze_",
+      "sourceDir": "maze-v2",
+      "toolboxXml": "yugege_maze.xml",
+      "notes": "历史目录；模块化以 yugege-maze-v2 + modules.manifest 为准"
+    },
+    {
+      "id": "yugege-base-v2",
+      "role": "foundation",
+      "blockPrefix": "yg_base_",
+      "sourceDir": "yugege-base-v2/yugege_base",
+      "zip": "zips/yugege_base_v2.zip"
+    },
+    {
+      "id": "yugege-diff-v2",
+      "role": "chassis",
+      "blockPrefix": "yg_diff_",
+      "sourceDir": "yugege-diff-v2/yugege_diff",
+      "zip": "zips/yugege_diff_v2.zip"
+    },
+    {
+      "id": "yugege-mecanum-v2",
+      "role": "chassis",
+      "blockPrefix": "yg_mecanum_",
+      "sourceDir": "yugege-mecanum-v2/yugege_mecanum",
+      "zip": "zips/yugege_mecanum_v2.zip"
+    },
+    {
+      "id": "yugege-maze-v2",
+      "role": "chassis",
+      "blockPrefix": "yg_maze_",
+      "sourceDir": "yugege-maze-v2/yugege_maze",
+      "zip": "zips/yugege_maze_v2.zip"
+    }
+  ],
+  "zips": [
+    "zips/yugege_base_v2.zip",
+    "zips/yugege_diff_v2.zip",
+    "zips/yugege_mecanum_v2.zip",
+    "zips/yugege_maze_v2.zip"
+  ]
+}

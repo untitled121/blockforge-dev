@@ -1,0 +1,12 @@
+{
+    "name": "yugege_mecanum",
+    "title": "Yugege Mecanum 麦轮全向",
+    "version": "2.0.0",
+    "description": "Yugege Mecanum 麦轮全向 v2.0（mecanum-v1.0 实车基线 / 一键默认参数 / 8向开环与PWM闭环 / 直行横移自适应积分分离RPM闭环）",
+    "author": "宇哥哥",
+    "board": [
+        "esp32s3",
+        "mixgo_ce",
+        "mixgo_car"
+    ]
+}

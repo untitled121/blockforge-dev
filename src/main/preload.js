@@ -22,15 +22,19 @@ contextBridge.exposeInMainWorld('bridge', {
   },
   transport: {
     detect: () => ipcRenderer.invoke('transport:detect'),
-    upload: (payload) => ipcRenderer.invoke('transport:upload', payload)
+    upload: (payload) => ipcRenderer.invoke('transport:upload', payload),
+    healthCheck: (port) => ipcRenderer.invoke('device:health-check', port),
   },
   firmware: {
-    init: (port) => ipcRenderer.invoke('firmware:init', port),
-    syncDrivers: (port) => ipcRenderer.invoke('firmware:sync-drivers', port)
+    init: (port) => ipcRenderer.invoke('firmware:init', port)
+  },
+  device: {
+    licenseStatus: (port) => ipcRenderer.invoke('device:license-status', port),
+    licenseApply: (payload) => ipcRenderer.invoke('device:license-apply', payload)
   },
   serial: {
     list: () => ipcRenderer.invoke('serial:list'),
-    open: (path, baud) => ipcRenderer.invoke('serial:open', path, baud),
+    open: (path, baud, options) => ipcRenderer.invoke('serial:open', path, baud, options),
     close: () => ipcRenderer.invoke('serial:close'),
     write: (text) => ipcRenderer.invoke('serial:write', text)
   },
@@ -47,5 +51,10 @@ contextBridge.exposeInMainWorld('bridge', {
     minimize: () => ipcRenderer.send('window:minimize'),
     toggleMaximize: () => ipcRenderer.send('window:toggle-maximize'),
     close: () => ipcRenderer.send('window:close')
+  },
+  ai: {
+    chat: (payload) => ipcRenderer.invoke('ai:chat', payload),
+    appendLog: (line) => ipcRenderer.invoke('ai:appendLog', line),
+    readLog: () => ipcRenderer.invoke('ai:readLog')
   }
 });

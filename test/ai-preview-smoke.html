@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><title>AI 预览 smoke</title></head>
+<body>
+<pre id="out">加载中…</pre>
+<div id="aiPreviewBlockly" style="width:10px;height:10px;overflow:hidden"></div>
+
+<script src="../src/renderer/vendor/blockly.min.js"></script>
+<script src="../src/renderer/vendor/zh-hans.js"></script>
+<script src="../boards/boards.js"></script>
+<script src="../profiles/profiles.js"></script>
+<script src="../blocks/car/blocks-shell.js"></script>
+<script src="../blocks/car/blocks-api.js"></script>
+<script src="../blocks/car/micropython-car.js"></script>
+<script src="../blocks/car/generators-api.js"></script>
+<script src="../src/renderer/toolbox.js"></script>
+<script src="../blocks/ai/few-shot-workspaces.js"></script>
+<script>
+(function () {
+  window.BF = window.BF || {};
+  var board = (window.BF_BOARDS || [])[0];
+  BF.currentBoard = board;
+
+  var host = document.getElementById('aiPreviewBlockly');
+  var pws = Blockly.inject(host, {
+    toolbox: { kind: 'flyout', contents: [] },
+    readOnly: true,
+    renderer: 'geras',
+    sounds: false
+  });
+
+  var ex = (window.BF_AI_FEW_SHOTS || [])[0];
+  var out = [];
+  try {
+    Blockly.serialization.workspaces.load(ex.workspace, pws);
+    var code = BF.mpyGenerator.workspaceToCode(pws);
+    out.push('blocks=' + pws.getAllBlocks(false).length);
+    out.push('code lines=' + code.split('\n').length);
+    out.push(code.slice(0, 200));
+    document.title = 'OK';
+  } catch (e) {
+    out.push('FAIL: ' + e.message);
+    document.title = 'FAILED';
+  }
+  document.getElementById('out').textContent = out.join('\n');
+})();
+</script>
+</body>
+</html>

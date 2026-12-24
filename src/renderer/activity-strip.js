@@ -48,11 +48,13 @@
     if (tone) els.root.classList.add(tone);
   }
 
-  function lastLine(text) {
+  function lastChineseLine(text) {
     var lines = String(text || '').split(/\r?\n/);
     for (var i = lines.length - 1; i >= 0; i--) {
       var s = lines[i].replace(/\s+/g, ' ').trim();
-      if (s.length > 2) return s.length > 120 ? s.slice(0, 117) + '…' : s;
+      if (s.length > 1 && /[\u4e00-\u9fa5]/.test(s)) {
+        return s.length > 56 ? s.slice(0, 53) + '…' : s;
+      }
     }
     return '';
   }
@@ -72,16 +74,23 @@
       var a = parseInt(m[1], 10);
       var b = parseInt(m[2], 10);
       if (b > 0) {
-        return { pct: 76 + (a / b) * 18, label: '同步驱动 ' + a + '/' + b };
+        return { pct: 76 + (a / b) * 18, label: '同步 ' + a + '/' + b };
       }
     }
     if (/\[4\/4\]/.test(t)) return { pct: 96, label: '连机自检…' };
     if (/全流程|操作完成|预装成功/.test(t)) return { pct: 98, label: '即将完成…' };
 
     if (kind === 'upload') {
-      if (/正在上传|写入：/.test(t)) return { pct: 18, label: '准备上传 main.py…' };
+      if (/正在上传|写入：|=== 上传/.test(t)) return { pct: 12, label: '准备上传 main.py…' };
+      if (/通道：Raw REPL|打开串口|Raw REPL/.test(t)) return { pct: 28, label: '连接板子…' };
+      if (/\[diag\]|板载 VFS/.test(t)) return { pct: 38, label: '检查板载存储…' };
+      m = t.match(/传输\s+(\d+)%/);
+      if (m) return { pct: 40 + parseInt(m[1], 10) * 0.45, label: '写入 main.py ' + m[1] + '%' };
+      if (/\[repair\]|MKFS/.test(t)) return { pct: 50, label: '修复文件系统…' };
+      if (/\[OK\].*已写入/.test(t)) return { pct: 88, label: '写入完成，复位板子…' };
       if (/mpremote.*\bcp\b/i.test(t)) return { pct: 52, label: '传输文件到板子…' };
-      if (/mpremote.*reset/i.test(t)) return { pct: 82, label: '复位并运行…' };
+      if (/mpremote.*reset|yugege_robot/.test(t)) return { pct: 92, label: '自检 SDK…' };
+      if (/\[FAIL\]|OSError:\s*84|上传失败/.test(t)) return { pct: 100, label: '上传未成功，请看构建日志' };
       if (/\[完成\]/.test(t)) return { pct: 100, label: '上传完成' };
     }
 
@@ -114,7 +123,7 @@
       setBar(hint.pct, false);
       if (hint.label) els.detail.textContent = hint.label;
     } else {
-      var ln = lastLine(chunk);
+      var ln = lastChineseLine(chunk);
       if (ln) els.detail.textContent = ln;
     }
   }
@@ -125,7 +134,7 @@
     setTone(ok ? 'is-ok' : 'is-err');
     setBar(100, false);
     els.title.textContent = ok ? '完成' : '未成功';
-    els.detail.textContent = message || (ok ? '操作已成功结束' : '请打开「构建日志」查看详情');
+    els.detail.textContent = message || (ok ? '已完成' : '失败，可打开构建日志查看');
     els.percent.textContent = ok ? '100%' : '!';
     if (!ok && els.fill) els.fill.style.width = '100%';
     refreshEditorLayoutSafe();
