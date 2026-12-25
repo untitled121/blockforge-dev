@@ -1858,6 +1858,6 @@
     blockMeta: BLOCK_META,
     platformCapabilities: PLATFORM_CAPABILITIES,
     driverManifestPath: 'blocks/agent/driver-api.manifest.json',
-    generatedAt: "2026-12-15"
+    generatedAt: "2026-12-25"
   };
 })(window);

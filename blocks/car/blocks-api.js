@@ -70,7 +70,7 @@
 
         init: function () {
             this.appendDummyInput().appendField("初始化连接蓝牙手柄 MAC");
-            this.appendValueInput("MAC").setCheck('String');
+            this.appendValueInput("MAC").setCheck('String').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"text\"><field name=\"TEXT\">16:00:00:00:03:86</field></shadow>"));
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -91,9 +91,9 @@
 
         init: function () {
             this.appendDummyInput().appendField("JSON配置 颜色白平衡 (color_calib.json)");
-            this.appendValueInput("KR").setCheck('Number').appendField("kr");
-            this.appendValueInput("KG").setCheck('Number').appendField("kg");
-            this.appendValueInput("KB").setCheck('Number').appendField("kb");
+            this.appendValueInput("KR").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">1.65</field></shadow>")).appendField("kr");
+            this.appendValueInput("KG").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">1.0</field></shadow>")).appendField("kg");
+            this.appendValueInput("KB").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">1.35</field></shadow>")).appendField("kb");
             this.appendDummyInput()
                 .appendField("保存文件")
                 .appendField(new Blockly.FieldDropdown([["是", "True"], ["否(仅本次生效)", "False"]]), "SAVE");
@@ -109,11 +109,11 @@
 
         init: function () {
             this.appendDummyInput().appendField("JSON配置 双轮标定 (calib_diff.json)");
-            this.appendValueInput("CIRC").setCheck('Number').appendField("轮周长");
-            this.appendValueInput("TRACK").setCheck('Number').appendField("轮距");
-            this.appendValueInput("TPR").setCheck('Number').appendField("脉冲/圈");
-            this.appendValueInput("MIN_RUN").setCheck('Number').appendField("起步PWM");
-            this.appendValueInput("GYRO_SCALE").setCheck('Number').appendField("陀螺仪系数");
+            this.appendValueInput("CIRC").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">300</field></shadow>")).appendField("轮周长");
+            this.appendValueInput("TRACK").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">160</field></shadow>")).appendField("轮距");
+            this.appendValueInput("TPR").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">680</field></shadow>")).appendField("脉冲/圈");
+            this.appendValueInput("MIN_RUN").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">90</field></shadow>")).appendField("起步PWM");
+            this.appendValueInput("GYRO_SCALE").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">1.0091</field></shadow>")).appendField("陀螺仪系数");
             this.appendDummyInput()
                 .appendField("MPU倒置")
                 .appendField(new Blockly.FieldDropdown([["倒置(True)", "True"], ["正放(False)", "False"]]), "UPSIDE_DOWN")
@@ -131,8 +131,8 @@
 
         init: function () {
             this.appendDummyInput().appendField("调试校准 按实测角度换算陀螺仪系数 目标角(°)");
-            this.appendValueInput("TARGET").setCheck('Number');
-            this.appendValueInput("MEASURED").setCheck('Number').appendField("实测角(°)");
+            this.appendValueInput("TARGET").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">360</field></shadow>"));
+            this.appendValueInput("MEASURED").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">356.8</field></shadow>")).appendField("实测角(°)");
             this.appendDummyInput()
                 .appendField("保存到")
                 .appendField(new Blockly.FieldDropdown([
@@ -168,7 +168,7 @@
                     ["全矩阵 (±90/±180/±360°)", "full"],
                     ["快速整圈 (±360°)", "quick"]
                 ]), "MODE");
-            this.appendValueInput("ROUNDS").setCheck('Number').appendField("轮数(0=多轮)");
+            this.appendValueInput("ROUNDS").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow>")).appendField("轮数(0=多轮)");
             this.appendDummyInput()
                 .appendField("I2C")
                 .appendField(new Blockly.FieldDropdown([
@@ -176,16 +176,16 @@
                     ["自定义 I2C0", "0"],
                     ["自定义 I2C1", "1"]
                 ]), "I2C_ID");
-            this.appendValueInput("SDA").setCheck('Number').appendField("SDA");
-            this.appendValueInput("SCL").setCheck('Number').appendField("SCL");
+            this.appendValueInput("SDA").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">20</field></shadow>")).appendField("SDA");
+            this.appendValueInput("SCL").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">19</field></shadow>")).appendField("SCL");
             this.appendDummyInput()
                 .appendField("按键")
                 .appendField(new Blockly.FieldDropdown([
                     ["自动匹配车型(AT:35/37·迷宫:38/39)", "auto"],
                     ["自定义确认/取消IO", "custom"]
                 ]), "KEY_MODE");
-            this.appendValueInput("OK_PIN").setCheck('Number').appendField("确认IO");
-            this.appendValueInput("CANCEL_PIN").setCheck('Number').appendField("取消IO");
+            this.appendValueInput("OK_PIN").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">35</field></shadow>")).appendField("确认IO");
+            this.appendValueInput("CANCEL_PIN").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">37</field></shadow>")).appendField("取消IO");
             this.appendDummyInput()
                 .appendField("保存至")
                 .appendField(new Blockly.FieldDropdown([
@@ -207,14 +207,14 @@
 
         init: function () {
             this.appendDummyInput().appendField("JSON配置 DRV8837迷宫板 (maze_calib.json)");
-            this.appendValueInput("CIRC").setCheck('Number').appendField("轮周长");
-            this.appendValueInput("TRACK").setCheck('Number').appendField("轮距");
+            this.appendValueInput("CIRC").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">200</field></shadow>")).appendField("轮周长");
+            this.appendValueInput("TRACK").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">120</field></shadow>")).appendField("轮距");
             this.appendDummyInput()
                 .appendField("左轮方向")
                 .appendField(new Blockly.FieldDropdown([["-1", "-1"], ["1", "1"]]), "L_DIR")
                 .appendField("右轮方向")
                 .appendField(new Blockly.FieldDropdown([["1", "1"], ["-1", "-1"]]), "R_DIR");
-            this.appendValueInput("GYRO_SCALE").setCheck('Number').appendField("陀螺仪系数");
+            this.appendValueInput("GYRO_SCALE").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">1.0</field></shadow>")).appendField("陀螺仪系数");
             this.appendDummyInput()
                 .appendField("MPU倒置")
                 .appendField(new Blockly.FieldDropdown([["正放(False)", "False"], ["倒置(True)", "True"]]), "UPSIDE_DOWN")
@@ -232,13 +232,13 @@
 
         init: function () {
             this.appendDummyInput().appendField("JSON配置 麦轮标定 (calib.json)");
-            this.appendValueInput("CIRC").setCheck('Number').appendField("轮周长");
-            this.appendValueInput("TRACK").setCheck('Number').appendField("轮距");
-            this.appendValueInput("BASE").setCheck('Number').appendField("轴距");
-            this.appendValueInput("TPR").setCheck('Number').appendField("脉冲/圈");
-            this.appendValueInput("STRAFE_M").setCheck('Number').appendField("横移系数");
-            this.appendValueInput("MIN_RUN").setCheck('Number').appendField("起步PWM");
-            this.appendValueInput("GYRO_SCALE").setCheck('Number').appendField("陀螺仪系数");
+            this.appendValueInput("CIRC").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">154</field></shadow>")).appendField("轮周长");
+            this.appendValueInput("TRACK").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">174</field></shadow>")).appendField("轮距");
+            this.appendValueInput("BASE").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">144.5</field></shadow>")).appendField("轴距");
+            this.appendValueInput("TPR").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">1060.8</field></shadow>")).appendField("脉冲/圈");
+            this.appendValueInput("STRAFE_M").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">1.156</field></shadow>")).appendField("横移系数");
+            this.appendValueInput("MIN_RUN").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">90</field></shadow>")).appendField("起步PWM");
+            this.appendValueInput("GYRO_SCALE").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0.998</field></shadow>")).appendField("陀螺仪系数");
             this.appendDummyInput()
                 .appendField("保存文件")
                 .appendField(new Blockly.FieldDropdown([["是", "True"], ["否(仅本次生效)", "False"]]), "SAVE");
@@ -254,12 +254,12 @@
 
         init: function () {
             this.appendDummyInput().appendField("JSON配置 四驱普通标定 (calib_skid.json)");
-            this.appendValueInput("CIRC").setCheck('Number').appendField("轮周长");
-            this.appendValueInput("TRACK").setCheck('Number').appendField("轮距");
-            this.appendValueInput("BASE").setCheck('Number').appendField("轴距");
-            this.appendValueInput("TPR").setCheck('Number').appendField("脉冲/圈");
-            this.appendValueInput("MIN_RUN").setCheck('Number').appendField("起步PWM");
-            this.appendValueInput("GYRO_SCALE").setCheck('Number').appendField("陀螺仪系数");
+            this.appendValueInput("CIRC").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">154</field></shadow>")).appendField("轮周长");
+            this.appendValueInput("TRACK").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">174</field></shadow>")).appendField("轮距");
+            this.appendValueInput("BASE").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">144.5</field></shadow>")).appendField("轴距");
+            this.appendValueInput("TPR").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">1060.8</field></shadow>")).appendField("脉冲/圈");
+            this.appendValueInput("MIN_RUN").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">160</field></shadow>")).appendField("起步PWM");
+            this.appendValueInput("GYRO_SCALE").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">1.0</field></shadow>")).appendField("陀螺仪系数");
             this.appendDummyInput()
                 .appendField("MPU倒置")
                 .appendField(new Blockly.FieldDropdown([["正放(False)", "False"], ["倒置(True)", "True"]]), "UPSIDE_DOWN")
@@ -397,10 +397,10 @@
                     ["四轮普通 (4WD)", "skid"],
                     ["四轮麦轮 (4WD)", "mecanum"]
                 ]), "CHASSIS_TYPE");
-            this.appendValueInput("CIRC").setCheck('Number').appendField("轮周长(mm)");
-            this.appendValueInput("TRACK").setCheck('Number').appendField("轮间距(mm)");
-            this.appendValueInput("BASE").setCheck('Number').appendField("前后轴距(mm)");
-            this.appendValueInput("TPR").setCheck('Number').appendField("每圈脉冲");
+            this.appendValueInput("CIRC").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">300</field></shadow>")).appendField("轮周长(mm)");
+            this.appendValueInput("TRACK").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">160</field></shadow>")).appendField("轮间距(mm)");
+            this.appendValueInput("BASE").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">144.5</field></shadow>")).appendField("前后轴距(mm)");
+            this.appendValueInput("TPR").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">680</field></shadow>")).appendField("每圈脉冲");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -433,13 +433,13 @@
 
         init: function () {
             this.appendDummyInput().appendField("DRV8837 接线");
-            this.appendValueInput("L_IN1").setCheck('Number').appendField("左IN1");
-            this.appendValueInput("L_IN2").setCheck('Number').appendField("左IN2");
+            this.appendValueInput("L_IN1").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">5</field></shadow>")).appendField("左IN1");
+            this.appendValueInput("L_IN2").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">6</field></shadow>")).appendField("左IN2");
             this.appendDummyInput()
                 .appendField("左方向")
                 .appendField(new Blockly.FieldDropdown([["反转(-1)", "-1"], ["正转(1)", "1"]]), "L_DIR");
-            this.appendValueInput("R_IN1").setCheck('Number').appendField("右IN1");
-            this.appendValueInput("R_IN2").setCheck('Number').appendField("右IN2");
+            this.appendValueInput("R_IN1").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">16</field></shadow>")).appendField("右IN1");
+            this.appendValueInput("R_IN2").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">17</field></shadow>")).appendField("右IN2");
             this.appendDummyInput()
                 .appendField("右方向")
                 .appendField(new Blockly.FieldDropdown([["正转(1)", "1"], ["反转(-1)", "-1"]]), "R_DIR")
@@ -475,10 +475,10 @@
             this.appendDummyInput()
                 .appendField("配置单路接线")
                 .appendField(new Blockly.FieldDropdown([["M1(右后)", "1"], ["M2(左后)", "2"], ["M3(左前)", "3"], ["M4(右前)", "4"]]), "MOTOR");
-            this.appendValueInput("IN1").setCheck('Number').appendField("IN1");
-            this.appendValueInput("IN2").setCheck('Number').appendField("IN2");
-            this.appendValueInput("ENC_A").setCheck('Number').appendField("编码器A");
-            this.appendValueInput("ENC_B").setCheck('Number').appendField("编码器B");
+            this.appendValueInput("IN1").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">10</field></shadow>")).appendField("IN1");
+            this.appendValueInput("IN2").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">11</field></shadow>")).appendField("IN2");
+            this.appendValueInput("ENC_A").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">12</field></shadow>")).appendField("编码器A");
+            this.appendValueInput("ENC_B").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">13</field></shadow>")).appendField("编码器B");
             this.appendDummyInput()
                 .appendField("电机反转")
                 .appendField(new Blockly.FieldDropdown([["否", "False"], ["是", "True"]]), "INVERT")
@@ -496,9 +496,9 @@
 
         init: function () {
             this.appendDummyInput().appendField("配置 OLED 外部按键引脚");
-            this.appendValueInput("PIN_LEFT").setCheck('Number').appendField("左键(35)");
-            this.appendValueInput("PIN_OK").setCheck('Number').appendField("确认键(36)");
-            this.appendValueInput("PIN_RIGHT").setCheck('Number').appendField("右键(37)");
+            this.appendValueInput("PIN_LEFT").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">35</field></shadow>")).appendField("左键(35)");
+            this.appendValueInput("PIN_OK").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">36</field></shadow>")).appendField("确认键(36)");
+            this.appendValueInput("PIN_RIGHT").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">37</field></shadow>")).appendField("右键(37)");
             this.appendDummyInput()
                 .appendField("触发电平")
                 .appendField(new Blockly.FieldDropdown([["低电平有效 (默认)", "0"], ["高电平有效", "1"]]), "ACTIVE_LEVEL");
@@ -514,8 +514,8 @@
 
         init: function () {
             this.appendDummyInput().appendField("双轮差速转弯 左轮速度(%)");
-            this.appendValueInput("LEFT").setCheck('Number');
-            this.appendValueInput("RIGHT").setCheck('Number').appendField("右轮速度(%)");
+            this.appendValueInput("LEFT").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow>"));
+            this.appendValueInput("RIGHT").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow>")).appendField("右轮速度(%)");
             this.appendDummyInput()
                 .appendField("航向锁")
                 .appendField(new Blockly.FieldDropdown([["关闭", "False"], ["开启", "True"]]), "LOCK");
@@ -530,8 +530,8 @@
 
         init: function () {
             this.appendDummyInput().appendField("双轮锁定航向直行 速度(%)");
-            this.appendValueInput("SPEED").setCheck('Number');
-            this.appendValueInput("ANGLE").setCheck('Number').appendField("目标航向角(°)");
+            this.appendValueInput("SPEED").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow>"));
+            this.appendValueInput("ANGLE").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>")).appendField("目标航向角(°)");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -544,8 +544,8 @@
 
         init: function () {
             this.appendDummyInput().appendField("双轮原地自转 速度(%)");
-            this.appendValueInput("SPEED").setCheck('Number');
-            this.appendValueInput("ANGLE").setCheck('Number').appendField("旋转角度(°)");
+            this.appendValueInput("SPEED").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">30</field></shadow>"));
+            this.appendValueInput("ANGLE").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">90</field></shadow>")).appendField("旋转角度(°)");
             this.appendDummyInput()
                 .appendField("闭环")
                 .appendField(new Blockly.FieldDropdown([["开启", "True"], ["关闭", "False"]]), "CLOSED");
@@ -560,7 +560,7 @@
 
         init: function () {
             this.appendDummyInput().appendField("双轮持续自转 速度(%)");
-            this.appendValueInput("SPEED").setCheck('Number');
+            this.appendValueInput("SPEED").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">40</field></shadow>"));
             this.appendDummyInput()
                 .appendField("方向")
                 .appendField(new Blockly.FieldDropdown([["顺时针(右转)", "1"], ["逆时针(左转)", "-1"]]), "DIR");
@@ -601,7 +601,7 @@
 
         init: function () {
             this.appendDummyInput().appendField("双轮直行 速度(%)");
-            this.appendValueInput("SPEED").setCheck('Number');
+            this.appendValueInput("SPEED").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow>"));
             this.appendDummyInput().appendField("(正前负后)");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
@@ -614,8 +614,8 @@
 
         init: function () {
             this.appendDummyInput().appendField("双轮定距行驶 速度(%)");
-            this.appendValueInput("SPEED").setCheck('Number');
-            this.appendValueInput("DISTANCE").setCheck('Number').appendField("距离(mm)");
+            this.appendValueInput("SPEED").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow>"));
+            this.appendValueInput("DISTANCE").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">100</field></shadow>")).appendField("距离(mm)");
             this.appendDummyInput()
                 .appendField("高精闭环")
                 .appendField(new Blockly.FieldDropdown([["开启", "True"], ["关闭", "False"]]), "CLOSED");
@@ -630,9 +630,9 @@
 
         init: function () {
             this.appendDummyInput().appendField("双轮闭环转向到绝对角度(°)");
-            this.appendValueInput("ANGLE").setCheck('Number');
-            this.appendValueInput("SPEED").setCheck('Number').appendField("速度(%)");
-            this.appendValueInput("TOL").setCheck('Number').appendField("容差(°)");
+            this.appendValueInput("ANGLE").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">90</field></shadow>"));
+            this.appendValueInput("SPEED").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">35</field></shadow>")).appendField("速度(%)");
+            this.appendValueInput("TOL").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">1.5</field></shadow>")).appendField("容差(°)");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -645,7 +645,7 @@
 
         init: function () {
             this.appendDummyInput().appendField("锁定当前航向直线巡航");
-            this.appendValueInput("SPEED").setCheck('Number').appendField("速度(%)");
+            this.appendValueInput("SPEED").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">40</field></shadow>")).appendField("速度(%)");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -669,7 +669,7 @@
 
         init: function () {
             this.appendDummyInput().appendField("启动低电量自动报警守护");
-            this.appendValueInput("VOLTAGE").setCheck('Number').appendField("阈值电压(V)");
+            this.appendValueInput("VOLTAGE").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">6.8</field></shadow>")).appendField("阈值电压(V)");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -691,7 +691,7 @@
 
         init: function () {
             this.appendDummyInput().appendField("ESP-NOW 广播主机初始化 通道");
-            this.appendValueInput("CHANNEL").setCheck('Number');
+            this.appendValueInput("CHANNEL").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">6</field></shadow>"));
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -703,7 +703,7 @@
 
         init: function () {
             this.appendDummyInput().appendField("ESP-NOW 广播发送数据");
-            this.appendValueInput("DATA").setCheck('String');
+            this.appendValueInput("DATA").setCheck('String').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"text\"><field name=\"TEXT\"></field></shadow>"));
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -715,7 +715,7 @@
 
         init: function () {
             this.appendDummyInput().appendField("ESP-NOW 广播从机初始化 通道");
-            this.appendValueInput("CHANNEL").setCheck('Number');
+            this.appendValueInput("CHANNEL").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">6</field></shadow>"));
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -727,8 +727,8 @@
 
         init: function () {
             this.appendDummyInput().appendField("ESP-NOW 点对点初始化 配对MAC");
-            this.appendValueInput("MAC").setCheck('String');
-            this.appendValueInput("CHANNEL").setCheck('Number').appendField("通道");
+            this.appendValueInput("MAC").setCheck('String').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"text\"><field name=\"TEXT\">FF:FF:FF:FF:FF:FF</field></shadow>"));
+            this.appendValueInput("CHANNEL").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow>")).appendField("通道");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -749,7 +749,7 @@
 
         init: function () {
             this.appendDummyInput().appendField("ESP-NOW 发送数据");
-            this.appendValueInput("DATA").setCheck('String');
+            this.appendValueInput("DATA").setCheck('String').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"text\"><field name=\"TEXT\"></field></shadow>"));
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -807,7 +807,7 @@
 
         init: function () {
             this.appendDummyInput().appendField("FreeRTOS 任务延时(ms)");
-            this.appendValueInput("Time").setCheck('Number');
+            this.appendValueInput("Time").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">100</field></shadow>"));
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -1018,8 +1018,8 @@
                     ["I2C0", "0"],
                     ["I2C1", "1"]
                 ]), "I2C_ID");
-            this.appendValueInput("SDA").setCheck('Number').appendField("SDA");
-            this.appendValueInput("SCL").setCheck('Number').appendField("SCL");
+            this.appendValueInput("SDA").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">20</field></shadow>")).appendField("SDA");
+            this.appendValueInput("SCL").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">19</field></shadow>")).appendField("SCL");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -1032,8 +1032,8 @@
 
         init: function () {
             this.appendDummyInput().appendField("双轮底盘几何配置");
-            this.appendValueInput("TRACK").setCheck('Number').appendField("轮距(mm)");
-            this.appendValueInput("CIRC").setCheck('Number').appendField("轮面周长(mm)");
+            this.appendValueInput("TRACK").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">160</field></shadow>")).appendField("轮距(mm)");
+            this.appendValueInput("CIRC").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">300</field></shadow>")).appendField("轮面周长(mm)");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -1045,8 +1045,8 @@
 
         init: function () {
             this.appendDummyInput().appendField("初始化颜色传感器 (TCS34725)");
-            this.appendValueInput("SDA").setCheck('Number').appendField("SDA");
-            this.appendValueInput("SCL").setCheck('Number').appendField("SCL");
+            this.appendValueInput("SDA").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">20</field></shadow>")).appendField("SDA");
+            this.appendValueInput("SCL").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">19</field></shadow>")).appendField("SCL");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -1063,8 +1063,8 @@
                 .appendField(new Blockly.FieldDropdown([["M1", "1"], ["M2", "2"], ["M3", "3"], ["M4", "4"]]), "id")
                 .appendField("方向")
                 .appendField(new Blockly.FieldDropdown([["正转", "1"], ["反转", "-1"]]), "DIR");
-            this.appendValueInput("PPR").setCheck('Number').appendField("对极(PPR)");
-            this.appendValueInput("RATIO").setCheck('Number').appendField("减速比");
+            this.appendValueInput("PPR").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">13</field></shadow>")).appendField("对极(PPR)");
+            this.appendValueInput("RATIO").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">20.4</field></shadow>")).appendField("减速比");
             this.appendDummyInput()
                 .appendField("倒置编码")
                 .appendField(new Blockly.FieldCheckbox("FALSE"), "INVERT_ENCODER");
@@ -1081,8 +1081,8 @@
             this.appendDummyInput()
                 .appendField("初始化 MPU6050 陀螺仪")
                 .appendField(new Blockly.FieldDropdown([["I2C0", "0"], ["I2C1", "1"]]), "I2C_ID");
-            this.appendValueInput("SDA").setCheck('Number').appendField("SDA");
-            this.appendValueInput("SCL").setCheck('Number').appendField("SCL");
+            this.appendValueInput("SDA").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">20</field></shadow>")).appendField("SDA");
+            this.appendValueInput("SCL").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">19</field></shadow>")).appendField("SCL");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -1095,11 +1095,11 @@
 
         init: function () {
             this.appendDummyInput().appendField("初始化 启动 OLED 动态 UI 系统");
-            this.appendValueInput("SDA").setCheck('Number').appendField("SDA");
-            this.appendValueInput("SCL").setCheck('Number').appendField("SCL");
-            this.appendValueInput("KEY_LEFT").setCheck('Number').appendField("左按键");
-            this.appendValueInput("KEY_OK").setCheck('Number').appendField("确认键");
-            this.appendValueInput("KEY_RIGHT").setCheck('Number').appendField("右按键");
+            this.appendValueInput("SDA").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">20</field></shadow>")).appendField("SDA");
+            this.appendValueInput("SCL").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">19</field></shadow>")).appendField("SCL");
+            this.appendValueInput("KEY_LEFT").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">35</field></shadow>")).appendField("左按键");
+            this.appendValueInput("KEY_OK").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">36</field></shadow>")).appendField("确认键");
+            this.appendValueInput("KEY_RIGHT").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">37</field></shadow>")).appendField("右按键");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -1224,9 +1224,9 @@
 
         init: function () {
             this.appendDummyInput().appendField("迷宫 TOF 闭环对中停靠 距前墙");
-            this.appendValueInput("TARGET_MM").setCheck('Number');
-            this.appendValueInput("SPEED").setCheck('Number').appendField("mm 速度%");
-            this.appendValueInput("TOL_MM").setCheck('Number').appendField("容差mm");
+            this.appendValueInput("TARGET_MM").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">55</field></shadow>"));
+            this.appendValueInput("SPEED").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">58</field></shadow>")).appendField("mm 速度%");
+            this.appendValueInput("TOL_MM").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">4</field></shadow>")).appendField("容差mm");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -1250,8 +1250,8 @@
 
         init: function () {
             this.appendDummyInput().appendField("迷宫双轮 差速 左轮(%)");
-            this.appendValueInput("LEFT").setCheck('Number');
-            this.appendValueInput("RIGHT").setCheck('Number').appendField("右轮(%)");
+            this.appendValueInput("LEFT").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow>"));
+            this.appendValueInput("RIGHT").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow>")).appendField("右轮(%)");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -1263,14 +1263,14 @@
 
         init: function () {
             this.appendDummyInput().appendField("迷宫双轮 单步航向锁直行 速度(%)");
-            this.appendValueInput("SPEED").setCheck('Number');
+            this.appendValueInput("SPEED").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">100</field></shadow>"));
             this.appendDummyInput()
                 .appendField("目标角")
                 .appendField(new Blockly.FieldDropdown([
                     ["沿用当前锁定目标", "current"],
                     ["使用指定角度", "custom"]
                 ]), "MODE");
-            this.appendValueInput("TARGET").setCheck('Number');
+            this.appendValueInput("TARGET").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>"));
             this.appendDummyInput().appendField("°");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
@@ -1294,20 +1294,20 @@
         init: function () {
             this.appendDummyInput()
                 .appendField("初始化迷宫双轮 (DRV8837)");
-            this.appendValueInput("L_IN1").setCheck('Number').appendField("左IN1");
-            this.appendValueInput("L_IN2").setCheck('Number').appendField("左IN2");
+            this.appendValueInput("L_IN1").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">5</field></shadow>")).appendField("左IN1");
+            this.appendValueInput("L_IN2").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">6</field></shadow>")).appendField("左IN2");
             this.appendDummyInput()
                 .appendField("左向")
                 .appendField(new Blockly.FieldDropdown([["反(-1)", "-1"], ["正(1)", "1"]]), "L_DIR");
-            this.appendValueInput("R_IN1").setCheck('Number').appendField("右IN1");
-            this.appendValueInput("R_IN2").setCheck('Number').appendField("右IN2");
+            this.appendValueInput("R_IN1").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">16</field></shadow>")).appendField("右IN1");
+            this.appendValueInput("R_IN2").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">17</field></shadow>")).appendField("右IN2");
             this.appendDummyInput()
                 .appendField("右向")
                 .appendField(new Blockly.FieldDropdown([["正(1)", "1"], ["反(-1)", "-1"]]), "R_DIR")
                 .appendField("I2C")
                 .appendField(new Blockly.FieldDropdown([["I2C0", "0"], ["I2C1", "1"]]), "I2C_ID");
-            this.appendValueInput("SDA").setCheck('Number').appendField("SDA");
-            this.appendValueInput("SCL").setCheck('Number').appendField("SCL");
+            this.appendValueInput("SDA").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">2</field></shadow>")).appendField("SDA");
+            this.appendValueInput("SCL").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow>")).appendField("SCL");
             this.appendDummyInput()
                 .appendField("衰减")
                 .appendField(new Blockly.FieldDropdown([["慢衰减(推荐)", "True"], ["快衰减", "False"]]), "DECAY");
@@ -1348,7 +1348,7 @@
                     ["原地左转", "left"],
                     ["原地右转", "right"]
                 ]), "ACTION");
-            this.appendValueInput("SPEED").setCheck('Number').appendField("速度(%)");
+            this.appendValueInput("SPEED").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">40</field></shadow>")).appendField("速度(%)");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -1360,7 +1360,7 @@
 
         init: function () {
             this.appendDummyInput().appendField("迷宫 TOF 静止多帧中值测距(mm) 采样");
-            this.appendValueInput("SAMPLES").setCheck('Number');
+            this.appendValueInput("SAMPLES").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow>"));
             this.appendDummyInput().appendField("次");
             this.setInputsInline(true);
             this.setOutput(true, 'Number');
@@ -1373,7 +1373,7 @@
 
         init: function () {
             this.appendDummyInput().appendField("迷宫双轮 重置航向角为");
-            this.appendValueInput("ANGLE").setCheck('Number');
+            this.appendValueInput("ANGLE").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>"));
             this.appendDummyInput().appendField("°");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
@@ -1391,7 +1391,7 @@
                     ["基于当前偏航角", "current"],
                     ["基于输入角度", "custom"]
                 ]), "SOURCE");
-            this.appendValueInput("ANGLE").setCheck('Number');
+            this.appendValueInput("ANGLE").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>"));
             this.appendDummyInput().appendField("°");
             this.setInputsInline(true);
             this.setOutput(true, 'Number');
@@ -1424,11 +1424,11 @@
                     ["逆时针左转 (+)", "1"],
                     ["顺时针右转 (-)", "-1"]
                 ]), "DIR");
-            this.appendValueInput("ANGLE").setCheck('Number').appendField("角度");
+            this.appendValueInput("ANGLE").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">90</field></shadow>")).appendField("角度");
             this.appendDummyInput().appendField("°");
-            this.appendValueInput("MAX_PCT").setCheck('Number').appendField("最大速度%");
-            this.appendValueInput("MIN_PCT").setCheck('Number').appendField("最小启动%");
-            this.appendValueInput("TOL").setCheck('Number').appendField("容差°");
+            this.appendValueInput("MAX_PCT").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">100</field></shadow>")).appendField("最大速度%");
+            this.appendValueInput("MIN_PCT").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">62</field></shadow>")).appendField("最小启动%");
+            this.appendValueInput("TOL").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0.5</field></shadow>")).appendField("容差°");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -1441,9 +1441,9 @@
 
         init: function () {
             this.appendDummyInput().appendField("迷宫双轮 严格转向到");
-            this.appendValueInput("ANGLE").setCheck('Number');
+            this.appendValueInput("ANGLE").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">90</field></shadow>"));
             this.appendDummyInput().appendField("°");
-            this.appendValueInput("TOL").setCheck('Number').appendField("容差°");
+            this.appendValueInput("TOL").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0.5</field></shadow>")).appendField("容差°");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -1456,11 +1456,11 @@
 
         init: function () {
             this.appendDummyInput().appendField("迷宫双轮 转至绝对角度");
-            this.appendValueInput("ANGLE").setCheck('Number');
+            this.appendValueInput("ANGLE").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">90</field></shadow>"));
             this.appendDummyInput().appendField("°");
-            this.appendValueInput("MAX_PCT").setCheck('Number').appendField("最大速度%");
-            this.appendValueInput("MIN_PCT").setCheck('Number').appendField("最小启动%");
-            this.appendValueInput("TOL").setCheck('Number').appendField("容差°");
+            this.appendValueInput("MAX_PCT").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">100</field></shadow>")).appendField("最大速度%");
+            this.appendValueInput("MIN_PCT").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">62</field></shadow>")).appendField("最小启动%");
+            this.appendValueInput("TOL").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0.5</field></shadow>")).appendField("容差°");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -1491,7 +1491,7 @@
                     ["左后", "左后"], ["右后", "右后"]
                 ]), "DIR")
                 .appendField("速度(%)");
-            this.appendValueInput("SPEED").setCheck('Number');
+            this.appendValueInput("SPEED").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow>"));
             this.appendDummyInput()
                 .appendField("航向死锁")
                 .appendField(new Blockly.FieldDropdown([["开启", "True"], ["关闭", "False"]]), "CLOSED");
@@ -1514,8 +1514,8 @@
                     ["左后", "左后"], ["右后", "右后"]
                 ]), "DIR")
                 .appendField("速度(%)");
-            this.appendValueInput("SPEED").setCheck('Number');
-            this.appendValueInput("DISTANCE").setCheck('Number').appendField("距离(mm)");
+            this.appendValueInput("SPEED").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow>"));
+            this.appendValueInput("DISTANCE").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">100</field></shadow>")).appendField("距离(mm)");
             this.appendDummyInput()
                 .appendField("高精闭环")
                 .appendField(new Blockly.FieldDropdown([["开启", "True"], ["关闭", "False"]]), "CLOSED");
@@ -1530,7 +1530,7 @@
 
         init: function () {
             this.appendDummyInput().appendField("设置麦轮平稳加速度");
-            this.appendValueInput("ACCEL").setCheck('Number');
+            this.appendValueInput("ACCEL").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">8</field></shadow>"));
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -1542,8 +1542,8 @@
 
         init: function () {
             this.appendDummyInput().appendField("麦轮原地自转 速度(%)");
-            this.appendValueInput("SPEED").setCheck('Number');
-            this.appendValueInput("ANGLE").setCheck('Number').appendField("旋转角度(°)");
+            this.appendValueInput("SPEED").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">30</field></shadow>"));
+            this.appendValueInput("ANGLE").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">90</field></shadow>")).appendField("旋转角度(°)");
             this.appendDummyInput()
                 .appendField("闭环")
                 .appendField(new Blockly.FieldDropdown([["开启", "True"], ["关闭", "False"]]), "CLOSED");
@@ -1558,7 +1558,7 @@
 
         init: function () {
             this.appendDummyInput().appendField("麦轮持续自转 速度(%)");
-            this.appendValueInput("SPEED").setCheck('Number');
+            this.appendValueInput("SPEED").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">40</field></shadow>"));
             this.appendDummyInput()
                 .appendField("方向")
                 .appendField(new Blockly.FieldDropdown([["顺时针(右转)", "1"], ["逆时针(左转)", "-1"]]), "DIR");
@@ -1573,9 +1573,9 @@
 
         init: function () {
             this.appendDummyInput().appendField("麦轮全向矢量运动 前后(%)");
-            this.appendValueInput("VY").setCheck('Number');
-            this.appendValueInput("VX").setCheck('Number').appendField("左右(%)");
-            this.appendValueInput("VW").setCheck('Number').appendField("自转角速度(%)");
+            this.appendValueInput("VY").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>"));
+            this.appendValueInput("VX").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>")).appendField("左右(%)");
+            this.appendValueInput("VW").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>")).appendField("自转角速度(%)");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -1590,8 +1590,8 @@
                 .appendField("电机")
                 .appendField(new Blockly.FieldDropdown([["M1", "1"], ["M2", "2"], ["M3", "3"], ["M4", "4"]]), "id")
                 .appendField("速度(%)");
-            this.appendValueInput("SPEED").setCheck('Number');
-            this.appendValueInput("DISTANCE").setCheck('Number').appendField("运行距离(mm)");
+            this.appendValueInput("SPEED").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow>"));
+            this.appendValueInput("DISTANCE").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">100</field></shadow>")).appendField("运行距离(mm)");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -1609,7 +1609,7 @@
                     ["MD1(直流1)", "5"], ["MD2(直流2)", "6"]
                 ]), "id")
                 .appendField("速度(%)");
-            this.appendValueInput("SPEED").setCheck('Number');
+            this.appendValueInput("SPEED").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow>"));
             this.appendDummyInput().appendField("(正前负后)");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
@@ -1626,7 +1626,7 @@
                 .appendField("电机")
                 .appendField(new Blockly.FieldDropdown([["M1", "1"], ["M2", "2"], ["M3", "3"], ["M4", "4"]]), "id")
                 .appendField("闭环恒速(%)");
-            this.appendValueInput("SPEED").setCheck('Number');
+            this.appendValueInput("SPEED").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow>"));
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -1702,10 +1702,10 @@
 
         init: function () {
             this.appendDummyInput().appendField("蜂鸣器 自定义发声");
-            this.appendValueInput("FREQ").setCheck('Number').appendField("频率(Hz)");
-            this.appendValueInput("DURATION").setCheck('Number').appendField("时长(ms)");
-            this.appendValueInput("COUNT").setCheck('Number').appendField("次数");
-            this.appendValueInput("INTERVAL").setCheck('Number').appendField("间隔(ms)");
+            this.appendValueInput("FREQ").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">1000</field></shadow>")).appendField("频率(Hz)");
+            this.appendValueInput("DURATION").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">100</field></shadow>")).appendField("时长(ms)");
+            this.appendValueInput("COUNT").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow>")).appendField("次数");
+            this.appendValueInput("INTERVAL").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow>")).appendField("间隔(ms)");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -1717,7 +1717,7 @@
 
         init: function () {
             this.appendDummyInput().appendField("重置航向偏航角 (Yaw) 为");
-            this.appendValueInput("ANGLE").setCheck('Number');
+            this.appendValueInput("ANGLE").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>"));
             this.appendDummyInput().appendField("°");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
@@ -1757,14 +1757,14 @@
 
         init: function () {
             this.appendDummyInput().appendField("灯环进度光柱 当前值");
-            this.appendValueInput("VAL").setCheck('Number');
-            this.appendValueInput("MAX").setCheck('Number').appendField("最大值");
+            this.appendValueInput("VAL").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">250</field></shadow>"));
+            this.appendValueInput("MAX").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">500</field></shadow>")).appendField("最大值");
             this.appendDummyInput()
                 .appendField("配色")
                 .appendField(new Blockly.FieldDropdown([["绿→黄→红自动渐变", "True"], ["自定义RGB单色", "False"]]), "AUTO_COLOR");
-            this.appendValueInput("R").setCheck('Number').appendField("红");
-            this.appendValueInput("G").setCheck('Number').appendField("绿");
-            this.appendValueInput("B").setCheck('Number').appendField("蓝");
+            this.appendValueInput("R").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>")).appendField("红");
+            this.appendValueInput("G").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">255</field></shadow>")).appendField("绿");
+            this.appendValueInput("B").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>")).appendField("蓝");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -1795,11 +1795,11 @@
                     ["柔和呼吸灯", "breathe"],
                     ["剧场跑马追逐", "theater_chase"]
                 ]), "EFFECT");
-            this.appendValueInput("R").setCheck('Number').appendField("红");
-            this.appendValueInput("G").setCheck('Number').appendField("绿");
-            this.appendValueInput("B").setCheck('Number').appendField("蓝");
-            this.appendValueInput("WAIT_MS").setCheck('Number').appendField("步进间隔(ms)");
-            this.appendValueInput("ITERATIONS").setCheck('Number').appendField("循环次数");
+            this.appendValueInput("R").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>")).appendField("红");
+            this.appendValueInput("G").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">200</field></shadow>")).appendField("绿");
+            this.appendValueInput("B").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">255</field></shadow>")).appendField("蓝");
+            this.appendValueInput("WAIT_MS").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">25</field></shadow>")).appendField("步进间隔(ms)");
+            this.appendValueInput("ITERATIONS").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">1</field></shadow>")).appendField("循环次数");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -1827,9 +1827,9 @@
 
         init: function () {
             this.appendDummyInput().appendField("圆形灯环全亮 RGB");
-            this.appendValueInput("R").setCheck('Number').appendField("红");
-            this.appendValueInput("G").setCheck('Number').appendField("绿");
-            this.appendValueInput("B").setCheck('Number').appendField("蓝");
+            this.appendValueInput("R").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>")).appendField("红");
+            this.appendValueInput("G").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">180</field></shadow>")).appendField("绿");
+            this.appendValueInput("B").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">255</field></shadow>")).appendField("蓝");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -1841,10 +1841,10 @@
 
         init: function () {
             this.appendDummyInput().appendField("初始化圆形 RGB 灯环");
-            this.appendValueInput("PIN").setCheck('Number').appendField("引脚");
-            this.appendValueInput("NUM_LEDS").setCheck('Number').appendField("灯珠数");
-            this.appendValueInput("BRIGHTNESS").setCheck('Number').appendField("亮度(%)");
-            this.appendValueInput("OFFSET").setCheck('Number').appendField("零点偏移");
+            this.appendValueInput("PIN").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">21</field></shadow>")).appendField("引脚");
+            this.appendValueInput("NUM_LEDS").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">16</field></shadow>")).appendField("灯珠数");
+            this.appendValueInput("BRIGHTNESS").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow>")).appendField("亮度(%)");
+            this.appendValueInput("OFFSET").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>")).appendField("零点偏移");
             this.appendDummyInput()
                 .appendField("方向")
                 .appendField(new Blockly.FieldDropdown([["顺时针", "True"], ["逆时针", "False"]]), "CW");
@@ -1860,7 +1860,7 @@
 
         init: function () {
             this.appendDummyInput().appendField("环形彩虹流光单步刷新 步进");
-            this.appendValueInput("STEP").setCheck('Number');
+            this.appendValueInput("STEP").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">4</field></shadow>"));
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -1873,11 +1873,11 @@
 
         init: function () {
             this.appendDummyInput().appendField("按圆周角度点亮 角度(0~360°)");
-            this.appendValueInput("ANGLE").setCheck('Number');
-            this.appendValueInput("WIDTH").setCheck('Number').appendField("宽度(颗)");
-            this.appendValueInput("R").setCheck('Number').appendField("红");
-            this.appendValueInput("G").setCheck('Number').appendField("绿");
-            this.appendValueInput("B").setCheck('Number').appendField("蓝");
+            this.appendValueInput("ANGLE").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>"));
+            this.appendValueInput("WIDTH").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">3</field></shadow>")).appendField("宽度(颗)");
+            this.appendValueInput("R").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">255</field></shadow>")).appendField("红");
+            this.appendValueInput("G").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">200</field></shadow>")).appendField("绿");
+            this.appendValueInput("B").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>")).appendField("蓝");
             this.appendDummyInput()
                 .appendField(new Blockly.FieldDropdown([["熄灭其余灯", "True"], ["保持其余灯", "False"]]), "CLEAR");
             this.setInputsInline(true);
@@ -1892,7 +1892,7 @@
 
         init: function () {
             this.appendDummyInput().appendField("设置圆形灯环亮度(%)");
-            this.appendValueInput("BRIGHTNESS").setCheck('Number');
+            this.appendValueInput("BRIGHTNESS").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow>"));
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -1929,10 +1929,10 @@
 
         init: function () {
             this.appendDummyInput().appendField("点亮灯环第");
-            this.appendValueInput("INDEX").setCheck('Number');
-            this.appendValueInput("R").setCheck('Number').appendField("颗 红");
-            this.appendValueInput("G").setCheck('Number').appendField("绿");
-            this.appendValueInput("B").setCheck('Number').appendField("蓝");
+            this.appendValueInput("INDEX").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>"));
+            this.appendValueInput("R").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">255</field></shadow>")).appendField("颗 红");
+            this.appendValueInput("G").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>")).appendField("绿");
+            this.appendValueInput("B").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>")).appendField("蓝");
             this.appendDummyInput()
                 .appendField(new Blockly.FieldDropdown([["保持其余灯", "False"], ["熄灭其余灯", "True"]]), "CLEAR");
             this.setInputsInline(true);
@@ -1946,11 +1946,11 @@
 
         init: function () {
             this.appendDummyInput().appendField("点亮灯环扇区 从第");
-            this.appendValueInput("START").setCheck('Number');
-            this.appendValueInput("END").setCheck('Number').appendField("颗到第");
-            this.appendValueInput("R").setCheck('Number').appendField("颗 红");
-            this.appendValueInput("G").setCheck('Number').appendField("绿");
-            this.appendValueInput("B").setCheck('Number').appendField("蓝");
+            this.appendValueInput("START").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>"));
+            this.appendValueInput("END").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">7</field></shadow>")).appendField("颗到第");
+            this.appendValueInput("R").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>")).appendField("颗 红");
+            this.appendValueInput("G").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">255</field></shadow>")).appendField("绿");
+            this.appendValueInput("B").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>")).appendField("蓝");
             this.appendDummyInput()
                 .appendField(new Blockly.FieldDropdown([["保持其余灯", "False"], ["熄灭其余灯", "True"]]), "CLEAR");
             this.setInputsInline(true);
@@ -1965,10 +1965,10 @@
 
         init: function () {
             this.appendDummyInput().appendField("旋转雷达彗星灯单步刷新");
-            this.appendValueInput("R").setCheck('Number').appendField("红");
-            this.appendValueInput("G").setCheck('Number').appendField("绿");
-            this.appendValueInput("B").setCheck('Number').appendField("蓝");
-            this.appendValueInput("TAIL").setCheck('Number').appendField("拖尾灯数");
+            this.appendValueInput("R").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>")).appendField("红");
+            this.appendValueInput("G").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">180</field></shadow>")).appendField("绿");
+            this.appendValueInput("B").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">255</field></shadow>")).appendField("蓝");
+            this.appendValueInput("TAIL").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">4</field></shadow>")).appendField("拖尾灯数");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -2000,8 +2000,8 @@
 
         init: function () {
             this.appendDummyInput().appendField("双轮死区动力补偿");
-            this.appendValueInput("LEFT").setCheck('Number').appendField("左轮");
-            this.appendValueInput("RIGHT").setCheck('Number').appendField("右轮");
+            this.appendValueInput("LEFT").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>")).appendField("左轮");
+            this.appendValueInput("RIGHT").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>")).appendField("右轮");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -2013,7 +2013,7 @@
 
         init: function () {
             this.appendDummyInput().appendField("设置陀螺仪比例系数 (Scale Factor)");
-            this.appendValueInput("FACTOR").setCheck('Number');
+            this.appendValueInput("FACTOR").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">1.0091</field></shadow>"));
             this.appendDummyInput()
                 .appendField("保存")
                 .appendField(new Blockly.FieldDropdown([
@@ -2051,7 +2051,7 @@
                 .appendField("设置 OLED 自定义展示文本 第")
                 .appendField(new Blockly.FieldDropdown([["1", "1"], ["2", "2"], ["3", "3"]]), "LINE")
                 .appendField("行 内容");
-            this.appendValueInput("TEXT").setCheck('String');
+            this.appendValueInput("TEXT").setCheck('String').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"text\"><field name=\"TEXT\"></field></shadow>"));
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -2064,10 +2064,10 @@
 
         init: function () {
             this.appendDummyInput().appendField("板载RGB 自定义");
-            this.appendValueInput("R").setCheck('Number').appendField("红");
-            this.appendValueInput("G").setCheck('Number').appendField("绿");
-            this.appendValueInput("B").setCheck('Number').appendField("蓝");
-            this.appendValueInput("BRIGHTNESS").setCheck('Number').appendField("亮度(%)");
+            this.appendValueInput("R").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">255</field></shadow>")).appendField("红");
+            this.appendValueInput("G").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>")).appendField("绿");
+            this.appendValueInput("B").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>")).appendField("蓝");
+            this.appendValueInput("BRIGHTNESS").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">20</field></shadow>")).appendField("亮度(%)");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -2081,7 +2081,7 @@
             this.appendDummyInput()
                 .appendField("设置底盘平滑加减速")
                 .appendField(new Blockly.FieldDropdown([["开启", "True"], ["关闭", "False"]]), "ENABLE");
-            this.appendValueInput("ACCEL").setCheck('Number').appendField("加速度斜率");
+            this.appendValueInput("ACCEL").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">25</field></shadow>")).appendField("加速度斜率");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -2094,8 +2094,8 @@
 
         init: function () {
             this.appendDummyInput().appendField("四驱差速转弯 左侧速度(%)");
-            this.appendValueInput("LEFT").setCheck('Number');
-            this.appendValueInput("RIGHT").setCheck('Number').appendField("右侧速度(%)");
+            this.appendValueInput("LEFT").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow>"));
+            this.appendValueInput("RIGHT").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow>")).appendField("右侧速度(%)");
             this.appendDummyInput()
                 .appendField("航向锁")
                 .appendField(new Blockly.FieldDropdown([["关闭", "False"], ["开启", "True"]]), "LOCK");
@@ -2110,8 +2110,8 @@
 
         init: function () {
             this.appendDummyInput().appendField("四驱原地自转 速度(%)");
-            this.appendValueInput("SPEED").setCheck('Number');
-            this.appendValueInput("ANGLE").setCheck('Number').appendField("旋转角度(°)");
+            this.appendValueInput("SPEED").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">30</field></shadow>"));
+            this.appendValueInput("ANGLE").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">90</field></shadow>")).appendField("旋转角度(°)");
             this.appendDummyInput()
                 .appendField("闭环")
                 .appendField(new Blockly.FieldDropdown([["开启", "True"], ["关闭", "False"]]), "CLOSED");
@@ -2126,7 +2126,7 @@
 
         init: function () {
             this.appendDummyInput().appendField("四驱持续自转 速度(%)");
-            this.appendValueInput("SPEED").setCheck('Number');
+            this.appendValueInput("SPEED").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">40</field></shadow>"));
             this.appendDummyInput()
                 .appendField("方向")
                 .appendField(new Blockly.FieldDropdown([["顺时针(右转)", "1"], ["逆时针(左转)", "-1"]]), "DIR");
@@ -2151,7 +2151,7 @@
 
         init: function () {
             this.appendDummyInput().appendField("四驱直行 速度(%)");
-            this.appendValueInput("SPEED").setCheck('Number');
+            this.appendValueInput("SPEED").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow>"));
             this.appendDummyInput().appendField("(正前负后)");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
@@ -2164,8 +2164,8 @@
 
         init: function () {
             this.appendDummyInput().appendField("四驱定距行驶 速度(%)");
-            this.appendValueInput("SPEED").setCheck('Number');
-            this.appendValueInput("DISTANCE").setCheck('Number').appendField("距离(mm)");
+            this.appendValueInput("SPEED").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow>"));
+            this.appendValueInput("DISTANCE").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">100</field></shadow>")).appendField("距离(mm)");
             this.appendDummyInput()
                 .appendField("高精闭环")
                 .appendField(new Blockly.FieldDropdown([["开启", "True"], ["关闭", "False"]]), "CLOSED");
@@ -2180,8 +2180,8 @@
 
         init: function () {
             this.appendDummyInput().appendField("闭环自转到目标绝对角度");
-            this.appendValueInput("ANGLE").setCheck('Number').appendField("角度(°)");
-            this.appendValueInput("SPEED").setCheck('Number').appendField("速度(%)");
+            this.appendValueInput("ANGLE").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">90</field></shadow>")).appendField("角度(°)");
+            this.appendValueInput("SPEED").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">40</field></shadow>")).appendField("速度(%)");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -2194,7 +2194,7 @@
 
         init: function () {
             this.appendDummyInput().appendField("将识别到的颜色同步显示到车身 RGB 灯");
-            this.appendValueInput("BRIGHTNESS").setCheck('Number').appendField("亮度(%)");
+            this.appendValueInput("BRIGHTNESS").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">20</field></shadow>")).appendField("亮度(%)");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -2221,9 +2221,9 @@
                 .appendField("手动更新 OLED 仪表盘")
                 .appendField("运行状态")
                 .appendField(new Blockly.FieldDropdown([["运行", "True"], ["停止", "False"]]), "RUNNING");
-            this.appendValueInput("SPEED").setCheck('Number').appendField("速度(%)");
-            this.appendValueInput("YAW").setCheck('Number').appendField("偏航角(°)");
-            this.appendValueInput("COLOR").setCheck('String').appendField("颜色");
+            this.appendValueInput("SPEED").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">50</field></shadow>")).appendField("速度(%)");
+            this.appendValueInput("YAW").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>")).appendField("偏航角(°)");
+            this.appendValueInput("COLOR").setCheck('String').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"text\"><field name=\"TEXT\">RED</field></shadow>")).appendField("颜色");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -2242,7 +2242,7 @@
                     ["四轮普通驱动底盘", "skid"],
                     ["双轮差速驱动底盘", "diff"]
                 ]), "CHASSIS_TYPE");
-            this.appendValueInput("MAX_SPEED").setCheck('Number').appendField("最高限速(%)");
+            this.appendValueInput("MAX_SPEED").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">60</field></shadow>")).appendField("最高限速(%)");
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -2255,7 +2255,7 @@
 
         init: function () {
             this.appendDummyInput().appendField("修改 TOF050C I2C 地址为");
-            this.appendValueInput("ADDR").setCheck('String');
+            this.appendValueInput("ADDR").setCheck('String').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"text\"><field name=\"TEXT\">0x30</field></shadow>"));
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -2270,9 +2270,9 @@
             this.appendDummyInput()
                 .appendField("初始化 TOF050C 激光测距")
                 .appendField(new Blockly.FieldDropdown([["I2C1", "1"], ["I2C0", "0"]]), "I2C_ID");
-            this.appendValueInput("SDA").setCheck('Number').appendField("SDA");
-            this.appendValueInput("SCL").setCheck('Number').appendField("SCL");
-            this.appendValueInput("ADDR").setCheck('String').appendField("地址");
+            this.appendValueInput("SDA").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">9</field></shadow>")).appendField("SDA");
+            this.appendValueInput("SCL").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">8</field></shadow>")).appendField("SCL");
+            this.appendValueInput("ADDR").setCheck('String').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"text\"><field name=\"TEXT\">0x29</field></shadow>")).appendField("地址");
             this.appendDummyInput()
                 .appendField("量程")
                 .appendField(new Blockly.FieldDropdown([
@@ -2354,7 +2354,7 @@
 
         init: function () {
             this.appendDummyInput().appendField("设置 TOF050C 测距零点偏移(mm)");
-            this.appendValueInput("OFFSET").setCheck('Number');
+            this.appendValueInput("OFFSET").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">0</field></shadow>"));
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);
@@ -2382,7 +2382,7 @@
 
         init: function () {
             this.appendDummyInput().appendField("启动 TOF050C 连续测距 周期(ms)");
-            this.appendValueInput("PERIOD").setCheck('Number');
+            this.appendValueInput("PERIOD").setCheck('Number').setShadowDom(Blockly.utils.xml.textToDom("<shadow type=\"math_number\"><field name=\"NUM\">40</field></shadow>"));
             this.setInputsInline(true);
             this.setPreviousStatement(true, null);
             this.setNextStatement(true, null);

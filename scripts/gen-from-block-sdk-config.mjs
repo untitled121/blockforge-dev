@@ -17,10 +17,60 @@ mkdirSync(outDir, { recursive: true });
 const types = Object.keys(cfg.blocks).sort();
 const blockCount = types.length;
 
+// —— 值输入槽 shadow 补全：Mixly 原版依赖 XML 工具箱里的 <shadow> 提供默认值，
+//    但 BlockForge 新版工具箱只有 {kind:'block', type}，导致拖出的积木参数槽为空、无法填写。
+//    这里从 codegen 的 V(block, 'NAME', def) 提取默认值，内联到 appendValueInput 上。
+function stripQuotes(s) {
+  // codegen 里的默认值形如 V(block, 'MAC', '"16:00:00:00:03:86"')：
+  //   def 是 JS 字符串字面量（单/双引号），其值又是一个 Python 字符串字面量（单/双引号）。
+  //   循环剥离所有成对的首尾引号，得到纯文本（如 16:00:00:00:03:86、RED、空串）。
+  s = String(s).trim();
+  while (s.length >= 2) {
+    const a = s[0];
+    const b = s[s.length - 1];
+    if ((a === '"' && b === '"') || (a === "'" && b === "'")) {
+      s = s.slice(1, -1);
+    } else {
+      break;
+    }
+  }
+  return s;
+}
+function escXml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+function valueDefaults(codegen) {
+  const map = {};
+  const re = /V\(block,\s*['"]([^'"]+)['"]\s*,\s*([^)]+)\)/g;
+  let m;
+  while ((m = re.exec(codegen))) map[m[1]] = m[2].trim();
+  return map;
+}
+function injectShadows(blocklyInit, codegen) {
+  const defs = valueDefaults(codegen);
+  return blocklyInit.replace(
+    /appendValueInput\((['"])([^'"]+)\1\)\.setCheck\((['"])(Number|String)\3\)/g,
+    (full, q1, name, q2, check) => {
+      const raw = defs[name] !== undefined ? defs[name] : check === 'String' ? '' : '0';
+      const val = check === 'String' ? stripQuotes(raw) : raw;
+      const shadowXml =
+        check === 'String'
+          ? '<shadow type="text"><field name="TEXT">' + escXml(val) + '</field></shadow>'
+          : '<shadow type="math_number"><field name="NUM">' + val + '</field></shadow>';
+      return full + '.setShadowDom(Blockly.utils.xml.textToDom(' + JSON.stringify(shadowXml) + '))';
+    }
+  );
+}
+
 let blockBody = '';
 types.forEach((type) => {
   const b = cfg.blocks[type];
-  blockBody += `    Blockly.Blocks.${type} = {\n${b.blocklyInit}\n    };\n\n`;
+  blockBody += `    Blockly.Blocks.${type} = {\n${injectShadows(b.blocklyInit || '', b.codegen || '')}\n    };\n\n`;
 });
 
 const blocksOut = `/**
