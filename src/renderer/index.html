@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy"
         content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http:;">
-  <title>BlockForge 积木工坊</title>
+  <title>奇趣工坊</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="vendor/codemirror/lib/codemirror.css">
   <link rel="stylesheet" href="vendor/codemirror/theme/material-darker.css">
@@ -16,12 +16,12 @@
     <div class="brand">
       <img class="brand-icon" src="brand-icon.png" width="32" height="32" alt="">
       <div class="brand-text">
-        <span class="brand-name">BlockForge</span>
-        <span class="brand-sub">积木工坊</span>
+        <span class="brand-name">奇趣工坊</span>
+        <span class="brand-sub">图形化编程</span>
       </div>
     </div>
 
-    <div class="topbar-group">
+    <div class="topbar-group device-toolbar">
       <span class="field field-static">
         <span>板卡</span>
         <strong id="boardLabel">ESP32-S3 竞赛小车</strong>
@@ -43,11 +43,14 @@
       <button type="button" id="btnInitFirmware" class="btn-ghost btn-mpy-only" title="烧录固件">初始化固件</button>
       <button type="button" id="btnLicenseDevice" class="btn-ghost btn-mpy-only" title="填写 MYD1 激活码">激活主控</button>
       <button type="button" id="btnDeviceCheck" class="btn-ghost btn-mpy-only" title="串口与 SDK 自检">设备自检</button>
+    </div>
+
+    <div class="topbar-group run-toolbar">
       <button id="btnVerify" class="btn-secondary" hidden>编译</button>
       <button id="btnUpload" class="btn-primary">上传</button>
     </div>
 
-    <div class="window-controls" aria-label="窗口控制">
+    <div id="windowControls" class="window-controls" aria-label="窗口控制" hidden>
       <button id="btnWinMin" class="win-btn" title="最小化">─</button>
       <button id="btnWinMax" class="win-btn" title="最大化/还原">□</button>
       <button id="btnWinClose" class="win-btn win-btn-close" title="关闭">✕</button>
@@ -56,13 +59,20 @@
 
   <!-- ================= 主体 ================= -->
   <main class="workspace-shell" id="workspaceShell">
-    <div class="blockly-host"><div id="blocklyDiv"></div></div>
-    <div id="panelResizer" class="panel-resizer" title="拖动调整积木区与代码区宽度" aria-label="调整分栏宽度"></div>
-    <aside class="side-panel" id="sidePanel">
+    <section class="blockly-host" aria-label="积木">
+      <header class="canvas-toolbar"><h2>积木工作区</h2></header>
+      <div id="blocklyDiv"></div>
+    </section>
+    <div id="panelResizer" class="panel-resizer" role="separator" aria-orientation="vertical"
+         title="调整积木和代码的宽度" aria-label="调整积木和代码的宽度"
+         aria-controls="sidePanel" tabindex="0"></div>
+    <aside class="side-panel" id="sidePanel" aria-label="代码与设备输出">
       <div class="tabs">
         <button class="tab active" data-tab="code">Python / 代码</button>
-        <button class="tab" data-tab="serial">串口监视器</button>
+        <button class="tab" data-tab="serial" aria-label="串口监视器" title="串口监视器">串口</button>
         <button class="tab" data-tab="log">构建日志</button>
+        <button class="tab" data-tab="simulator">仿真</button>
+        <button id="btnToggleAi" type="button" class="tab ai-toggle" aria-expanded="false" aria-controls="aiDock"><span aria-hidden="true">✦</span> AI 助手</button>
       </div>
 
       <section class="tab-pane active" data-pane="code">
@@ -75,38 +85,14 @@
               <option value="manual">手动刷新</option>
             </select>
           </label>
+          <button type="button" id="btnVirtualRun" class="btn-mini sim-run-btn">虚拟运行</button>
+          <button type="button" id="btnAiAttachCode" class="btn-mini" title="将选中代码（未选中时为整份代码）添加到 AI">添加到 AI</button>
           <button type="button" id="btnCopyCode" class="btn-mini">复制</button>
           <button type="button" id="btnSyncFromBlocks" class="btn-mini" title="用积木重新生成代码">从积木刷新</button>
         </div>
         <div class="code-body">
           <div id="codeEditorWrap" class="code-editor-wrap">
             <textarea id="codeEditor" spellcheck="false" aria-label="生成的代码，可直接编辑"></textarea>
-          </div>
-        </div>
-        <div id="aiDock" class="ai-dock" hidden aria-label="AI 助手">
-          <div id="aiDockResizer" class="ai-dock-resizer" title="拖动调整 AI 面板高度" aria-label="拖动调整 AI 面板高度"></div>
-          <div class="ai-dock-head">
-            <span class="ai-dock-title">AI 助手</span>
-            <button type="button" id="btnAiSettings" class="btn-mini" title="API 设置">设置</button>
-            <button type="button" id="btnAiClose" class="btn-mini" title="收起">收起</button>
-          </div>
-          <div id="aiChatLog" class="ai-chat-log" aria-live="polite"></div>
-          <div id="aiPreview" class="ai-preview" hidden>
-            <div class="ai-preview-head">
-              <strong id="aiPreviewSummary">预览</strong>
-              <span id="aiPreviewMeta" class="muted"></span>
-            </div>
-            <ul id="aiPreviewIssues" class="ai-preview-issues"></ul>
-            <pre id="aiPreviewCode" class="ai-preview-code" hidden></pre>
-            <div class="ai-preview-actions">
-              <button type="button" id="btnAiApply" class="btn-mini btn-primary-mini">应用到画布</button>
-              <button type="button" id="btnAiDiscard" class="btn-mini">丢弃</button>
-              <button type="button" id="btnAiRepair" class="btn-mini" hidden>修正</button>
-            </div>
-          </div>
-          <div class="ai-compose">
-            <textarea id="aiInput" rows="2" placeholder="描述想让小车做什么…" spellcheck="true"></textarea>
-            <button type="button" id="btnAiSend" class="btn-primary btn-ai-send">发送</button>
           </div>
         </div>
         <div id="activityStrip" class="activity-strip" hidden aria-live="polite">
@@ -149,18 +135,115 @@
         <pre id="logView" class="log-view"></pre>
       </section>
 
-      <button type="button" id="btnToggleAi" class="ai-fab" title="AI 助手" aria-expanded="false">
-        <span class="ai-fab-icon" aria-hidden="true">✦</span>
-        <span class="ai-fab-label">AI</span>
-      </button>
+      <section class="tab-pane sim-pane" data-pane="simulator" aria-label="虚拟小车">
+        <div class="sim-toolbar">
+          <button id="btnSimRun" type="button" class="btn-mini sim-run-btn">运行当前代码</button>
+          <button id="btnSimSample" type="button" class="btn-mini">试跑示例</button>
+          <button id="btnSimStop" type="button" class="btn-mini" disabled>停止</button>
+        </div>
+        <div class="sim-track">
+          <canvas id="simCanvas" tabindex="0" aria-label="虚拟小车和行驶轨迹"
+                  aria-describedby="simViewHint"></canvas>
+          <div class="sim-view-controls" id="simViewControls" role="group" aria-label="小车视角" hidden>
+            <button id="btnSimFollow" type="button" aria-pressed="true">跟随</button>
+            <button id="btnSimOverview" type="button" aria-pressed="false">全景</button>
+          </div>
+          <p id="simViewError" class="sim-view-error" role="status">正在载入 3D 视图…</p>
+          <span id="simViewHint" class="sim-view-hint">拖动旋转 · 滚轮缩放</span>
+        </div>
+        <div class="sim-stats">
+          <span id="simStatus" role="status">双轮差速 / 麦轮 · 运行程序后查看轨迹</span>
+          <span id="simPose" aria-label="虚拟时间、朝向与坐标"></span>
+        </div>
+        <details id="simLogWrapper" class="sim-report" hidden>
+          <summary>运行日志</summary>
+          <pre id="simLog"></pre>
+        </details>
+      </section>
     </aside>
+
+    <div id="aiSplit" class="ai-split" role="separator" aria-orientation="vertical"
+         title="调整代码和 AI 对话的宽度" aria-label="调整代码和 AI 对话的宽度" aria-controls="sidePanel aiDock" tabindex="0" hidden></div>
+    <section id="aiDock" class="ai-dock" aria-label="AI 助手" hidden>
+      <header class="ai-dock-head">
+        <div class="ai-heading">
+          <span class="ai-brand-mark" aria-hidden="true">✦</span>
+          <h2>AI 对话</h2>
+        </div>
+        <span id="aiModelLabel" class="ai-model-label"></span>
+        <div class="ai-header-actions">
+          <button type="button" id="btnAiReset" class="ai-icon-button" aria-label="新对话" title="新对话"><span aria-hidden="true">＋</span></button>
+          <button type="button" id="btnAiSettings" class="ai-icon-button" aria-label="模型设置" title="模型设置"><span aria-hidden="true">⚙</span></button>
+          <button type="button" id="btnAiClose" class="ai-icon-button" aria-label="关闭助手面板" title="关闭助手面板"><span aria-hidden="true">×</span></button>
+        </div>
+      </header>
+      <div class="ai-chat-scroll" id="aiChatScroll">
+        <div id="aiWelcome" class="ai-welcome">
+          <h3>今天想解决什么？</h3>
+          <p>描述现象或提问，助手可以结合画布、代码和小车资料排查。</p>
+          <div class="ai-starters">
+            <button type="button" data-ai-starter="diagnose"><strong>排查小车故障</strong><span>例如转向不准或上传后不动</span></button>
+            <button type="button" data-ai-starter="explain"><strong>解释当前程序</strong><span>理解积木结构和运行顺序</span></button>
+            <button type="button" data-ai-starter="program"><strong>生成或修改积木</strong><span>先看草稿，再决定是否应用</span></button>
+          </div>
+        </div>
+        <div id="aiChatLog" class="ai-chat-log" role="log" aria-live="polite"></div>
+      </div>
+      <div id="aiChatStatus" class="ai-chat-status" role="status" hidden></div>
+      <section id="aiPreview" class="ai-preview" hidden aria-label="当前程序草稿">
+        <div class="ai-preview-head">
+          <strong id="aiPreviewSummary">程序草稿</strong>
+          <span id="aiPreviewMeta"></span>
+        </div>
+        <ul id="aiPreviewIssues" class="ai-preview-issues"></ul>
+        <details id="aiPreviewChanges" hidden>
+          <summary>查看字段修改</summary>
+          <ul id="aiPreviewChangeList" class="ai-preview-changes"></ul>
+        </details>
+        <details id="aiPreviewCodeDetails" hidden>
+          <summary>查看草稿代码</summary>
+          <pre id="aiPreviewCode" class="ai-preview-code"></pre>
+        </details>
+        <div class="ai-preview-actions">
+          <button type="button" id="btnAiDiscard" class="ai-action">丢弃</button>
+          <button type="button" id="btnAiRepair" class="ai-action" hidden>修正</button>
+          <button type="button" id="btnAiApply" class="ai-primary">应用到画布</button>
+        </div>
+      </section>
+      <footer class="ai-compose">
+        <div class="ai-attachment" id="aiAttachment" hidden>
+          <details>
+            <summary id="aiAttachmentLabel"></summary>
+            <pre id="aiAttachmentCode"></pre>
+          </details>
+          <button type="button" id="btnAiRemoveAttachment" class="ai-action" aria-label="移除代码附件" title="移除代码附件">×</button>
+        </div>
+        <div class="ai-composer-box">
+          <textarea id="aiInput" rows="2" aria-label="给 AI 助手的消息" placeholder="描述问题或输入你的需求…" spellcheck="false"></textarea>
+          <div class="ai-composer-actions">
+            <select id="aiMode" aria-label="对话模式">
+              <option value="auto">自动</option>
+              <option value="diagnose">排查故障</option>
+              <option value="explain">问答解释</option>
+              <option value="program">改程序</option>
+            </select>
+            <label class="ai-share-logs" title="本轮可向配置的模型服务发送近期串口、构建和虚拟运行日志">
+              <input type="checkbox" id="aiShareLogs"> 附带日志
+            </label>
+            <button type="button" id="btnAiSend" class="ai-primary">发送</button>
+            <button type="button" id="btnAiStop" class="ai-action" hidden>停止</button>
+          </div>
+        </div>
+        <div class="ai-compose-hint">Enter 发送 · Shift + Enter 换行</div>
+      </footer>
+    </section>
   </main>
 
   <div id="aiPreviewBlockly" class="ai-preview-blockly-host" aria-hidden="true"></div>
 
   <!-- ================= 底栏 ================= -->
   <footer class="statusbar">
-    <span id="statusText">就绪</span>
+    <span id="statusText" role="status">就绪</span>
     <span class="spacer"></span>
     <span id="toolchainInfo" class="muted">正在检测工具链…</span>
   </footer>
@@ -206,10 +289,16 @@
   <script src="ai/prompt.js"></script>
   <script src="ai/ai-settings.js"></script>
   <script src="ai/ai-log.js"></script>
+  <script src="ai/ai-stream.js"></script>
   <script src="ai/ai-client.js"></script>
-  <script src="ai/chat-present.js"></script>
+  <script src="ai/ai-workspace.js"></script>
+  <script src="ai/agent.js"></script>
   <script src="ai/ai-panel.js"></script>
   <script src="license-ui.js"></script>
+  <script src="simulator/model.js"></script>
+  <script src="simulator/worker-source.js"></script>
+  <script src="simulator/scene.js"></script>
+  <script src="simulator/panel.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@
   "entryFile": "main.py",
   "generator": {
     "headerLines": [
-      "# BlockForge 生成 — 模块化套装（yg_base / yg_diff 等）",
+      "# 奇趣工坊生成 — 模块化套装（yg_base / yg_diff 等）",
       "# 请确认板载已有所选扩展的 MicroPython 库，或向伙伴索取 v2 库同步"
     ],
     "initCalls": [],

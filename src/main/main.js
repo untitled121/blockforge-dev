@@ -24,7 +24,7 @@ function createWindow() {
     height: 900,
     minWidth: 1024,
     minHeight: 640,
-    title: 'BlockForge 积木工坊',
+    title: '奇趣工坊',
     backgroundColor: '#2fa4e0',
     frame: false,               // 无边框：去掉原生黑色标题栏，改自绘标题栏
     show: false,
@@ -107,8 +107,8 @@ function buildMenu() {
           label: '关于',
           click: () => dialog.showMessageBox(mainWindow, {
             type: 'info',
-            title: '关于 BlockForge',
-            message: 'BlockForge 积木工坊 ' + app.getVersion(),
+            title: '关于奇趣工坊',
+            message: '奇趣工坊 ' + app.getVersion(),
             detail: 'ESP32-S3 竞赛小车 · MicroPython'
           })
         }
@@ -139,7 +139,7 @@ ipcMain.handle('project:save', async (event, content, forceDialog) => {
       const result = await dialog.showSaveDialog(mainWindow, {
         title: '保存工程',
         defaultPath: registry.currentPath || '未命名.bfproj',
-        filters: [{ name: 'BlockForge 工程', extensions: ['bfproj'] }]
+        filters: [{ name: '奇趣工坊工程', extensions: ['bfproj'] }]
       });
       if (result.canceled || !result.filePath) return { ok: false, canceled: true };
       target = result.filePath;
@@ -158,7 +158,7 @@ ipcMain.handle('project:open', async () => {
     const result = await dialog.showOpenDialog(mainWindow, {
       title: '打开工程',
       properties: ['openFile'],
-      filters: [{ name: 'BlockForge 工程', extensions: ['bfproj', 'json'] }]
+      filters: [{ name: '奇趣工坊工程', extensions: ['bfproj', 'json'] }]
     });
     if (result.canceled || !result.filePaths.length) return { ok: false, canceled: true };
 

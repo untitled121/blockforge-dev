@@ -5,7 +5,7 @@
   'use strict';
 
   var ONBOARD_RGB_MAIN = [
-    '# BlockForge — 板载 RGB 裸机试灯（不依赖 yugege_robot）',
+    '# 奇趣工坊 — 板载 RGB 裸机试灯（不依赖 yugege_robot）',
     'from machine import Pin',
     'from neopixel import NeoPixel',
     'import time',

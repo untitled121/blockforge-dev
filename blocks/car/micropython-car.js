@@ -382,7 +382,7 @@
     var board = (global.BF && global.BF.currentBoard) || {};
     var prof = activeProfile(board);
 
-    var lines = ['# BlockForge 生成 — MicroPython'];
+    var lines = ['# 奇趣工坊生成 — MicroPython'];
     if (prof && prof.generator && prof.generator.headerLines) {
       prof.generator.headerLines.forEach(function (ln) { lines.push(ln); });
     } else {

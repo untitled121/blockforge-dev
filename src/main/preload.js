@@ -54,6 +54,12 @@ contextBridge.exposeInMainWorld('bridge', {
   },
   ai: {
     chat: (payload) => ipcRenderer.invoke('ai:chat', payload),
+    onChatChunk: (requestId, callback) => {
+      const handler = (_event, id, chunk) => { if (id === requestId) callback(chunk); };
+      ipcRenderer.on('ai:chat-chunk', handler);
+      return () => ipcRenderer.removeListener('ai:chat-chunk', handler);
+    },
+    cancelChat: (requestId) => ipcRenderer.invoke('ai:cancelChat', requestId),
     appendLog: (line) => ipcRenderer.invoke('ai:appendLog', line),
     readLog: () => ipcRenderer.invoke('ai:readLog')
   }

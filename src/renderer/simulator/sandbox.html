@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+5/qD5iVEEAHAtJqeWCiLDTsI162ZKd86PutgyQ5gh4=' blob: 'wasm-unsafe-eval'; worker-src blob:; connect-src blob:; base-uri 'none'; form-action 'none'">
+  <title>虚拟运行环境</title>
+  <script>
+(function () {
+  'use strict';
+
+  window.addEventListener('message', function (event) {
+    if (event.source !== window.parent || !event.data || event.data.type !== 'blockforge-sim-run' ||
+        event.ports.length !== 1) return;
+
+    var port = event.ports[0];
+    var data = event.data;
+    var url = URL.createObjectURL(new Blob([data.worker], { type: 'text/javascript' }));
+    var worker;
+    try {
+      worker = new Worker(url, { name: 'blockforge-simulator' });
+    } catch (error) {
+      URL.revokeObjectURL(url);
+      port.postMessage({ type: 'failure', error: String(error.message || error) });
+      port.close();
+      return;
+    }
+
+    var channel = new MessageChannel();
+
+    function close() {
+      channel.port1.close();
+      worker.terminate();
+      URL.revokeObjectURL(url);
+      port.close();
+    }
+
+    port.onmessage = function (incoming) {
+      if (incoming.data === 'stop') close();
+    };
+    channel.port1.onmessage = function (incoming) {
+      port.postMessage(incoming.data);
+      if (incoming.data && incoming.data.type === 'result') close();
+    };
+    worker.onerror = function (error) {
+      port.postMessage({ type: 'failure', error: error.message || '虚拟解释器无法启动' });
+      close();
+    };
+    worker.postMessage({ runtime: data.runtime, code: data.code }, [channel.port2]);
+  });
+})();
+</script>
+</head>
+</html>

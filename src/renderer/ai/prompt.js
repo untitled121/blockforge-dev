@@ -9,6 +9,24 @@
     return list.slice(0, 3);
   }
 
+  function buildCarRules() {
+    return [
+      '- 用积木时须有 bf_car_forever（主循环）；可选 bf_car_setup。',
+      '- 仅「板载 RGB / 亮灯 / set_preset」：用 bf_car_forever + bf_car_rgb_preset 即可，**禁止** bf_car_init（init 会跑 IMU/底盘，与亮灯无关且易卡住）。',
+      '- 仅当用户明确要电机/麦轮/寻迹/迷宫时，才在 bf_car_setup 里放 bf_car_init。',
+      '- 用户写「不调用库」「裸机」「neopixel」「不用 yugege」：不要生成 yugege 积木；只输出 JSON：{"summary":"…","code":"完整 main.py 源码"}，code 用 machine+neopixel，板载灯 GPIO48。',
+      '- 语句块用 inputs.DO.block 嵌套；同一链上多个语句用 block.next.block 串联，不要写 id，不要并列多个 DO。',
+      '- 麦轮速度用 shadow math_number 挂在 inputs.VY/VX/VW；延时块 bf_car_sleep_ms 用 fields:{ MS: 5000 }（毫秒，勿写 inputs.MS）。',
+      '- bf_car_mecanum_vector：前进 vy>0 vx=0；右移 vx>0 vy=0；停车用 bf_car_mecanum_all_stop 或 bf_car_emergency_stop。',
+      '- 禁止捏造未在 catalog 中的 type；字段枚举必须符合 api-surface。',
+      '- 麦轮底盘用 bf_car_mecanum_*；寻迹前要有 bf_car_line_init。',
+      '- 一次性动作链放进 bf_car_setup，初始化 → 动作 → 停车。bf_car_forever 留给空闲等待，不能再次启动整套动作。',
+      '- bf_car_mecanum_spin 是相对定角。ANGLE/SPEED 使用 math_number 输入，fields.CLOSED 取字符串 "True" 或 "False"。多圈用同向的相对定角分段，每段最多 180°，例如两圈可用同向四段 180°。bf_car_spin_to_angle 是绝对航向，不能用一个 720° 表示累计两圈。',
+      '- 直行指定秒数时用 bf_car_mecanum_vector + bf_car_sleep_ms，先停车，再进入转向。未明确要求反复执行的有限动作默认一次，结束停车；给出可试跑的草稿，实机精度要另外验证。',
+      '- 程序尽量紧凑：整条 forever 链不宜超过 12 个语句块；秒数用 sleep_ms，勿输出冗长注释。',
+    ].join('\n');
+  }
+
   function buildSystemPrompt(board) {
     var catalog = global.BF.aiBlockCatalog ? global.BF.aiBlockCatalog.formatCompact(board) : '';
     var driverDoc =
@@ -20,7 +38,7 @@
     var shots = fewShotsForPrompt();
 
     return [
-      '你是 BlockForge 积木工坊的编程助手。用户用中文描述 ESP32-S3 竞赛小车（MicroPython）需求。',
+      '你是奇趣工坊的编程助手。用户用中文描述 ESP32-S3 竞赛小车（MicroPython）需求。',
       '你只能使用下方列出的积木 type，通过 Blockly serialization JSON 搭程序。',
       '不要直接输出最终 Python 源码作为主结果；Python 由 IDE 生成器从积木导出。',
       '【极其重要】回复内容必须是且仅是 1 个合法 JSON 对象：不要用 ``` 代码块，不要在 JSON 前后写任何说明、问候或 Markdown。',
@@ -31,16 +49,7 @@
       '裸机：{"summary":"一句中文","code":"完整 MicroPython 源码字符串"}',
       '',
       '规则：',
-      '- 用积木时须有 bf_car_forever（主循环）；可选 bf_car_setup。',
-      '- 仅「板载 RGB / 亮灯 / set_preset」：用 bf_car_forever + bf_car_rgb_preset 即可，**禁止** bf_car_init（init 会跑 IMU/底盘，与亮灯无关且易卡住）。',
-      '- 仅当用户明确要电机/麦轮/寻迹/迷宫时，才在 bf_car_setup 里放 bf_car_init。',
-      '- 用户写「不调用库」「裸机」「neopixel」「不用 yugege」：不要生成 yugege 积木；只输出 JSON：{"summary":"…","code":"完整 main.py 源码"}，code 用 machine+neopixel，板载灯 GPIO48。',
-      '- 语句块用 inputs.DO.block 嵌套；同一链上多个语句用 block.next.block 串联，不要写 id，不要并列多个 DO。',
-      '- 麦轮速度用 shadow math_number 挂在 inputs.VY/VX/VW；延时块 bf_car_sleep_ms 用 fields:{ MS: 5000 }（毫秒，勿写 inputs.MS）。',
-      '- bf_car_mecanum_vector：前进 vy>0 vx=0；右移 vx>0 vy=0；停车用 bf_car_mecanum_all_stop 或 bf_car_emergency_stop。',
-      '- 禁止捏造未在 catalog 中的 type；字段枚举必须符合 api-surface。',
-      '- 麦轮底盘用 bf_car_mecanum_*；寻迹前要有 bf_car_line_init。',
-      '- 程序尽量紧凑：整条 forever 链不宜超过 12 个语句块；秒数用 sleep_ms，勿输出冗长注释。',
+      buildCarRules(),
       '',
       '程序骨架（生成器会添加）：',
       JSON.stringify(api.programSkeleton || {}, null, 0),
@@ -122,6 +131,7 @@
   global.BF = global.BF || {};
   global.BF.aiPrompt = {
     buildSystemPrompt: buildSystemPrompt,
+    buildCarRules: buildCarRules,
     buildMessages: buildMessages,
     buildRepairUserPrompt: buildRepairUserPrompt,
     buildParseRepairPrompt: buildParseRepairPrompt,

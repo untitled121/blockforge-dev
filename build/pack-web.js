@@ -47,24 +47,21 @@ function walk(p, acc = []) {
 rmrf(DIST);
 fs.mkdirSync(DIST, { recursive: true });
 
-for (const name of ['styles.css', 'app.js', 'toolbox.js', 'examples.js']) {
-  fs.copyFileSync(path.join(RENDERER, name), path.join(DIST, name));
-}
-for (const dir of ['blocks', 'generators', 'vendor']) {
-  copyDir(path.join(RENDERER, dir), path.join(DIST, dir));
-}
-
-fs.mkdirSync(path.join(DIST, 'boards'), { recursive: true });
-fs.copyFileSync(path.join(ROOT, 'boards', 'boards.js'), path.join(DIST, 'boards', 'boards.js'));
-
-/* ---------------- 2. 生成入口页 ---------------- */
-
 let html = fs.readFileSync(path.join(RENDERER, 'index.html'), 'utf8');
+html = html.replace(/\b(src|href)="([^"]+)"/g, (attribute, kind, relative) => {
+  if (/^(?:[a-z]+:|[\/#])/i.test(relative)) return attribute;
+  const source = path.resolve(RENDERER, relative);
+  const fromRenderer = path.relative(RENDERER, source);
+  const target = fromRenderer.startsWith('..') ? path.relative(ROOT, source) : fromRenderer;
+  const destination = path.join(DIST, target);
+  fs.mkdirSync(path.dirname(destination), { recursive: true });
+  fs.copyFileSync(source, destination);
+  return kind + '="' + target.split(path.sep).join('/') + '"';
+});
+copyDir(path.join(RENDERER, 'vendor'), path.join(DIST, 'vendor'));
+copyDir(path.join(RENDERER, 'simulator'), path.join(DIST, 'simulator'));
 
-// 拍平目录：板卡索引从 ../../boards 改为 boards
-html = html.replace(/\.\.\/\.\.\/boards\/boards\.js/g, 'boards/boards.js');
-
-html = html.replace(/<title>[^<]*<\/title>/, '<title>BlockForge 积木工坊 · 在线体验</title>');
+html = html.replace(/<title>[^<]*<\/title>/, '<title>奇趣工坊 · 在线体验</title>');
 
 // 引入提示条样式（放在 styles.css 之后，才能覆盖 body 的 grid 行模板）
 html = html.replace(
@@ -88,26 +85,21 @@ const BANNER = `
 `;
 html = html.replace(/<body([^>]*)>/, (m) => m + '\r\n' + BANNER);
 
-// 关闭逻辑
-html = html.replace(
-  /<script src="app\.js"><\/script>/,
-  `<script src="app.js"></script>
-  <script>
-    // 在线体验版：提示条可关闭，选择记在本机
-    (function () {
-      var bar = document.getElementById('webModeBanner');
-      var btn = document.getElementById('webBannerClose');
-      if (!bar) return;
-      try {
-        if (localStorage.getItem('bf.banner.closed') === '1') bar.classList.add('is-hidden');
-      } catch (e) {}
-      if (btn) btn.addEventListener('click', function () {
-        bar.classList.add('is-hidden');
-        try { localStorage.setItem('bf.banner.closed', '1'); } catch (e) {}
-      });
-    })();
-  </script>`
-);
+// CSP 允许加载同源脚本。
+html = html.replace('</body>', '  <script src="web-banner.js"></script>\n</body>');
+fs.writeFileSync(path.join(DIST, 'web-banner.js'), `
+(function () {
+  var bar = document.getElementById('webModeBanner');
+  var btn = document.getElementById('webBannerClose');
+  try {
+    if (localStorage.getItem('bf.banner.closed') === '1') bar.classList.add('is-hidden');
+  } catch (e) {}
+  btn.addEventListener('click', function () {
+    bar.classList.add('is-hidden');
+    try { localStorage.setItem('bf.banner.closed', '1'); } catch (e) {}
+  });
+})();
+`);
 
 fs.writeFileSync(path.join(DIST, 'index.html'), html, 'utf8');
 
@@ -117,29 +109,32 @@ fs.writeFileSync(
   path.join(DIST, 'web-banner.css'),
   `/* 仅在线体验版使用；桌面端不加载此文件 */
 
-/* 关键：body 原本是 52px / 1fr / 26px 三行 grid，
-   多出一个提示条会被挤到隐式行、把布局顶乱，所以整体换四行模板 */
+/* 提示条收起后，工作区仍使用可伸缩的第三行。 */
 body.web-mode {
-  grid-template-rows: auto 52px minmax(0, 1fr) 26px;
+  grid-template-rows: auto 52px minmax(0, 1fr) 27px;
 }
+.web-mode > .topbar { grid-row: 2; }
+.web-mode > .workspace-shell { grid-row: 3; }
+.web-mode > .statusbar { grid-row: 4; }
 
 .web-banner {
+  grid-row: 1;
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 7px 14px;
-  background: #0f2f20;
-  color: #cdeedb;
+  background: #24484d;
+  color: #e2f1ec;
   font-size: 12.5px;
   line-height: 1.55;
-  border-bottom: 1px solid #1b5a37;
+  border-bottom: 1px solid #3e6467;
 }
-.web-banner b { color: #8ff0b9; font-weight: 600; }
+.web-banner b { color: #b8e8d3; font-weight: 600; }
 .web-banner strong {
   flex: none;
   padding: 2px 9px;
   border-radius: 999px;
-  background: #1c7a4b;
+  background: #146459;
   color: #e8fff2;
   font-size: 11.5px;
   letter-spacing: .02em;
@@ -157,7 +152,7 @@ body.web-mode {
   cursor: pointer;
   font-family: inherit;
 }
-.web-banner button:hover { background: #1b5a37; color: #fff; }
+.web-banner button:hover { background: #396468; color: #fff; }
 .web-banner.is-hidden { display: none; }
 `,
   'utf8'

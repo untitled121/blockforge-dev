@@ -283,6 +283,29 @@
     cm.setOption('mode', mode || 'python');
   }
 
+  function getSelectedCode() {
+    if (cm) {
+      var from = cm.getCursor('from');
+      var to = cm.getCursor('to');
+      if (from.line === to.line && from.ch === to.ch) return null;
+      return {
+        code: cm.getRange(from, to),
+        startLine: from.line + 1,
+        endLine: to.line + (to.ch === 0 ? 0 : 1)
+      };
+    }
+    if (!textarea || textarea.selectionStart === textarea.selectionEnd) return null;
+    var start = textarea.selectionStart;
+    var end = textarea.selectionEnd;
+    var selected = textarea.value.slice(start, end);
+    var startLine = textarea.value.slice(0, start).split('\n').length;
+    return {
+      code: selected,
+      startLine: startLine,
+      endLine: startLine + selected.split('\n').length - (selected.endsWith('\n') ? 2 : 1)
+    };
+  }
+
   function getValue() {
     return cm ? cm.getValue() : (textarea ? textarea.value : '');
   }
@@ -355,6 +378,7 @@
     init: init,
     setMode: setMode,
     getValue: getValue,
+    getSelectedCode: getSelectedCode,
     setValue: setValue,
     refreshLayout: refreshLayout,
     setDirtyClass: setDirtyClass,

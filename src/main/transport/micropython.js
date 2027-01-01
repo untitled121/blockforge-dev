@@ -105,7 +105,7 @@ function runStream(cmd, args, onData, timeoutMs) {
 }
 
 const UPLOAD_TROUBLESHOOT =
-  '\n[排查] ① 关闭串口监视器 / Thonny，勿占用 COM 口；② RST 或重插 USB 后仅保留 BlockForge；\n' +
+  '\n[排查] ① 关闭串口监视器 / Thonny，勿占用 COM 口；② RST 或重插 USB 后仅保留奇趣工坊；\n' +
   '       ③ 若日志含 OSError: 84：多为板载 LittleFS 损坏或与 Flash 分区不匹配，\n' +
   '          在 firmware/tools 运行：flash_auto.py --full-erase --port COM4 --no-pause，再上传。\n';
 

@@ -151,7 +151,7 @@ async function main() {
 
   log('');
   log('内置工具链安装完成：' + PYTHON_DIR);
-  log('请重新启动 BlockForge（npm start）。');
+  log('请重新启动奇趣工坊（npm start）。');
 }
 
 main().catch((err) => {

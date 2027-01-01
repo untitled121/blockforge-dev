@@ -6,7 +6,7 @@ import vm from 'vm';
 const dir = dirname(fileURLToPath(import.meta.url));
 const ctx = { window: {} };
 vm.createContext(ctx);
-vm.runInContext(readFileSync(join(dir, '../../src/renderer/ai/workspace-sanitize.js'), 'utf8'), ctx);
+vm.runInContext(readFileSync(join(dir, '../../blocks/ai/workspace-sanitize.js'), 'utf8'), ctx);
 vm.runInContext(readFileSync(join(dir, '../../src/renderer/ai/parse-response.js'), 'utf8'), ctx);
 
 const sanitize = ctx.window.BF.aiWorkspaceSanitize.sanitizeWorkspace;

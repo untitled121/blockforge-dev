@@ -1,14 +1,8 @@
 /**
- * AI 助手（代码区下方停靠）
+ * AI 助手对话面板
  */
 (function (global) {
   'use strict';
-
-  var DOCK_OPEN_KEY = 'blockforge.aiDockOpen.v1';
-  var DOCK_HEIGHT_KEY = 'blockforge.aiDockHeight.v1';
-  var DOCK_HEIGHT_MIN = 120;
-  var DOCK_HEIGHT_MAX = 560;
-  var DOCK_HEIGHT_DEFAULT = 200;
 
   var els = {};
   var state = {
@@ -16,128 +10,290 @@
     pending: null,
     busy: false,
     lastRepairContext: null,
-    dockOpen: false,
-    introShown: false
+    activity: null,
+    turn: null,
+    live: null,
+    attachment: null,
+    controller: null
   };
 
   function $(id) { return document.getElementById(id); }
 
-  var chatStatusEl = null;
+  function atLatest() {
+    var scroller = els.chatScroll;
+    return scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 80;
+  }
 
   function scrollChat() {
-    if (els.log) els.log.scrollTop = els.log.scrollHeight;
+    els.chatScroll.scrollTop = els.chatScroll.scrollHeight;
   }
 
-  function appendMsg(role, text) {
-    if (!els.log) return;
-    var div = document.createElement('div');
-    div.className = 'ai-msg ai-msg-' + role;
-    div.textContent = text;
-    els.log.appendChild(div);
-    scrollChat();
+  function appendInline(element, text) {
+    var tokens = /(`[^`\r\n]+`|\*\*[^*\r\n]+\*\*)/g;
+    var offset = 0;
+    for (var match of text.matchAll(tokens)) {
+      element.append(document.createTextNode(text.slice(offset, match.index)));
+      var code = match[0][0] === '`';
+      var tag = document.createElement(code ? 'code' : 'strong');
+      tag.textContent = code ? match[0].slice(1, -1) : match[0].slice(2, -2);
+      element.append(tag);
+      offset = match.index + match[0].length;
+    }
+    element.append(document.createTextNode(text.slice(offset)));
   }
 
-  function setChatStatus(text) {
-    if (!els.log) return;
-    if (!text) {
-      if (chatStatusEl && chatStatusEl.parentNode) {
-        chatStatusEl.parentNode.removeChild(chatStatusEl);
+  function renderReply(container, text) {
+    var lines = text.split(/\r?\n/);
+    var paragraph = null;
+    var list = null;
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      if (/^\s*```/.test(line)) {
+        var body = [];
+        while (++i < lines.length && !/^\s*```\s*$/.test(lines[i])) body.push(lines[i]);
+        var pre = document.createElement('pre');
+        var code = document.createElement('code');
+        code.textContent = body.join('\n');
+        pre.append(code);
+        if (body.length >= 10) {
+          var details = document.createElement('details');
+          details.className = 'ai-code-disclosure';
+          var caption = document.createElement('summary');
+          caption.textContent = '查看代码 · ' + body.length + ' 行';
+          details.append(caption, pre);
+          container.append(details);
+        } else {
+          container.append(pre);
+        }
+        paragraph = list = null;
+        continue;
       }
-      chatStatusEl = null;
-      return;
+      var item = line.match(/^\s*([-*]|\d+[.)])\s+(.+)$/);
+      if (item) {
+        var tag = /^\d/.test(item[1]) ? 'OL' : 'UL';
+        if (!list || list.tagName !== tag) {
+          list = document.createElement(tag);
+          if (tag === 'OL') list.start = parseInt(item[1], 10);
+          container.append(list);
+        }
+        var li = document.createElement('li');
+        appendInline(li, item[2]);
+        list.append(li);
+        paragraph = null;
+        continue;
+      }
+      list = null;
+      if (!line.trim()) {
+        paragraph = null;
+        continue;
+      }
+      var heading = line.match(/^#{1,6}\s+(.+)$/);
+      if (heading) {
+        var h = document.createElement('h4');
+        appendInline(h, heading[1]);
+        container.append(h);
+        paragraph = null;
+        continue;
+      }
+      if (!paragraph) {
+        paragraph = document.createElement('p');
+        container.append(paragraph);
+      } else {
+        paragraph.append(document.createElement('br'));
+      }
+      appendInline(paragraph, line);
     }
-    if (!chatStatusEl) {
-      chatStatusEl = document.createElement('div');
-      chatStatusEl.className = 'ai-chat-status';
-      els.log.appendChild(chatStatusEl);
+  }
+
+  function trimChat() {
+    while (els.log.childElementCount > 50) els.log.firstElementChild.remove();
+  }
+
+  function makeMessage(role) {
+    var message = document.createElement('article');
+    message.className = 'ai-msg ai-msg-' + role;
+    if (role !== 'system') {
+      var header = document.createElement('header');
+      header.className = 'ai-msg-head';
+      var label = document.createElement('strong');
+      label.textContent = role === 'user' ? '你' : '编程助手';
+      header.append(label);
+      message.append(header);
     }
-    chatStatusEl.textContent = text;
+    return message;
+  }
+
+  function beginTurn(text, attachment) {
+    var turn = document.createElement('section');
+    turn.className = 'ai-turn';
+    state.turn = turn;
+    state.activity = null;
+    var user = makeMessage('user');
+    var content = document.createElement('div');
+    content.className = 'ai-user-text';
+    content.textContent = text;
+    user.append(content);
+    if (attachment) {
+      var file = document.createElement('span');
+      file.className = 'ai-turn-file';
+      file.textContent = attachment.file + (attachment.startLine
+        ? ' · 第 ' + attachment.startLine + (attachment.endLine !== attachment.startLine ? '–' + attachment.endLine : '') + ' 行'
+        : ' · 代码附件');
+      user.append(file);
+    }
+    turn.append(user);
+    els.log.append(turn);
+    trimChat();
     scrollChat();
   }
 
-  function appendUserBubble(text) {
-    if (!els.log) return;
-    var div = document.createElement('div');
-    div.className = 'ai-msg ai-msg-user';
-    div.textContent = text;
-    els.log.appendChild(div);
-    scrollChat();
+  function getLiveReply() {
+    if (state.live) return state.live;
+    var message = makeMessage('assistant');
+    var content = document.createElement('div');
+    content.className = 'ai-reply-text';
+    message.append(content);
+    (state.turn || els.log).append(message);
+    state.live = { message: message, content: content, text: '', frame: 0 };
+    return state.live;
+  }
+
+  function streamText(delta) {
+    if (!state.turn || !delta) return;
+    var follow = atLatest();
+    var live = getLiveReply();
+    if (!live.text) {
+      live.message.classList.add('is-streaming');
+      live.content.setAttribute('aria-hidden', 'true');
+      setChatStatus('正在接收回复');
+    }
+    live.text += delta;
+    if (live.frame) return;
+    live.frame = global.requestAnimationFrame(function () {
+      live.frame = 0;
+      live.content.textContent = live.text;
+      if (follow && state.live === live) scrollChat();
+    });
+  }
+
+  function resetStream() {
+    if (!state.live) return;
+    if (state.live.frame) global.cancelAnimationFrame(state.live.frame);
+    state.live.message.remove();
+    state.live = null;
+  }
+
+  function finishReply(text) {
+    var follow = atLatest();
+    var live = getLiveReply();
+    if (live.frame) global.cancelAnimationFrame(live.frame);
+    state.live = null;
+    live.message.classList.remove('is-streaming');
+    live.content.removeAttribute('aria-hidden');
+    live.content.replaceChildren();
+    renderReply(live.content, text);
+    var copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'ai-copy';
+    copy.textContent = '复制';
+    copy.setAttribute('aria-label', '复制这条回复');
+    copy.addEventListener('click', async function () {
+      try {
+        await global.navigator.clipboard.writeText(text);
+        copy.textContent = '已复制';
+        setTimeout(function () { copy.textContent = '复制'; }, 1500);
+      } catch (_) {
+        copy.textContent = '请选中文字复制';
+      }
+    });
+    live.message.querySelector('header').append(copy);
+    if (follow) scrollChat();
   }
 
   function appendSystemNote(text) {
-    if (!els.log || !text) return;
-    var div = document.createElement('div');
-    div.className = 'ai-msg ai-msg-system';
-    div.textContent = text;
-    els.log.appendChild(div);
-    scrollChat();
+    if (!text) return;
+    var follow = atLatest();
+    var message = makeMessage('system');
+    message.textContent = text;
+    (state.turn || els.log).append(message);
+    trimChat();
+    if (follow) scrollChat();
   }
 
-  function appendAssistantBubble(parsed, previewResult) {
-    if (!els.log) return;
-    var div = document.createElement('div');
-    div.className = 'ai-msg ai-msg-assistant ai-msg-card';
-
-    var title = document.createElement('div');
-    title.className = 'ai-card-title';
-
-    if (parsed && parsed.ok) {
-      title.textContent = parsed.summary || '已根据描述生成程序';
-      div.appendChild(title);
-
-      if (parsed.mode === 'raw' && parsed.code) {
-        var pre = document.createElement('p');
-        pre.className = 'ai-card-foot';
-        pre.textContent = '裸机 Python（不经过积木），确认后写入代码编辑器并可直接上传。';
-        div.appendChild(pre);
-        els.log.appendChild(div);
-        scrollChat();
-        return;
-      }
-
-      var present = global.BF.aiChatPresent;
-      var steps = present ? present.describeWorkspace(parsed.workspace) : [];
-      if (steps.length) {
-        var ul = document.createElement('ul');
-        ul.className = 'ai-card-steps';
-        steps.forEach(function (line) {
-          var li = document.createElement('li');
-          li.textContent = line;
-          ul.appendChild(li);
-        });
-        div.appendChild(ul);
-      }
-
-      var foot = document.createElement('div');
-      foot.className = 'ai-card-foot';
-      var count = present ? present.countBlocks(parsed.workspace) : 0;
-      if (previewResult && previewResult.loadOk) {
-        foot.textContent = count ? ('共 ' + count + ' 个积木') : '';
-      } else if (previewResult && previewResult.error) {
-        foot.className = 'ai-card-foot ai-card-foot-warn';
-        foot.textContent = '预览未通过：' + previewResult.error;
-      } else {
-        foot.textContent = '正在校验生成的积木…';
-      }
-      div.appendChild(foot);
-    } else {
-      title.textContent = '这次没能生成可加载的积木';
-      div.appendChild(title);
-      var err = document.createElement('p');
-      err.className = 'ai-card-error';
-      var errText = (parsed && parsed.error) ? parsed.error : '未知错误';
-      err.textContent = errText;
-      div.appendChild(err);
+  function appendToolStep(text) {
+    var follow = atLatest();
+    if (!state.activity) {
+      var details = document.createElement('details');
+      details.className = 'ai-activity';
+      var summary = document.createElement('summary');
+      var steps = document.createElement('ul');
+      details.append(summary, steps);
+      (state.turn || els.log).append(details);
+      state.activity = { summary: summary, steps: steps };
     }
+    var item = document.createElement('li');
+    item.textContent = text;
+    state.activity.steps.append(item);
+    state.activity.summary.textContent = '执行记录 · ' + state.activity.steps.childElementCount + ' 步';
+    if (follow) scrollChat();
+  }
 
-    els.log.appendChild(div);
-    scrollChat();
+  function setChatStatus(text) {
+    els.status.textContent = text || '';
+    els.status.hidden = !text;
+  }
+
+  function showCodeTab() {
+    var tab = document.querySelector('.tab[data-tab="code"]');
+    if (tab && !tab.classList.contains('active')) tab.click();
+  }
+
+  function setDockOpen(open) {
+    els.dock.hidden = !open;
+    els.split.hidden = !open;
+    els.dockToggle.setAttribute('aria-expanded', String(open));
+    els.shell.classList.toggle('ai-open', open);
+    if (open) {
+      showCodeTab();
+      els.input.focus();
+    }
+    else els.dockToggle.focus();
+    global.requestAnimationFrame(global.BF.refreshWorkspaceLayout);
+  }
+
+  function setAttachment(attachment) {
+    state.attachment = attachment;
+    els.attachment.hidden = !attachment;
+    if (!attachment) {
+      els.attachmentCode.textContent = '';
+      return;
+    }
+    var range = attachment.startLine
+      ? ' · 第 ' + attachment.startLine + (attachment.endLine !== attachment.startLine ? '–' + attachment.endLine : '') + ' 行'
+      : ' · 整份代码';
+    els.attachmentLabel.textContent = attachment.file + range + (attachment.truncated ? '（已截取）' : '');
+    els.attachmentCode.textContent = attachment.code;
+    els.attachment.querySelector('details').open = false;
+  }
+
+  function updateModelLabel() {
+    var settings = global.BF.aiSettings.load();
+    els.modelLabel.textContent = global.BF.aiSettings.isConfigured(settings) ? settings.model : '未配置模型';
+    els.modelLabel.title = els.modelLabel.textContent;
+    els.modelLabel.classList.toggle('is-configured', global.BF.aiSettings.isConfigured(settings));
   }
 
   function setBusy(busy) {
     state.busy = busy;
-    if (els.btnSend) els.btnSend.disabled = busy;
-    if (els.input) els.input.disabled = busy;
+    els.btnSend.hidden = busy;
+    els.btnSend.disabled = !els.input.value.trim();
+    els.btnStop.hidden = !busy;
+    els.mode.disabled = busy;
+    els.shareLogs.disabled = busy;
+    if (els.btnReset) els.btnReset.disabled = busy;
+    if (els.btnDiscard) els.btnDiscard.disabled = busy;
+    if (els.btnRepair) els.btnRepair.disabled = busy;
+    if (els.btnApply) els.btnApply.disabled = busy || !state.lastRepairContext || !state.lastRepairContext.loadOk;
   }
 
   function clearPreview() {
@@ -178,8 +334,23 @@
       els.issues.appendChild(li2);
     });
 
+    var changes = pending.changes || [];
+    els.changeList.replaceChildren();
+    els.changeDetails.hidden = !changes.length;
+    els.changeDetails.open = changes.length === 1;
+    changes.forEach(function (change) {
+      var li = document.createElement('li');
+      li.textContent = change.type + ' · ' + change.field + '：' +
+        String(change.before).slice(0, 70) + ' → ' + String(change.after).slice(0, 70);
+      els.changeList.append(li);
+    });
     if (els.code) els.code.textContent = previewResult.code || '';
-    if (els.btnApply) els.btnApply.disabled = !previewResult.loadOk;
+    if (els.codeDetails) {
+      els.codeDetails.hidden = !previewResult.code;
+      els.codeDetails.open = false;
+    }
+    els.btnApply.textContent = pending.mode === 'raw' ? '写入代码编辑器' : '应用到画布';
+    if (els.btnApply) els.btnApply.disabled = state.busy || !previewResult.loadOk;
     if (els.btnRepair) {
       els.btnRepair.hidden = previewResult.loadOk && errCount === 0;
     }
@@ -192,109 +363,6 @@
       lines.push('[' + it.level + '] ' + it.msg);
     });
     return lines.join('\n');
-  }
-
-  function refreshCodeEditorLayout() {
-    if (global.BF && global.BF.codeEditor && global.BF.codeEditor.refreshLayout) {
-      setTimeout(function () { global.BF.codeEditor.refreshLayout(); }, 0);
-    }
-  }
-
-  function saveDockOpenPref(open) {
-    try { localStorage.setItem(DOCK_OPEN_KEY, open ? '1' : '0'); } catch (e) { /* ignore */ }
-  }
-
-  function clampDockHeight(px) {
-    var max = DOCK_HEIGHT_MAX;
-    if (typeof window !== 'undefined' && window.innerHeight) {
-      max = Math.min(max, Math.round(window.innerHeight * 0.72));
-    }
-    return Math.max(DOCK_HEIGHT_MIN, Math.min(max, Math.round(px)));
-  }
-
-  function loadDockHeight() {
-    try {
-      var raw = localStorage.getItem(DOCK_HEIGHT_KEY);
-      if (raw) return clampDockHeight(parseInt(raw, 10));
-    } catch (e) { /* ignore */ }
-    return DOCK_HEIGHT_DEFAULT;
-  }
-
-  function saveDockHeight(px) {
-    try { localStorage.setItem(DOCK_HEIGHT_KEY, String(clampDockHeight(px))); } catch (e) { /* ignore */ }
-  }
-
-  function applyDockHeight(px) {
-    if (!els.dock) return;
-    var h = clampDockHeight(px);
-    els.dock.style.setProperty('--ai-dock-height', h + 'px');
-    els.dock.style.height = h + 'px';
-    refreshCodeEditorLayout();
-  }
-
-  function bindDockResize() {
-    var handle = $('aiDockResizer');
-    if (!handle || !els.dock) return;
-    var dragging = false;
-    var startY = 0;
-    var startH = 0;
-
-    handle.addEventListener('mousedown', function (e) {
-      if (els.dock.hidden) return;
-      dragging = true;
-      startY = e.clientY;
-      startH = els.dock.getBoundingClientRect().height;
-      els.dock.classList.add('is-resizing');
-      document.body.style.cursor = 'row-resize';
-      document.body.style.userSelect = 'none';
-      e.preventDefault();
-    });
-
-    document.addEventListener('mousemove', function (e) {
-      if (!dragging) return;
-      var dy = startY - e.clientY;
-      applyDockHeight(startH + dy);
-    });
-
-    document.addEventListener('mouseup', function () {
-      if (!dragging) return;
-      dragging = false;
-      els.dock.classList.remove('is-resizing');
-      document.body.style.cursor = '';
-      document.body.style.userSelect = '';
-      saveDockHeight(els.dock.getBoundingClientRect().height);
-    });
-  }
-
-  function ensureCodeTabActive() {
-    var codeTab = document.querySelector('.tab[data-tab="code"]');
-    if (codeTab && !codeTab.classList.contains('active')) codeTab.click();
-  }
-
-  function setDockOpen(open, options) {
-    options = options || {};
-    state.dockOpen = !!open;
-    if (!els.dock) return;
-    els.dock.hidden = !state.dockOpen;
-    if (els.btnToggle) {
-      els.btnToggle.classList.toggle('is-open', state.dockOpen);
-      els.btnToggle.setAttribute('aria-expanded', state.dockOpen ? 'true' : 'false');
-    }
-    saveDockOpenPref(state.dockOpen);
-    if (state.dockOpen && options.focusInput !== false && els.input) {
-      els.input.focus();
-    }
-    if (state.dockOpen) applyDockHeight(loadDockHeight());
-    refreshCodeEditorLayout();
-  }
-
-  function toggleDock() {
-    ensureCodeTabActive();
-    setDockOpen(!state.dockOpen);
-    if (state.dockOpen && !state.introShown) {
-      state.introShown = true;
-      appendSystemNote('在「设置」里配置 API Key。用自然语言描述任务即可，无需关心 JSON；满意后点「应用到画布」。');
-    }
   }
 
   function openSettingsDialog() {
@@ -323,10 +391,13 @@
     }
     var overlay = document.createElement('div');
     overlay.className = 'bf-dialog-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'AI 服务设置');
 
     var box = document.createElement('div');
     box.className = 'bf-dialog';
-    box.style.maxWidth = '440px';
+    box.classList.add('ai-settings-dialog');
 
     var title = document.createElement('div');
     title.className = 'bf-dialog-msg';
@@ -460,20 +531,39 @@
       };
     }
 
+    var returnFocus = document.activeElement;
     function close() {
-      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+      overlay.remove();
+      if (returnFocus) returnFocus.focus();
     }
+    overlay.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') close();
+      if (event.key !== 'Tab') return;
+      var fields = Array.from(overlay.querySelectorAll('input, select, button')).filter(function (field) {
+        return field.getClientRects().length && !field.disabled;
+      });
+      var first = fields[0];
+      var last = fields[fields.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
 
     btnCancel.addEventListener('click', close);
     btnOk.addEventListener('click', function () {
       global.BF.aiSettings.save(readForm());
+      updateModelLabel();
       close();
-      appendMsg('system', 'API 配置已保存');
+      setChatStatus('模型设置已保存');
     });
 
     btnTest.addEventListener('click', function () {
       if (!global.BF.aiClient || !global.BF.aiClient.testConnection) {
-        appendMsg('system', '测试连接模块未加载');
+        appendSystemNote('测试连接模块未加载');
         return;
       }
       btnTest.disabled = true;
@@ -481,8 +571,8 @@
       global.BF.aiClient.testConnection(readForm()).then(function (res) {
         btnTest.disabled = false;
         btnTest.textContent = '测试连接';
-        if (res.ok) appendMsg('system', '连接成功：' + (res.preview || 'OK'));
-        else appendMsg('system', '连接失败：' + (res.error || '未知错误'));
+        if (res.ok) appendSystemNote('连接成功：' + (res.preview || 'OK'));
+        else appendSystemNote('连接失败：' + (res.error || '未知错误'));
       });
     });
 
@@ -526,216 +616,176 @@
     inKey.focus();
   }
 
-  function getBoard() {
-    if (global.BF.getEditorContext) {
-      var ctx = global.BF.getEditorContext();
-      return ctx.board;
-    }
-    return global.BF.currentBoard;
+  function sameContext(base, current) {
+    return base.board === current.board && base.syncMode === current.syncMode &&
+      base.workspaceJson === current.workspaceJson && base.code === current.code;
   }
 
-  function handleAssistantResponse(content, options, apiMeta) {
-    options = options || {};
-    apiMeta = apiMeta || {};
-    if (apiMeta.finishReason === 'length' && global.BF.aiLog) {
-      global.BF.aiLog.error('模型输出因 max_tokens 被截断 (finish_reason=length)');
-    }
-    state.history.push({ role: 'assistant', content: content });
-    setChatStatus(null);
-
-    var parsed = global.BF.aiParseResponse.parseAssistantContent(content);
-    if (!parsed.ok) {
-      if (global.BF.aiLog) {
-        global.BF.aiLog.error('解析失败: ' + parsed.error);
-        if (parsed.raw) global.BF.aiLog.info('回复节选: ' + parsed.raw.slice(0, 200));
-      }
-      appendAssistantBubble(parsed, null);
-      clearPreview();
-      state.lastRepairContext = { error: parsed.error, ok: false, loadOk: false, issues: [] };
-      if (els.preview) els.preview.hidden = false;
-      if (els.btnRepair) els.btnRepair.hidden = false;
-      if (els.btnApply) els.btnApply.disabled = true;
-
-      if (!options.skipAutoParseRetry && !state.autoParseRetrying) {
-        state.autoParseRetrying = true;
-        appendSystemNote(parsed.truncated || apiMeta.finishReason === 'length' ? '输出过长，重试中…' : '格式有误，重试中…');
-        requestParseRepair(content, parsed.error, !!(parsed.truncated || apiMeta.finishReason === 'length'));
-      }
-      return;
-    }
-
-    state.autoParseRetrying = false;
-
-    if (parsed.mode === 'raw' && parsed.code) {
-      var rawPreview = {
-        ok: true,
-        loadOk: true,
-        code: parsed.code,
-        blockCount: 0,
-        issues: []
-      };
-      showPreview({ summary: parsed.summary, code: parsed.code, mode: 'raw' }, rawPreview);
-      appendAssistantBubble(parsed, rawPreview);
-      return;
-    }
-
-    var previewResult = global.BF.previewWorkspace(parsed.workspace);
-    showPreview({ summary: parsed.summary, workspace: parsed.workspace }, previewResult);
-    appendAssistantBubble(parsed, previewResult);
-    if (!previewResult.loadOk) {
-      if (global.BF.aiLog && previewResult.error) {
-        global.BF.aiLog.error('预览加载失败: ' + previewResult.error);
-      }
-
-    }
-  }
-
-  function requestParseRepair(badContent, parseError, truncated) {
-    var settings = global.BF.aiSettings.load();
-    if (truncated) {
-      settings = Object.assign({}, settings, {
-        maxTokens: Math.max(8192, (settings.maxTokens || 4096) * 2)
-      });
-    }
-    var board = getBoard();
-    var repairText = truncated
-      ? global.BF.aiPrompt.buildTruncateRepairPrompt(parseError)
-      : global.BF.aiPrompt.buildParseRepairPrompt(parseError, badContent);
-    var messages = [
-      { role: 'system', content: global.BF.aiPrompt.buildSystemPrompt(board) },
-      { role: 'user', content: repairText }
-    ];
-    setBusy(true);
-    setChatStatus('正在自动修正…');
-    global.BF.aiClient.chatCompletions(settings, messages).then(function (res) {
-      setBusy(false);
-      state.autoParseRetrying = false;
-      if (!res.ok) {
-        setChatStatus(null);
-        appendSystemNote('自动修正请求失败：' + (res.error || ''));
-        return;
-      }
-      var content = global.BF.aiClient.extractAssistantText(res);
-      if (!content) {
-        setChatStatus(null);
-        appendSystemNote('自动修正失败，请点「修正」重试');
-        return;
-      }
-      var reason = global.BF.aiClient.extractFinishReason
-        ? global.BF.aiClient.extractFinishReason(res) : '';
-      handleAssistantResponse(content, { skipAutoParseRetry: true }, { finishReason: reason });
-    });
-  }
-
-  function sendMessage(userText, options) {
-    options = options || {};
-    if (state.busy) return;
+  async function sendMessage(userText, draft, mode, includeLogs, attachment) {
+    if (state.busy) return false;
+    var text = String(userText || '').trim();
+    if (!text) return false;
     var settings = global.BF.aiSettings.load();
     if (!global.BF.aiSettings.isConfigured(settings)) {
-      appendMsg('system', '请先配置 API');
+      appendSystemNote('请先配置 API');
       openSettingsDialog();
-      return;
+      return false;
     }
 
-    var board = getBoard();
-    var text = String(userText || '').trim();
-    if (!text) return;
-
-    if (!options.skipUserBubble && global.BF.aiBareCode) {
-      var bare = global.BF.aiBareCode.tryBareOnboardRgb(text);
-      if (bare) {
-        appendUserBubble(text);
-        state.history.push({ role: 'user', content: text });
-        var bareParsed = { ok: true, summary: bare.summary, code: bare.code, mode: 'raw' };
-        state.history.push({ role: 'assistant', content: JSON.stringify({ summary: bare.summary, code: bare.code }) });
-        var barePreview = { ok: true, loadOk: true, code: bare.code, blockCount: 0, issues: [] };
-        showPreview({ summary: bare.summary, code: bare.code, mode: 'raw' }, barePreview);
-        appendAssistantBubble(bareParsed, barePreview);
-        setChatStatus(null);
-        return;
-      }
+    var context = global.BF.getEditorContext({ full: true });
+    var previous = state.pending;
+    if (!draft && previous && sameContext(previous.base, context)) {
+      draft = JSON.stringify({ summary: previous.summary, workspace: previous.workspace, code: previous.code });
     }
-
-    if (!options.skipUserBubble) {
-      appendUserBubble(text);
-      state.history.push({ role: 'user', content: text });
-    }
-
-    var editorContext = global.BF.getEditorContext ? global.BF.getEditorContext() : null;
-    var messages = global.BF.aiPrompt.buildMessages(board, text, editorContext, state.history.slice(0, -1));
-
-    state.autoParseRetrying = false;
+    if (!previous || !sameContext(previous.base, context)) clearPreview();
+    els.welcome.hidden = true;
+    beginTurn(text, attachment);
+    var controller = new AbortController();
+    state.controller = controller;
     setBusy(true);
-    setChatStatus('正在思考…');
-
-    global.BF.aiClient.chatCompletions(settings, messages).then(function (res) {
+    try {
+      context.diagnostics = global.BF.getAiDiagnostics(includeLogs);
+      var bare = mode !== 'diagnose' && mode !== 'explain' && !attachment && !draft && !state.history.length && global.BF.aiBareCode && global.BF.aiBareCode.tryBareOnboardRgb(text);
+      var reply;
+      if (bare && context.language === 'python') {
+        var pending = { summary: bare.summary, code: bare.code, mode: 'raw', base: context };
+        showPreview(pending, { ok: true, loadOk: true, code: bare.code, blockCount: 0, issues: [] });
+        reply = bare.summary;
+      } else {
+        reply = await global.BF.aiAgent.run({
+          text: text, draft: draft, mode: mode, attachment: attachment, settings: settings, history: state.history, context: context,
+          signal: controller.signal, onStatus: setChatStatus, onStep: appendToolStep,
+          onText: streamText, onStreamReset: resetStream,
+          canPropose: function () {
+            return sameContext(context, global.BF.getEditorContext({ full: true }));
+          },
+          onProposal: function (result) {
+            if (!result) {
+              clearPreview();
+              return;
+            }
+            result.proposal.base = context;
+            showPreview(result.proposal, result.preview);
+          }
+        });
+      }
+      state.history = state.history.concat([
+        { role: 'user', content: global.BF.aiAgent.formatUserMessage(text, attachment).slice(0, 6000) },
+        { role: 'assistant', content: reply.slice(0, 6000) }
+      ]).slice(-10);
+      finishReply(reply);
+    } catch (error) {
+      if (state.live && state.live.text) finishReply(state.live.text);
+      if (controller.signal.aborted) {
+        if (state.pending !== previous) clearPreview();
+        appendSystemNote('已停止任务。');
+      } else {
+        appendSystemNote('任务未完成：' + (error.message || error));
+      }
+    } finally {
+      resetStream();
+      state.turn = null;
+      state.controller = null;
+      setChatStatus(null);
       setBusy(false);
-      if (!res.ok) {
-        setChatStatus(null);
-        appendSystemNote('请求失败：' + (res.error || '未知错误'));
-        return;
-      }
-      var content = global.BF.aiClient.extractAssistantText(res);
-      if (!content) {
-        setChatStatus(null);
-        appendSystemNote('API 返回为空');
-        return;
-      }
-      var reason = global.BF.aiClient.extractFinishReason
-        ? global.BF.aiClient.extractFinishReason(res) : '';
-      handleAssistantResponse(content, {}, { finishReason: reason });
-    });
+    }
+    return true;
   }
 
   function onSendClick() {
+    if (state.busy || !els.input.value.trim()) return;
     var text = els.input.value;
+    var includeLogs = els.shareLogs.checked;
+    var attachment = state.attachment;
+    setAttachment(null);
     els.input.value = '';
-    sendMessage(text);
+    els.input.focus();
+    els.shareLogs.checked = false;
+    sendMessage(text, null, els.mode.value, includeLogs, attachment).then(function (sent) {
+      if (!sent) {
+        if (!els.input.value) els.input.value = text;
+        els.shareLogs.checked = includeLogs;
+        if (!state.attachment) setAttachment(attachment);
+        setBusy(false);
+      }
+    });
   }
 
   function onRepairClick() {
+    if (state.busy || !state.pending || !state.lastRepairContext) return;
     var pending = state.pending;
-    var pr = state.lastRepairContext;
-    var errText = pr ? issuesToText(pr) : '未知错误';
-    var repair = global.BF.aiPrompt.buildRepairUserPrompt(errText, pending && pending.summary);
-    sendMessage(repair, { skipUserBubble: false });
+    if (!sameContext(pending.base, global.BF.getEditorContext({ full: true }))) {
+      clearPreview();
+      appendSystemNote('项目已变化，请基于当前项目开启新任务。');
+      return;
+    }
+    var draft = JSON.stringify({ summary: pending.summary, workspace: pending.workspace, code: pending.code });
+    sendMessage('请修正上一份草稿。诊断信息：\n' + issuesToText(state.lastRepairContext), draft, 'program', false);
+  }
+
+  function canApply(pending) {
+    if (state.pending !== pending || state.busy || !state.lastRepairContext || !state.lastRepairContext.loadOk) return false;
+    if (sameContext(pending.base, global.BF.getEditorContext({ full: true }))) return true;
+    clearPreview();
+    appendSystemNote('当前板卡、画布或代码已变化。请基于当前项目重新生成草稿。');
+    return false;
   }
 
   function onApplyClick() {
-    if (!state.pending) return;
+    var pending = state.pending;
+    if (!pending || !canApply(pending)) return;
     if (state.pending.mode === 'raw' && state.pending.code) {
+      showCodeTab();
       if (global.BF.applyAiRawCode) {
         global.BF.applyAiRawCode(state.pending.code, state.pending.summary);
       }
-      appendSystemNote('裸机代码已写入编辑器，可直接上传');
+      appendSystemNote('裸机代码已写入编辑器');
       clearPreview();
-      ensureCodeTabActive();
-      refreshCodeEditorLayout();
+
       return;
     }
     if (!state.pending.workspace) return;
     global.BF.applyWorkspace(state.pending.workspace, {
+      nativeSerialization: true,
+      canApply: function () { return canApply(pending); },
+      onError: function (error) {
+        appendSystemNote('应用草稿失败：' + (error.message || error));
+      },
       onDone: function () {
-        appendSystemNote('已应用到画布，Python 代码已同步到上方编辑器');
+        appendSystemNote('已应用到画布并同步代码编辑器');
         clearPreview();
-        ensureCodeTabActive();
-        refreshCodeEditorLayout();
+
       }
     });
   }
 
   function cacheElements() {
     els.dock = $('aiDock');
-    els.btnToggle = $('btnToggleAi');
+    els.dockToggle = $('btnToggleAi');
+    els.shell = $('workspaceShell');
+    els.split = $('aiSplit');
     els.log = $('aiChatLog');
+    els.chatScroll = $('aiChatScroll');
+    els.welcome = $('aiWelcome');
+    els.status = $('aiChatStatus');
+    els.mode = $('aiMode');
+    els.shareLogs = $('aiShareLogs');
+    els.modelLabel = $('aiModelLabel');
+    els.attachment = $('aiAttachment');
+    els.attachmentLabel = $('aiAttachmentLabel');
+    els.attachmentCode = $('aiAttachmentCode');
     els.preview = $('aiPreview');
     els.summary = $('aiPreviewSummary');
     els.meta = $('aiPreviewMeta');
     els.issues = $('aiPreviewIssues');
     els.code = $('aiPreviewCode');
+    els.codeDetails = $('aiPreviewCodeDetails');
+    els.changeDetails = $('aiPreviewChanges');
+    els.changeList = $('aiPreviewChangeList');
     els.input = $('aiInput');
     els.btnSend = $('btnAiSend');
-    els.btnSettings = $('btnAiSettings');
+    els.btnStop = $('btnAiStop');
+    els.btnReset = $('btnAiReset');
     els.btnApply = $('btnAiApply');
     els.btnDiscard = $('btnAiDiscard');
     els.btnRepair = $('btnAiRepair');
@@ -744,13 +794,21 @@
   function handlePanelClick(e) {
     var t = e.target;
     if (!t || !t.closest) return;
-    if (t.closest('#btnToggleAi')) {
-      e.preventDefault();
-      toggleDock();
+    var starter = t.closest('[data-ai-starter]');
+    if (starter) {
+      var mode = starter.dataset.aiStarter;
+      var prompts = {
+        diagnose: '我的小车遇到的问题是：',
+        explain: '请解释当前画布的运行顺序和关键参数。',
+        program: '请基于当前画布修改：'
+      };
+      els.mode.value = mode;
+      if (!els.input.value.trim()) els.input.value = prompts[mode];
+      els.btnSend.disabled = !els.input.value.trim();
+      els.input.focus();
       return;
     }
     if (t.closest('#btnAiClose')) {
-      e.preventDefault();
       setDockOpen(false);
       return;
     }
@@ -763,6 +821,31 @@
     if (t.closest('#btnAiSend')) {
       e.preventDefault();
       onSendClick();
+      return;
+    }
+    if (t.closest('#btnAiStop')) {
+      if (state.controller) state.controller.abort();
+      return;
+    }
+    if (t.closest('#btnAiRemoveAttachment')) {
+      setAttachment(null);
+      els.input.focus();
+      return;
+    }
+    if (t.closest('#btnAiReset')) {
+      if (state.busy) return;
+      state.history = [];
+      els.log.replaceChildren();
+      state.activity = null;
+      els.welcome.hidden = false;
+      els.input.value = '';
+      els.mode.value = 'auto';
+      els.shareLogs.checked = false;
+      setAttachment(null);
+      setChatStatus(null);
+      setBusy(false);
+      clearPreview();
+      els.input.focus();
       return;
     }
     if (t.closest('#btnAiApply')) {
@@ -784,14 +867,16 @@
 
   function bind() {
     cacheElements();
-    setDockOpen(false, { focusInput: false });
-    applyDockHeight(loadDockHeight());
-    bindDockResize();
-    var panel = $('sidePanel');
-    if (panel) panel.addEventListener('click', handlePanelClick);
+    updateModelLabel();
+    setBusy(false);
+    els.dock.addEventListener('click', handlePanelClick);
+    els.dockToggle.addEventListener('click', function () { setDockOpen(els.dock.hidden); });
     if (els.input) {
+      els.input.addEventListener('input', function () {
+        els.btnSend.disabled = !els.input.value.trim();
+      });
       els.input.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Enter' && !ev.shiftKey) {
+        if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing && ev.keyCode !== 229) {
           ev.preventDefault();
           onSendClick();
         }
@@ -813,9 +898,17 @@
   global.BF = global.BF || {};
   global.BF.aiPanel = {
     init: bootAiPanel,
-    open: function () { bootAiPanel(); ensureCodeTabActive(); setDockOpen(true); },
-    close: function () { setDockOpen(false); },
-    toggle: function () { bootAiPanel(); toggleDock(); }
+    open: function () { bootAiPanel(); setDockOpen(true); },
+    close: function () { bootAiPanel(); setDockOpen(false); },
+    attachCode: function (source) {
+      bootAiPanel();
+      setAttachment({
+        file: source.file, startLine: source.startLine, endLine: source.endLine,
+        code: source.code.slice(0, 16000), truncated: source.code.length > 16000
+      });
+      setDockOpen(true);
+    },
+    toggle: function () { bootAiPanel(); setDockOpen(els.dock.hidden); }
   };
 
   if (document.readyState === 'loading') {

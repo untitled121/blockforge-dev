@@ -1,4 +1,4 @@
-# BlockForge 内置烧录工具链
+# 奇趣工坊内置烧录工具链
 
 本目录由 `npm run setup:toolchain` 生成，**不提交** `python/` 大文件到 git。
 

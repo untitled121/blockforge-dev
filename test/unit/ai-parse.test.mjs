@@ -8,7 +8,7 @@ import vm from 'vm';
 
 const dir = dirname(fileURLToPath(import.meta.url));
 const parseSrc = readFileSync(join(dir, '../../src/renderer/ai/parse-response.js'), 'utf8');
-const sanitizeSrc = readFileSync(join(dir, '../../src/renderer/ai/workspace-sanitize.js'), 'utf8');
+const sanitizeSrc = readFileSync(join(dir, '../../blocks/ai/workspace-sanitize.js'), 'utf8');
 
 const ctx = { window: {} };
 vm.createContext(ctx);

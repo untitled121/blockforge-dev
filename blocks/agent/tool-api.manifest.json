@@ -7,7 +7,7 @@
       "id": "license_apply",
       "title": "主控激活",
       "python": "import mydemo; mydemo.license_apply(\"MYD1....\")",
-      "where": "BlockForge 顶栏「激活主控」",
+      "where": "奇趣工坊顶栏「激活主控」",
       "agentRule": "勿生成激活积木；用户需在 IDE 完成，main.py 通常不写"
     },
     {

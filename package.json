@@ -1,8 +1,8 @@
 {
   "name": "blockforge",
-  "productName": "BlockForge",
+  "productName": "奇趣工坊",
   "version": "0.1.0",
-  "description": "图形化嵌入式编程工具 - 积木工坊",
+  "description": "奇趣工坊 — 图形化嵌入式与竞赛编程",
   "main": "src/main/main.js",
   "author": "Liu Chentao",
   "license": "MIT",
@@ -46,7 +46,7 @@
   },
   "build": {
     "appId": "com.blockforge.app",
-    "productName": "BlockForge",
+    "productName": "奇趣工坊",
     "files": [
       "src/**/*",
       "blocks/**/*",
@@ -59,12 +59,22 @@
       {
         "from": "firmware",
         "to": "firmware",
-        "filter": ["**/*", "!archive/**", "!**/__pycache__/**", "!**/*.pyc"]
+        "filter": [
+          "firmware*.bin",
+          "SDK_VERSION.json",
+          "license-api.json",
+          "tools/flash_auto.py",
+          "tools/upload_main.py",
+          "tools/device_check.py",
+          "tools/run_board_script.py",
+          "tools/pyboard_repl.py",
+          "tools/vfs_board.py"
+        ]
       },
       { "from": "vendor/runtime", "to": "vendor/runtime" }
     ],
     "directories": {
-      "output": "dist"
+      "output": "releases/platform/dist"
     },
     "win": {
       "target": "nsis",
@@ -76,7 +86,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "BlockForge 积木工坊"
+      "shortcutName": "奇趣工坊"
     }
   }
 }

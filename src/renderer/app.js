@@ -611,7 +611,7 @@
 
   function deserialize(data) {
     if (!data || data.format !== 'blockforge-project') {
-      throw new Error('不是有效的 BlockForge 工程文件');
+      throw new Error('不是有效的奇趣工坊工程文件');
     }
     if ((!data.version || data.version < 2) && data.board) {
       data.board = migrateAutosaveBoardId(data.board);
@@ -697,7 +697,8 @@
     return aiPreviewWorkspace;
   }
 
-  function previewWorkspace(workspaceJson) {
+  function previewWorkspace(workspaceJson, options) {
+    options = options || {};
     var ws = ensureAiPreviewWorkspace();
     var result = {
       ok: false,
@@ -715,34 +716,36 @@
     ws.clear();
     try {
       var toLoad = workspaceJson || {};
-      if (BF.aiWorkspaceSanitize && BF.aiWorkspaceSanitize.sanitizeWorkspace) {
+      if (!options.nativeSerialization && BF.aiWorkspaceSanitize && BF.aiWorkspaceSanitize.sanitizeWorkspace) {
         toLoad = BF.aiWorkspaceSanitize.sanitizeWorkspace(toLoad);
       }
       Blockly.serialization.workspaces.load(toLoad, ws);
       result.loadOk = true;
       result.blockCount = ws.getAllBlocks(false).length;
       if (isMicroPythonBoard()) {
-        result.code = mpyCodeFromBlocksPreview(ws);
+        if (!BF.mpyGenerator || !BF.mpyGenerator.workspaceToCode) throw new Error('MicroPython 生成器未加载');
+        result.code = BF.mpyGenerator.workspaceToCode(ws);
       } else if (BF.generator && BF.generator.workspaceToCode) {
         result.code = BF.generator.workspaceToCode(ws);
       }
       result.issues = preflight(ws, state.board);
+      (options.fieldEdits || []).forEach(function (edit) {
+        var block = ws.getBlockById(edit.blockId);
+        if (block && edit.input) block = block.getInputTargetBlock(edit.input);
+        var actual = block && block.getFieldValue(edit.field);
+        var accepted = typeof edit.value === 'boolean'
+          ? String(actual).toLowerCase() === String(edit.value)
+          : actual != null && String(actual) === String(edit.value);
+        if (!accepted) {
+          result.issues.push({ level: 'error', msg: '积木字段未接受该值：' + edit.field + ' = ' + edit.value });
+        }
+      });
       result.ok = result.loadOk;
     } catch (err) {
+      result.loadOk = false;
       result.error = err.message || String(err);
     }
     return result;
-  }
-
-  function mpyCodeFromBlocksPreview(workspace) {
-    if (BF.mpyGenerator && BF.mpyGenerator.workspaceToCode) {
-      try {
-        return BF.mpyGenerator.workspaceToCode(workspace);
-      } catch (err) {
-        return '# 代码生成失败：' + err.message;
-      }
-    }
-    return '';
   }
 
   function applyAiRawCode(code, summary) {
@@ -761,13 +764,32 @@
     if (!state.workspace) return;
 
     function doApply() {
+      if (options.canApply && !options.canApply()) return;
       var toLoad = workspaceJson || {};
-      if (BF.aiWorkspaceSanitize && BF.aiWorkspaceSanitize.sanitizeWorkspace) {
+      if (!options.nativeSerialization && BF.aiWorkspaceSanitize && BF.aiWorkspaceSanitize.sanitizeWorkspace) {
         toLoad = BF.aiWorkspaceSanitize.sanitizeWorkspace(toLoad);
       }
-      state.workspace.clear();
-      Blockly.serialization.workspaces.load(toLoad, state.workspace);
-      state.projectPath = null;
+      var before = Blockly.serialization.workspaces.save(state.workspace);
+      var previousGroup = Blockly.Events.getGroup();
+      Blockly.Events.setGroup(true);
+      try {
+        state.workspace.clear();
+        Blockly.serialization.workspaces.load(toLoad, state.workspace);
+      } catch (error) {
+        Blockly.Events.disable();
+        try {
+          state.workspace.clear();
+          Blockly.serialization.workspaces.load(before, state.workspace);
+        } finally {
+          Blockly.Events.enable();
+        }
+        if (options.onError) options.onError(error);
+        else throw error;
+        return;
+      } finally {
+        Blockly.Events.setGroup(previousGroup);
+      }
+      if (!options.nativeSerialization) state.projectPath = null;
       state.codeDirty = false;
       markEditorDirty(false);
       refreshCode({ force: true });
@@ -786,13 +808,38 @@
     }
   }
 
-  function getEditorContext() {
+  function getAiDiagnostics(includeLogs) {
+    var diagnostics = {
+      serialOpen: state.serialOpen,
+      desktop: Boolean(bridge),
+      portSelected: Boolean(el.portSelect && el.portSelect.value),
+      codeDirty: state.codeDirty,
+      issues: preflight(state.workspace, state.board).slice(0, 20)
+    };
+    if (includeLogs) {
+      diagnostics.logs = {
+        serial: el.serialView.textContent.slice(-4000),
+        build: el.logView.textContent.slice(-4000),
+        simulation: BF.simulator ? BF.simulator.getReport().slice(-4000) : ''
+      };
+    }
+    return diagnostics;
+  }
+
+  function getEditorContext(options) {
     var blocks = state.workspace ? state.workspace.getAllBlocks(false) : [];
     var types = [];
     blocks.forEach(function (b) {
       if (types.indexOf(b.type) < 0) types.push(b.type);
     });
     var code = getActiveCodeText();
+    if (options && options.full) {
+      return {
+        board: state.board, language: isMicroPythonBoard() ? 'python' : 'arduino',
+        syncMode: state.codeSyncMode, blockTypes: types, blockCount: blocks.length, code: code,
+        workspaceJson: JSON.stringify(state.workspace ? Blockly.serialization.workspaces.save(state.workspace) : {})
+      };
+    }
     if (code.length > 2000) code = code.slice(0, 2000) + '\n…';
     return {
       board: state.board,
@@ -1390,34 +1437,133 @@
   }
 
   function bindPanelResize() {
-    if (!el.panelResizer || !el.workspaceShell || !el.sidePanel) return;
-    var dragging = false;
-    var startX = 0;
-    var startW = 0;
+    var shell = el.workspaceShell;
+    var canvas = shell.querySelector('.blockly-host');
+    var ai = $('aiDock');
+    var aiSplit = $('aiSplit');
+    var widthsKey = 'blockforge.threeColumnShares.v1';
+    var frame = 0;
 
-    el.panelResizer.addEventListener('mousedown', function (e) {
-      dragging = true;
-      startX = e.clientX;
-      startW = el.sidePanel.getBoundingClientRect().width;
-      el.workspaceShell.classList.add('is-resizing');
-      document.body.style.cursor = 'col-resize';
-      document.body.style.userSelect = 'none';
-      e.preventDefault();
+    function resizeNextFrame() {
+      if (frame) return;
+      frame = window.requestAnimationFrame(function () {
+        frame = 0;
+        BF.refreshWorkspaceLayout();
+        updateSeparatorValues();
+      });
+    }
+
+    function gridWidths() {
+      var code = el.sidePanel.getBoundingClientRect().width;
+      var assistant = ai.getBoundingClientRect().width;
+      var workspace = canvas.getBoundingClientRect().width;
+      return { code: code, assistant: assistant, workspace: workspace };
+    }
+
+    function minimum(name) {
+      return parseFloat(getComputedStyle(shell).getPropertyValue('--' + name + '-min'));
+    }
+
+    function setThreeShares(code, assistant) {
+      shell.style.setProperty('--three-code-width', code + '%');
+      shell.style.setProperty('--three-ai-width', assistant + '%');
+      resizeNextFrame();
+    }
+
+    function setThreeWidths(code, assistant) {
+      var total = shell.clientWidth;
+      if (total) setThreeShares(code / total * 100, assistant / total * 100);
+    }
+
+    function storeWidths() {
+      var total = shell.clientWidth;
+      if (!shell.classList.contains('ai-open') || !total) return;
+      var actual = gridWidths();
+      try { localStorage.setItem(widthsKey, JSON.stringify([actual.code / total * 100, actual.assistant / total * 100])); }
+      catch (_) { /* ignore */ }
+    }
+
+    function restoreWidths() {
+      try {
+        var widths = JSON.parse(localStorage.getItem(widthsKey));
+        if (Array.isArray(widths) && widths.length === 2 && widths.every(function (value) {
+          return Number.isFinite(value) && value > 0 && value < 100;
+        })) setThreeShares(widths[0], widths[1]);
+      } catch (_) { /* ignore */ }
+    }
+
+    function setSeparatorValue(separator, current, min, max) {
+      separator.setAttribute('aria-valuenow', String(Math.round(current)));
+      separator.setAttribute('aria-valuemin', String(Math.round(min)));
+      separator.setAttribute('aria-valuemax', String(Math.round(max)));
+      separator.setAttribute('aria-valuetext', Math.round(current) + ' 像素');
+    }
+
+    function updateSeparatorValues() {
+      var actual = gridWidths();
+      var three = shell.classList.contains('ai-open');
+      setSeparatorValue(el.panelResizer, actual.workspace, minimum('canvas'),
+        actual.workspace + actual.code - (three ? minimum('code') : 280));
+      if (three) {
+        setSeparatorValue(aiSplit, actual.code, minimum('code'), actual.code + actual.assistant - minimum('ai'));
+      }
+    }
+
+    function bindSeparator(separator, resize) {
+      var start = null;
+
+      separator.addEventListener('pointerdown', function (event) {
+        if (event.button !== 0 || start) return;
+        start = { x: event.clientX, widths: gridWidths() };
+        separator.setPointerCapture(event.pointerId);
+        separator.classList.add('is-dragging');
+        event.preventDefault();
+      });
+
+      separator.addEventListener('pointermove', function (event) {
+        if (start && separator.hasPointerCapture(event.pointerId)) {
+          resize(start.widths, event.clientX - start.x);
+        }
+      });
+
+      separator.addEventListener('lostpointercapture', function () {
+        if (!start) return;
+        start = null;
+        separator.classList.remove('is-dragging');
+        storeWidths();
+      });
+
+      separator.addEventListener('keydown', function (event) {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        resize(gridWidths(), (event.key === 'ArrowRight' ? 1 : -1) * (event.shiftKey ? 32 : 12));
+        storeWidths();
+      });
+    }
+
+    bindSeparator(el.panelResizer, function (start, delta) {
+      if (!shell.classList.contains('ai-open')) {
+        applySideWidth(start.code - delta);
+        updateSeparatorValues();
+        return;
+      }
+      var canvasCode = start.workspace + start.code;
+      var code = Math.max(minimum('code'), Math.min(canvasCode - minimum('canvas'), start.code - delta));
+      setThreeWidths(code, start.assistant);
     });
 
-    document.addEventListener('mousemove', function (e) {
-      if (!dragging) return;
-      var dx = startX - e.clientX;
-      applySideWidth(startW + dx);
+    bindSeparator(aiSplit, function (start, delta) {
+      var codeAndAi = start.code + start.assistant;
+      var code = Math.max(minimum('code'), Math.min(codeAndAi - minimum('ai'), start.code + delta));
+      setThreeWidths(code, codeAndAi - code);
     });
 
-    document.addEventListener('mouseup', function () {
-      if (!dragging) return;
-      dragging = false;
-      el.workspaceShell.classList.remove('is-resizing');
-      document.body.style.cursor = '';
-      document.body.style.userSelect = '';
-    });
+    restoreWidths();
+    var observer = new ResizeObserver(resizeNextFrame);
+    observer.observe(canvas);
+    observer.observe(el.sidePanel);
+    observer.observe(ai);
+    updateSeparatorValues();
   }
 
   function pauseBlockCodeSync() {
@@ -1538,6 +1684,8 @@
     el.btnSave.addEventListener('click', function () { saveProject(false); });
 
     // 自绘标题栏：窗口控制按钮
+    var windowControls = $('windowControls');
+    if (windowControls) windowControls.hidden = !(bridge && bridge.window);
     if (el.btnWinMin) el.btnWinMin.addEventListener('click', function () { if (bridge && bridge.window) bridge.window.minimize(); });
     if (el.btnWinMax) el.btnWinMax.addEventListener('click', function () { if (bridge && bridge.window) bridge.window.toggleMaximize(); });
     if (el.btnWinClose) el.btnWinClose.addEventListener('click', function () { if (bridge && bridge.window) bridge.window.close(); });
@@ -1554,7 +1702,7 @@
         if (window.BFLicense && BFLicense.openModal) {
           BFLicense.openModal();
         } else {
-          setStatus('激活模块未加载，请重启 BlockForge', 'is-err');
+          setStatus('激活模块未加载，请重启奇趣工坊', 'is-err');
           bfAlert('激活模块未加载，请重启应用。');
         }
       });
@@ -1599,6 +1747,31 @@
     el.btnSerialToggle.addEventListener('click', toggleSerial);
     el.btnSerialClear.addEventListener('click', function () { el.serialView.textContent = ''; });
     el.btnClearLog.addEventListener('click', function () { el.logView.textContent = ''; });
+
+    function runVirtualCode() {
+      if (!isMicroPythonBoard()) {
+        setStatus('虚拟运行目前支持 MicroPython 差速和麦轮基础程序', 'is-err');
+        return;
+      }
+      BF.simulator.run(getActiveCodeText());
+    }
+
+    var btnVirtualRun = $('btnVirtualRun');
+    var btnSimRun = $('btnSimRun');
+    if (btnVirtualRun) btnVirtualRun.addEventListener('click', runVirtualCode);
+    if (btnSimRun) btnSimRun.addEventListener('click', runVirtualCode);
+
+    var btnAiAttachCode = $('btnAiAttachCode');
+    if (btnAiAttachCode) btnAiAttachCode.addEventListener('click', function () {
+      var selection = BF.codeEditor && BF.codeEditor.getSelectedCode();
+      var source = selection || { code: getActiveCodeText() };
+      if (!source.code.trim()) {
+        setStatus('编辑器中没有可附加的代码', 'is-err');
+        return;
+      }
+      source.file = isMicroPythonBoard() ? 'main.py' : 'sketch.ino';
+      BF.aiPanel.attachCode(source);
+    });
 
     el.btnCopyCode.addEventListener('click', function () {
       navigator.clipboard.writeText(getActiveCodeText() || '');
@@ -1699,6 +1872,7 @@
     refreshPorts();
 
     if (BF.aiPanel && BF.aiPanel.init) BF.aiPanel.init();
+    if (BF.simulator && $('simCanvas')) BF.simulator.init();
 
     setInterval(function () {
       if (bridge && bridge.serial) refreshPorts();
@@ -1717,6 +1891,11 @@
   // 对当前画布做一次检查（自动化测试用，也可给未来的"问题面板"复用）
   BF.diagnose = function () { return preflight(state.workspace, state.board); };
   BF.getEditorContext = getEditorContext;
+  BF.getAiDiagnostics = getAiDiagnostics;
+  BF.refreshWorkspaceLayout = function () {
+    if (state.workspace) Blockly.svgResize(state.workspace);
+    refreshEditorLayout();
+  };
   BF.previewWorkspace = previewWorkspace;
   BF.applyWorkspace = applyWorkspace;
   BF.applyAiRawCode = applyAiRawCode;

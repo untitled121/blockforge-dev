@@ -155,7 +155,7 @@
   async function loadDeviceState() {
     if (!ctx || !modalOpen) return;
     if (!hasDeviceBridge()) {
-      setInlineMsg('请使用 BlockForge 桌面版进行激活', 'err');
+      setInlineMsg('请使用奇趣工坊桌面版进行激活', 'err');
       return;
     }
     var port = ctx.getPort && ctx.getPort();
@@ -189,7 +189,7 @@
   async function apply() {
     if (!ctx) return;
     if (!hasDeviceBridge()) {
-      setInlineMsg('请使用 BlockForge 桌面版进行激活', 'err');
+      setInlineMsg('请使用奇趣工坊桌面版进行激活', 'err');
       return;
     }
     var port = ctx.getPort && ctx.getPort();

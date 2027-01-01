@@ -86,7 +86,7 @@ function runPython(scriptName, args, sendLog, timeoutMs) {
       if (msg.includes('ENOENT') && /[\\/]/.test(cmd)) {
         msg +=
           '\n\n若尚未安装内置工具链，请在项目根执行：npm run setup:toolchain\n' +
-          '若设置了 BF_PYTHON，请改为有效路径或删除该环境变量后重启 BlockForge。\n';
+          '若设置了 BF_PYTHON，请改为有效路径或删除该环境变量后重启奇趣工坊。\n';
         push(msg);
       }
       resolve({ ok: false, error: msg, output: out });

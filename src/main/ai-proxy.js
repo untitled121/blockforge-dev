@@ -40,7 +40,7 @@ function tailAiLog(maxLines) {
   }
 }
 
-function postJson(urlStr, apiKey, body, timeoutMs) {
+function postJson(urlStr, apiKey, body, timeoutMs, signal, onChunk) {
   return new Promise((resolve, reject) => {
     let url;
     try {
@@ -58,6 +58,7 @@ function postJson(urlStr, apiKey, body, timeoutMs) {
     const lib = url.protocol === 'https:' ? https : http;
     const req = lib.request(
       {
+        signal,
         hostname: url.hostname,
         port: url.port || (url.protocol === 'https:' ? 443 : 80),
         path: url.pathname + url.search,
@@ -69,6 +70,14 @@ function postJson(urlStr, apiKey, body, timeoutMs) {
         }
       },
       (res) => {
+        res.setEncoding('utf8');
+        res.on('error', reject);
+        if (onChunk && res.statusCode >= 200 && res.statusCode < 300 &&
+            /text\/event-stream/i.test(res.headers['content-type'] || '')) {
+          res.on('data', onChunk);
+          res.on('end', () => resolve({ ok: true, streamed: true }));
+          return;
+        }
         let raw = '';
         res.on('data', (c) => { raw += c; });
         res.on('end', () => {
@@ -103,7 +112,13 @@ function register(ipcMain) {
     return { ok: true, path: logPath(), text: tailAiLog(120) };
   });
 
-  ipcMain.handle('ai:chat', async (_event, payload) => {
+  const requests = new Map();
+  ipcMain.handle('ai:cancelChat', (event, requestId) => {
+    const controller = requests.get(event.sender.id + ':' + requestId);
+    if (controller) controller.abort();
+  });
+
+  ipcMain.handle('ai:chat', async (event, payload) => {
     const url = payload && payload.url;
     const apiKey = payload && payload.apiKey;
     const body = payload && payload.body;
@@ -113,24 +128,33 @@ function register(ipcMain) {
     }
     const model = body.model || '?';
     const jsonMode = !!(body.response_format && body.response_format.type === 'json_object');
-    appendAiLog('请求 → ' + url + ' model=' + model + ' jsonMode=' + jsonMode);
+    const requestId = payload.requestId;
+    const key = typeof requestId === 'string' ? event.sender.id + ':' + requestId : null;
+    if (key && requests.has(key)) return { ok: false, error: '重复请求' };
+    const controller = new AbortController();
+    if (key) requests.set(key, controller);
+    appendAiLog('请求 model=' + model + ' jsonMode=' + jsonMode);
     try {
-      const res = await postJson(url, apiKey, body, 120000);
+      const stream = body.stream === true && key ? (chunk) => {
+        if (!event.sender.isDestroyed()) event.sender.send('ai:chat-chunk', requestId, chunk);
+      } : null;
+      const res = await postJson(url, apiKey, body, 120000, controller.signal, stream);
       if (res.ok) {
         const choice = res.data && res.data.choices && res.data.choices[0];
         const content = choice && choice.message && choice.message.content;
         const len = content ? String(content).length : 0;
-        const head = content ? String(content).slice(0, 160).replace(/\s+/g, ' ') : '';
-        const reason = res.data.choices && res.data.choices[0] && res.data.choices[0].finish_reason;
-        appendAiLog('响应 OK len=' + len + ' finish=' + (reason || '?') + ' head=' + head);
+        const reason = choice && choice.finish_reason;
+        appendAiLog('响应 OK stream=' + Boolean(res.streamed) + ' len=' + len + ' finish=' + (reason || '?'));
         if (reason === 'length') appendAiLog('警告: 输出被 max_tokens 截断');
       } else {
-        appendAiLog('响应失败 status=' + (res.status || '?') + ' err=' + (res.error || 'unknown'));
+        appendAiLog('响应失败 status=' + (res.status || '?'));
       }
       return res;
     } catch (err) {
       appendAiLog('请求异常 ' + (err.message || err));
       return { ok: false, error: err.message || String(err) };
+    } finally {
+      if (key) requests.delete(key);
     }
   });
 }

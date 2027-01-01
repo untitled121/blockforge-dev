@@ -8,7 +8,7 @@
   "chassisKind": "mecanum",
   "generator": {
     "headerLines": [
-      "# BlockForge 生成 — API 内置于 firmware_sc.bin；日常只上传本文件",
+      "# 奇趣工坊生成 — API 内置于 firmware_sc.bin；日常只上传本文件",
       "from yugege_robot import YugegeRobot"
     ],
     "initCalls": [
